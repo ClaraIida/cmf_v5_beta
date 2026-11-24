@@ -2,12 +2,40 @@
 
 Browse CaMa-Flood figures explicitly selected for Gallery publication.
 Project-local figures are tracked and documented in their project READMEs;
-the combined p01-f01 through p01-f05 figures below are the current
+the combined p01-f01 through p01-f06 figures below are the current
 Gallery selections.
+
+## Interactive exploration
+
+[Map Explorer v3](map_explorer/README.md) adds a persistent map/settings layout,
+seven visible catalog-referenced Gallery presets (legacy IDs remain callable),
+Square/Landscape/Portrait and center navigation, eight River palettes, grouped
+overlay controls and native catmxy catchment-selection
+outlines (also in PNG). It is a standalone local browser for
+read-only CaMa-Flood coarse/high-resolution rasters, unit catchments, outlet-based
+networks, bifurcations and native cell inspection. Backgrounds, networks and
+additional overlays can be combined independently. The Unit Catchment Inspector
+shows native outlet/area/IDs, layered fldhgt and cached full-regional upstream
+counts, with raw diagnostics retained in an expandable section. Explicit Grid /
+Catchment selection is background independent; a separate collapsed section
+reports High-res pixel values. Visualization/Inspector are separate top-level
+modes with persistent controls and collapsible Connectivity. Ordinary automatic
+limits use full-reference P5/P95 (pixel-weighted inherited catchment values),
+including Gallery/legacy Auto; Log uses positive P5 or 0.01 for nonpositive P5; selected grids use pale lavender dashed outlines. Optional correctly reprojected OSM,
+independent palette intervals, assignment-only terrain statistics and an explicit
+Apply Aspect Ratio action are documented in the Explorer guide. Local PNG retains
+scientific layers/selection and explicitly excludes online tiles.
+Run `./visualization/map_explorer/run.sh map/mekong_15min` from the repository
+root; PNG/settings export and custom map directories are supported. This tool
+is independent of the Figure workflows below.
 
 ## Gallery
 
 ### p01 — River Map
+
+All River Map network figures use the complete `nextxy` source, retaining every
+valid stored connection. Blue → Navy uses the Gallery quartet
+`#5E88BE`, `#4F80BF`, `#285A9B`, `#103A70`; it is the default for p01-f03a/f04b.
 
 #### p01-f01 — Raster River Map
 
@@ -40,9 +68,10 @@ See the [figure script](river_map/f03-vector_river_map.sh) and the
 ![p01-f04 River Map Catchment](gallery/p01-f04-river-map-catchment.png)
 
 Two panels combine 1-minute Mekong unit-catchment pixels with the stored
-outlet-based main-channel network and channel bifurcations. Panel a colors
-catchments by upstream area; panel b additionally marks source-defined main-
-channel and small-stream pixels. Observation stations are omitted. See the
+outlet-based main-channel network. **Panel a draws Channel bifurcations only;
+panel b draws Channel + Overland bifurcations**, and additionally marks source-defined
+main-channel and small-stream pixels. Overland paths are subdued green, with
+uniform-width lines and arrows; their stored first-layer bifprm width is zero. Observation stations are omitted. See the
 [figure script](river_map/f04-rivmap_catchment.sh) and the
 [project explanation](river_map/README.md#p01-f04--river-map-catchment).
 
@@ -56,6 +85,18 @@ river network. The first row uses grayscale terrain backgrounds and
 upstream-area-colored channels; the second uses the `pale_terrain` palette
 and black channels. See the [figure script](river_map/f05-hires_background.sh)
 and the [project explanation](river_map/README.md#p01-f05--high-resolution-background).
+
+
+#### p01-f06 — OSM Background
+
+![p01-f06 OSM Background](gallery/p01-f06-OSM_background.png)
+
+OSM and CaMa-Flood vector rivers combine a basin-wide overview (f06a) with a
+local map of reported flood-impact places (f06b). Event-specific settings,
+localities and candidate observation areas are read from JSON/CSV files. This
+Figure supports geographic context and evaluation-area planning; markers are
+not observed inundation extents. See the [figure script](river_map/f06-OSM_background.sh)
+and [project documentation](river_map/README.md#p01-f06--osm-background).
 
 ### p02 — Output Analysis
 
