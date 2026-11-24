@@ -28,7 +28,7 @@ The supplied learner starting point is the working `mek_default.sh`, visualizati
 
 Learners must copy and edit the Default configuration to create the other three experiment scripts, assign each a distinct `PROJ`, and change only the approved model switches shown in Section 2. They then run the four experiments and the supplied comparison workflow. The transferable skill is creating independent, reproducible CaMa-Flood configurations while preserving shared scientific settings. Completion is observable when the three new scripts use separate output directories, all four configurations have the required outputs, and the comparison figures are generated.
 
-The complete alternative scripts are retained as developer references in `design/reference_mek_*.sh`; this GitHub-only directory is excluded from the learner package. `design/manual_design.md` defines the intended future teaching sequence. A full learner manual does not yet exist, so distribution readiness and learner reproduction remain partial.
+The complete alternative scripts are retained as developer references in `design/reference_mek_*.sh`; this GitHub-only directory is excluded from the learner package. `design/manual_design.md` defines the teaching sequence. A draft learner manual exists in two parts, [`tutorial02_manual.md`](tutorial02_manual.md) (run the experiments) and [`tutorial02_results.md`](tutorial02_results.md) (interpret the results); some expected outputs are still placeholders until a full evidence run is recorded, so distribution readiness and learner reproduction remain partial.
 
 The tutorial uses GRDC and MRC station metadata only to locate model grid cells. It does not use or compare observed discharge records.
 
@@ -221,6 +221,8 @@ The visualization workflow is numbered in execution order. Run
 | v03 Discharge | `v03-discharge_comparison.py` | `figure/f03-discharge_comparison.png` | `out/analysis/v03_station_discharge.nc` |
 | v04 Annual maximum | `v04-annual_max_discharge.py` | `figure/f04-annual_max_discharge.png` | `out/analysis/v04_annual_max_discharge.nc` |
 
+`v00-visualize_all.sh` has user settings `FIG_WIDTH`, `FIG_HEIGHT` (complete-figure inches; `0` = automatic, which keeps each figure's designed size) and `DPI` (default 200), passed to the Python scripts through the shared `figure_settings.py`; these are for developers and are not taught to learners. Following `visualization/figure_making_guideline.md`, figures are saved as the full canvas without automatic trimming, map colorbars match their map's height, and each map uses one longitude/latitude tick interval (uncommitted edits made 2026-11-18 at the researcher's request, pending the script owner's permission; see `design/figure_script_edits.md`).
+
 The analysis NetCDF files preserve the derived values directly used by Figures
 2–4, along with the source outputs and grid/station metadata. Context-only
 background data such as the elevation raster used by Figure 4 are not copied
@@ -231,7 +233,7 @@ input is available.
 The network script currently emits four related map panels, so all are retained
 under the `f01a`–`f01d` subfigure convention. The other steps use `f02`, `f03`, and `f04` prefixes. Figure 3 is the six-panel discharge comparison.
 
-The Tutorial 02 README provides the Python setup and visualization quick start. This design document remains the detailed source for experiment settings, map inputs, and scientific interpretation. A step-by-step learner manual with Learning Checks remains future work. The GitHub development contents retain completed solutions under `design/`; a future learner package must exclude that directory.
+The Tutorial 02 README provides the Python setup and visualization quick start. This design document remains the detailed source for experiment settings, map inputs, and scientific interpretation. A step-by-step learner manual with Learning Checks exists as a draft in two parts (`tutorial02_manual.md`, `tutorial02_results.md`), with some expected outputs still to be captured. The GitHub development contents retain completed solutions under `design/`; a future learner package must exclude that directory.
 
 ## Appendix A. Technical verification and open questions
 
@@ -278,7 +280,7 @@ The Tutorial 02 README provides the Python setup and visualization quick start. 
 
 The GitHub development checkout keeps complete alternatives under `design/`, along with reset and run evidence. The learner-facing starting files retain only `mek_default.sh`; `mek_nobif.sh`, `mek_kine.sh`, and `mek_nofld.sh` are ignored learner-created files. Approved reference images are in `sample_figure/`; generated figures belong in `figure/`. Model outputs and logs are ignored under `out/`.
 
-No tutorial package assembler currently exists. `doc/make_package.sh` packages the legacy v4 distribution and is not appropriate for these tutorials. The repository can therefore be reviewed through a temporary learner snapshot, but official package compliance remains partial until a suitable distribution process is established. The learner manual also remains a separate, uncompleted authoring task; the README supplies only environment and visualization setup.
+No tutorial package assembler currently exists. `doc/make_package.sh` packages the legacy v4 distribution and is not appropriate for these tutorials. The repository can therefore be reviewed through a temporary learner snapshot, but official package compliance remains partial until a suitable distribution process is established. The learner manual exists as a draft (`tutorial02_manual.md`, `tutorial02_results.md`) with placeholders still to fill from an evidence run; the README supplies only environment and visualization setup.
 
 ### B.2 Optional Benchmark v2 use
 

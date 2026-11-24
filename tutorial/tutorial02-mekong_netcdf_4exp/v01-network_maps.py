@@ -13,8 +13,11 @@ from matplotlib.path import Path as MplPath
 from netCDF4 import Dataset
 import numpy as np
 
+from figure_settings import (add_aligned_colorbar, figure_size, save_full_canvas,
+                             set_geographic_ticks)
 
-# User settings: map extents and output resolution for the four figures.
+
+# User settings: map extents for the four figures (size and DPI come from v00-visualize_all.sh).
 ROOT = Path(__file__).resolve().parents[2]
 MAP_ROOT = ROOT / "map" / "mekong_15min"
 NETCDF_DIR = MAP_ROOT / "netcdf"
@@ -24,7 +27,6 @@ FULL_EXTENT = (90.0, 110.0, 5.0, 35.0)
 BASIN_EXTENT = (99.5, 108.2, 8.5, 18.5)
 PANEL_C_EXTENT = (102.0, 108.0, 8.0, 15.0)
 DELTA_EXTENT = (104.5, 106.8, 9.4, 11.8)
-FIGURE_DPI = 240
 
 STATIONS = [
     {"name": "Vientiane", "cell": (51, 69), "station": (102.613, 17.929)},
@@ -328,15 +330,16 @@ def format_geographic_axes(ax, extent, geometry):
     xmin, xmax, ymin, ymax = extent
     ax.set_xlim(xmin, xmax)
     ax.set_ylim(ymin, ymax)
-    ax.set_xlabel("Longitude (degrees east)")
-    ax.set_ylabel("Latitude (degrees north)")
+    ax.set_xlabel("Longitude")
+    ax.set_ylabel("Latitude")
     geographic_aspect(ax, ymin, ymax)
+    set_geographic_ticks(ax, extent)
     ax.grid(alpha=0.12, linewidth=0.4)
 
 
 def save_figure(fig, name):
     path = FIGURE_DIR / name
-    fig.savefig(path, dpi=FIGURE_DPI, bbox_inches="tight")
+    save_full_canvas(fig, path)
     plt.close(fig)
     print(f"Wrote {path}")
 
@@ -345,7 +348,7 @@ def plot_uparea(lon, lat, uparea, stations, outlon, outlat, geometry):
     """Panel (a): show upstream drainage area on the model's regular grid."""
     river = np.isfinite(uparea) & (uparea > 0)
     data = np.ma.masked_where(~river, uparea / 1e6)
-    fig, ax = plt.subplots(figsize=(8.5, 11.5))
+    fig, ax = plt.subplots(figsize=figure_size(8.5, 11.5))
     west, east, south, north = geometry[3:7]
     image = ax.imshow(data, origin="upper", extent=(west, east, south, north),
                       cmap="YlGnBu", norm=LogNorm(vmin=float(data.min()), vmax=float(data.max())),
@@ -354,15 +357,16 @@ def plot_uparea(lon, lat, uparea, stations, outlon, outlat, geometry):
                         connect_to="center", show_outlets=False)
     add_common_legend(ax, show_outlets=False)
     format_geographic_axes(ax, FULL_EXTENT, geometry)
-    fig.colorbar(image, ax=ax, shrink=0.72, label="Upstream drainage area (km²)")
-    ax.set_title("(a) Upstream drainage area on the 15-minute grid")
+    fig.subplots_adjust(right=0.80)  # Room for the colorbar beside the map.
+    add_aligned_colorbar(fig, ax, image, "Upstream drainage area (km²)")
+    ax.set_title("t02-f01a Raster River Map:\nUpstream Area")
     save_figure(fig, "f01a-upstream_area.png")
 
 
 def plot_grid_network(lon, lat, uparea, links, stations, outlon, outlat, geometry):
     """Panel (b): show nextxy links between regular computational cell centers."""
     _, _, rows, cols, dest_rows, dest_cols, segments, nonlocal_mask, _ = links
-    fig, ax = plt.subplots(figsize=(8.1, 8.4))
+    fig, ax = plt.subplots(figsize=figure_size(8.1, 8.4))
     west, east, south, north = geometry[3:7]
     image = ax.imshow(np.ma.masked_where(~np.isfinite(uparea) | (uparea <= 0), uparea / 1e6),
                       origin="upper", extent=(west, east, south, north), cmap="YlGnBu",
@@ -393,7 +397,7 @@ def plot_grid_network(lon, lat, uparea, links, stations, outlon, outlat, geometr
                         connect_to="center", show_outlets=False)
     add_common_legend(ax, include_network=True, show_outlets=False)
     format_geographic_axes(ax, BASIN_EXTENT, geometry)
-    ax.set_title("(b) Explicit downstream links between grid-cell centers")
+    ax.set_title("t02-f01b Line River Map:\nConnect Type")
     print(f"Panel (b): {len(segments)} valid downstream links and "
           f"{arrow_count} directed arrows rendered ({local_arrows.U.size} local, "
           f"{flexible_arrows.U.size} flexible).")
@@ -447,7 +451,7 @@ def plot_outlet_network(lon, lat, uparea, links, stations, outlon, outlat,
     if source_error != 0.0 or destination_error != 0.0:
         raise ValueError("Bifurcation endpoints do not match cell outlet coordinates")
 
-    fig, ax = plt.subplots(figsize=(8.5, 9.2))
+    fig, ax = plt.subplots(figsize=figure_size(8.5, 9.2))
     west, east, south, north = geometry[3:7]
     resolution = geometry[2]
     x_edges = west + np.arange(geometry[0] + 1) * resolution
@@ -575,7 +579,7 @@ def plot_outlet_network(lon, lat, uparea, links, stations, outlon, outlat,
     ]
     ax.legend(handles=handles, loc="lower left", fontsize=7, framealpha=0.94)
     format_geographic_axes(ax, PANEL_C_EXTENT, geometry)
-    ax.set_title("(c) Geographic outlet network on the computational grid")
+    ax.set_title("t02-f01c Vector River Map:\nOutlet Bifurcation")
     save_figure(fig, "f01c-outlet_bifurcation.png")
     print(f"Panel (c): {len(main_segments)} main-channel arrows; "
           f"{channel_arrow_count} channel and {overland_arrows.U.size} overland "
@@ -642,7 +646,7 @@ def plot_delta_catchments(lon, lat, uparea, nextx, nexty, outlon, outlat,
     hires_y_edges = hires_north - np.arange(row0, row1 + 1) * hires_resolution
     catchment_edges = boundary_segments(
         subx, suby, subvalid, hires_x_edges, hires_y_edges)
-    fig, ax = plt.subplots(figsize=(10.0, 11.0))
+    fig, ax = plt.subplots(figsize=figure_size(10.0, 11.0))
     catchment_cmap = LinearSegmentedColormap.from_list(
         "catchment_area_light_green",
         ["#FFFFD4", "#D9F0A3", "#78C679", "#31A354"])
@@ -798,11 +802,10 @@ def plot_delta_catchments(lon, lat, uparea, nextx, nexty, outlon, outlat,
                label="15-minute grid boundary"),
     ], loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=3,
         fontsize=6.5, framealpha=0.94, columnspacing=1.15, handlelength=2.0)
-    fig.subplots_adjust(bottom=0.28)
+    fig.subplots_adjust(bottom=0.28, right=0.80)  # Room for the legend and colorbar.
     format_geographic_axes(ax, DELTA_EXTENT, geometry)
-    fig.colorbar(mesh, ax=ax, shrink=0.8,
-                 label="Mapped coarse-grid upstream drainage area (km²)")
-    ax.set_title("(d) 1-minute catchments, outlets, and channel bifurcations")
+    add_aligned_colorbar(fig, ax, mesh, "Mapped coarse-grid upstream drainage area (km²)")
+    ax.set_title("t02-f01d River Map Catchment:\nDelta Pixels")
     save_figure(fig, "f01d-delta_catchments.png")
     distinct = len(set(zip(subx[subvalid].tolist(), suby[subvalid].tolist())))
     print(f"Panel (d): {int(subvalid.sum())} mapped pixels, {distinct} catchments, "

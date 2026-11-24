@@ -11,6 +11,7 @@ import matplotlib.pyplot as plt
 from netCDF4 import Dataset, num2date
 import numpy as np
 from station_csv import DEFAULT_STATION_CSV, read_station_records
+from figure_settings import figure_size, save_full_canvas
 
 # User settings: one continuous period and six one-based map-cell locations.
 RUN_DIR = Path(__file__).resolve().parent / "out"
@@ -177,7 +178,7 @@ with Dataset(ANALYSIS_FILE) as analysis:
                        + timedelta(days=int(day))
                        for day in analysis.variables["time"][:]]
 
-fig, axes = plt.subplots(3, 2, figsize=(15, 10), sharex=True)
+fig, axes = plt.subplots(3, 2, figsize=figure_size(15, 10), sharex=True)
 for station_index, (ax, (station_name, _, _)) in enumerate(zip(axes.flat, STATIONS)):
     for experiment_index, (experiment, label) in enumerate(EXPERIMENTS.items()):
         values = plotted_values[experiment_index, station_index]
@@ -186,7 +187,7 @@ for station_index, (ax, (station_name, _, _)) in enumerate(zip(axes.flat, STATIO
                 linewidth=2.4 if is_default else 1.05,
                 alpha=1.0 if is_default else 0.88,
                 zorder=4 if is_default else 2, label=label)
-    ax.axhline(0, color="black", linewidth=0.6, zorder=1)
+    ax.axhline(0, color="black", linewidth=0.6, linestyle="--", zorder=1)
     ax.grid(alpha=0.2)
     ax.set_title(station_name, loc="left")
     ax.set_ylabel("Discharge (m³/s)")
@@ -197,13 +198,13 @@ for ax in axes[-1, :]:
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%b\n%Y"))
 axes[0, 0].set_xlim(datetime.combine(START_DATE, datetime.min.time()),
                     datetime.combine(END_DATE, datetime.min.time()))
-fig.suptitle("Daily mean discharge at six Mekong model cells\n"
-             "1 May 2001 – 31 March 2002", y=0.99)
+fig.suptitle("t02-f03 Discharge Hydrograph: Four Experiments, 1 May 2001 – 31 March 2002\n"
+             "Negative values indicate flow opposite to the model-defined direction", y=0.99)
 handles, labels = axes[0, 0].get_legend_handles_labels()
 fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.5, 0.935),
            ncol=4, frameon=False)
 fig.tight_layout(rect=(0, 0, 1, 0.90))
 output_path = FIGURE_DIR / "f03-discharge_comparison.png"
-fig.savefig(output_path, dpi=180, bbox_inches="tight")
+save_full_canvas(fig, output_path)
 plt.close(fig)
 print(f"Wrote {output_path}")

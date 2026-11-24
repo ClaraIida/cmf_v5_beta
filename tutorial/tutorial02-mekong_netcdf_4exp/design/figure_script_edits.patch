@@ -1,0 +1,431 @@
+diff --git a/tutorial/tutorial02-mekong_netcdf_4exp/v00-visualize_all.sh b/tutorial/tutorial02-mekong_netcdf_4exp/v00-visualize_all.sh
+index c07ea49e..d573ec07 100755
+--- a/tutorial/tutorial02-mekong_netcdf_4exp/v00-visualize_all.sh
++++ b/tutorial/tutorial02-mekong_netcdf_4exp/v00-visualize_all.sh
+@@ -1,10 +1,30 @@
+ #!/bin/sh
+ # Generate Tutorial 02 map figures and comparisons from map data and completed runs.
+ set -eu
+-SCRIPT_DIR=$(CDPATH= cd "$(dirname "$0")" && pwd -P)
+-PYTHON=${PYTHON:-python3}
++SCRIPT_DIR=$(CDPATH= cd "$(dirname "$0")" && pwd -P)  # Folder that contains this script.
++PYTHON=${PYTHON:-python3}  # ${VAR:-default}: use $PYTHON if set, otherwise python3.
+ 
++# User settings: size and resolution of every saved figure.
++FIG_WIDTH=0    # Complete figure width [inches]; 0 = automatic.
++FIG_HEIGHT=0   # Complete figure height [inches]; 0 = automatic (both 0 keep each figure's designed size).
++DPI=200        # PNG resolution [dots per inch].
++
++# ----------------------------------------------------------------------
++# User settings end here. The figure scripts read the settings below.
++# ----------------------------------------------------------------------
++
++export FIG_WIDTH FIG_HEIGHT DPI
++
++printf '\n[STEP 1/4] Draw the river-network maps (Figures 1a-1d).\n'
+ "$PYTHON" "$SCRIPT_DIR/v01-network_maps.py"
++
++printf '\n[STEP 2/4] Draw the spin-up comparison (Figure 2).\n'
+ "$PYTHON" "$SCRIPT_DIR/v02-spinup_comparison.py"
++
++printf '\n[STEP 3/4] Draw the six-site discharge comparison (Figure 3).\n'
+ "$PYTHON" "$SCRIPT_DIR/v03-discharge_comparison.py"
++
++printf '\n[STEP 4/4] Draw the annual maximum discharge maps (Figure 4).\n'
+ "$PYTHON" "$SCRIPT_DIR/v04-annual_max_discharge.py"
++
++printf '\n[SUCCESS] Figures written to %s/figure\n' "$SCRIPT_DIR"
+diff --git a/tutorial/tutorial02-mekong_netcdf_4exp/v01-network_maps.py b/tutorial/tutorial02-mekong_netcdf_4exp/v01-network_maps.py
+index 1a60cb8c..afac1d6d 100755
+--- a/tutorial/tutorial02-mekong_netcdf_4exp/v01-network_maps.py
++++ b/tutorial/tutorial02-mekong_netcdf_4exp/v01-network_maps.py
+@@ -13,8 +13,11 @@ from matplotlib.path import Path as MplPath
+ from netCDF4 import Dataset
+ import numpy as np
+ 
++from figure_settings import (add_aligned_colorbar, figure_size, save_full_canvas,
++                             set_geographic_ticks)
+ 
+-# User settings: map extents and output resolution for the four figures.
++
++# User settings: map extents for the four figures (size and DPI come from v00-visualize_all.sh).
+ ROOT = Path(__file__).resolve().parents[2]
+ MAP_ROOT = ROOT / "map" / "mekong_15min"
+ NETCDF_DIR = MAP_ROOT / "netcdf"
+@@ -24,7 +27,6 @@ FULL_EXTENT = (90.0, 110.0, 5.0, 35.0)
+ BASIN_EXTENT = (99.5, 108.2, 8.5, 18.5)
+ PANEL_C_EXTENT = (102.0, 108.0, 8.0, 15.0)
+ DELTA_EXTENT = (104.5, 106.8, 9.4, 11.8)
+-FIGURE_DPI = 240
+ 
+ STATIONS = [
+     {"name": "Vientiane", "cell": (51, 69), "station": (102.613, 17.929)},
+@@ -328,15 +330,16 @@ def format_geographic_axes(ax, extent, geometry):
+     xmin, xmax, ymin, ymax = extent
+     ax.set_xlim(xmin, xmax)
+     ax.set_ylim(ymin, ymax)
+-    ax.set_xlabel("Longitude (degrees east)")
+-    ax.set_ylabel("Latitude (degrees north)")
++    ax.set_xlabel("Longitude")
++    ax.set_ylabel("Latitude")
+     geographic_aspect(ax, ymin, ymax)
++    set_geographic_ticks(ax, extent)
+     ax.grid(alpha=0.12, linewidth=0.4)
+ 
+ 
+ def save_figure(fig, name):
+     path = FIGURE_DIR / name
+-    fig.savefig(path, dpi=FIGURE_DPI, bbox_inches="tight")
++    save_full_canvas(fig, path)
+     plt.close(fig)
+     print(f"Wrote {path}")
+ 
+@@ -345,7 +348,7 @@ def plot_uparea(lon, lat, uparea, stations, outlon, outlat, geometry):
+     """Panel (a): show upstream drainage area on the model's regular grid."""
+     river = np.isfinite(uparea) & (uparea > 0)
+     data = np.ma.masked_where(~river, uparea / 1e6)
+-    fig, ax = plt.subplots(figsize=(8.5, 11.5))
++    fig, ax = plt.subplots(figsize=figure_size(8.5, 11.5))
+     west, east, south, north = geometry[3:7]
+     image = ax.imshow(data, origin="upper", extent=(west, east, south, north),
+                       cmap="YlGnBu", norm=LogNorm(vmin=float(data.min()), vmax=float(data.max())),
+@@ -354,15 +357,16 @@ def plot_uparea(lon, lat, uparea, stations, outlon, outlat, geometry):
+                         connect_to="center", show_outlets=False)
+     add_common_legend(ax, show_outlets=False)
+     format_geographic_axes(ax, FULL_EXTENT, geometry)
+-    fig.colorbar(image, ax=ax, shrink=0.72, label="Upstream drainage area (km²)")
+-    ax.set_title("(a) Upstream drainage area on the 15-minute grid")
++    fig.subplots_adjust(right=0.80)  # Room for the colorbar beside the map.
++    add_aligned_colorbar(fig, ax, image, "Upstream drainage area (km²)")
++    ax.set_title("t02-f01a Raster River Map:\nUpstream Area")
+     save_figure(fig, "f01a-upstream_area.png")
+ 
+ 
+ def plot_grid_network(lon, lat, uparea, links, stations, outlon, outlat, geometry):
+     """Panel (b): show nextxy links between regular computational cell centers."""
+     _, _, rows, cols, dest_rows, dest_cols, segments, nonlocal_mask, _ = links
+-    fig, ax = plt.subplots(figsize=(8.1, 8.4))
++    fig, ax = plt.subplots(figsize=figure_size(8.1, 8.4))
+     west, east, south, north = geometry[3:7]
+     image = ax.imshow(np.ma.masked_where(~np.isfinite(uparea) | (uparea <= 0), uparea / 1e6),
+                       origin="upper", extent=(west, east, south, north), cmap="YlGnBu",
+@@ -393,7 +397,7 @@ def plot_grid_network(lon, lat, uparea, links, stations, outlon, outlat, geometr
+                         connect_to="center", show_outlets=False)
+     add_common_legend(ax, include_network=True, show_outlets=False)
+     format_geographic_axes(ax, BASIN_EXTENT, geometry)
+-    ax.set_title("(b) Explicit downstream links between grid-cell centers")
++    ax.set_title("t02-f01b Line River Map:\nConnect Type")
+     print(f"Panel (b): {len(segments)} valid downstream links and "
+           f"{arrow_count} directed arrows rendered ({local_arrows.U.size} local, "
+           f"{flexible_arrows.U.size} flexible).")
+@@ -447,7 +451,7 @@ def plot_outlet_network(lon, lat, uparea, links, stations, outlon, outlat,
+     if source_error != 0.0 or destination_error != 0.0:
+         raise ValueError("Bifurcation endpoints do not match cell outlet coordinates")
+ 
+-    fig, ax = plt.subplots(figsize=(8.5, 9.2))
++    fig, ax = plt.subplots(figsize=figure_size(8.5, 9.2))
+     west, east, south, north = geometry[3:7]
+     resolution = geometry[2]
+     x_edges = west + np.arange(geometry[0] + 1) * resolution
+@@ -575,7 +579,7 @@ def plot_outlet_network(lon, lat, uparea, links, stations, outlon, outlat,
+     ]
+     ax.legend(handles=handles, loc="lower left", fontsize=7, framealpha=0.94)
+     format_geographic_axes(ax, PANEL_C_EXTENT, geometry)
+-    ax.set_title("(c) Geographic outlet network on the computational grid")
++    ax.set_title("t02-f01c Vector River Map:\nOutlet Bifurcation")
+     save_figure(fig, "f01c-outlet_bifurcation.png")
+     print(f"Panel (c): {len(main_segments)} main-channel arrows; "
+           f"{channel_arrow_count} channel and {overland_arrows.U.size} overland "
+@@ -642,7 +646,7 @@ def plot_delta_catchments(lon, lat, uparea, nextx, nexty, outlon, outlat,
+     hires_y_edges = hires_north - np.arange(row0, row1 + 1) * hires_resolution
+     catchment_edges = boundary_segments(
+         subx, suby, subvalid, hires_x_edges, hires_y_edges)
+-    fig, ax = plt.subplots(figsize=(10.0, 11.0))
++    fig, ax = plt.subplots(figsize=figure_size(10.0, 11.0))
+     catchment_cmap = LinearSegmentedColormap.from_list(
+         "catchment_area_light_green",
+         ["#FFFFD4", "#D9F0A3", "#78C679", "#31A354"])
+@@ -798,11 +802,10 @@ def plot_delta_catchments(lon, lat, uparea, nextx, nexty, outlon, outlat,
+                label="15-minute grid boundary"),
+     ], loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=3,
+         fontsize=6.5, framealpha=0.94, columnspacing=1.15, handlelength=2.0)
+-    fig.subplots_adjust(bottom=0.28)
++    fig.subplots_adjust(bottom=0.28, right=0.80)  # Room for the legend and colorbar.
+     format_geographic_axes(ax, DELTA_EXTENT, geometry)
+-    fig.colorbar(mesh, ax=ax, shrink=0.8,
+-                 label="Mapped coarse-grid upstream drainage area (km²)")
+-    ax.set_title("(d) 1-minute catchments, outlets, and channel bifurcations")
++    add_aligned_colorbar(fig, ax, mesh, "Mapped coarse-grid upstream drainage area (km²)")
++    ax.set_title("t02-f01d River Map Catchment:\nDelta Pixels")
+     save_figure(fig, "f01d-delta_catchments.png")
+     distinct = len(set(zip(subx[subvalid].tolist(), suby[subvalid].tolist())))
+     print(f"Panel (d): {int(subvalid.sum())} mapped pixels, {distinct} catchments, "
+diff --git a/tutorial/tutorial02-mekong_netcdf_4exp/v02-spinup_comparison.py b/tutorial/tutorial02-mekong_netcdf_4exp/v02-spinup_comparison.py
+index 16af79e2..cde3ccb0 100755
+--- a/tutorial/tutorial02-mekong_netcdf_4exp/v02-spinup_comparison.py
++++ b/tutorial/tutorial02-mekong_netcdf_4exp/v02-spinup_comparison.py
+@@ -10,6 +10,8 @@ import matplotlib.pyplot as plt
+ from netCDF4 import Dataset, num2date
+ import numpy as np
+ 
++from figure_settings import figure_size, save_full_canvas
++
+ # User settings: this figure uses only the Default experiment's daily NetCDF output.
+ RUN_DIR = Path(__file__).resolve().parent / "out" / "mek_default"
+ FIGURE_DIR = Path(__file__).resolve().parent / "figure"
+@@ -103,7 +105,7 @@ with Dataset(ANALYSIS_FILE) as analysis:
+                        for day in analysis.variables["time"][:]]
+ 
+ FIGURE_DIR.mkdir(parents=True, exist_ok=True)
+-fig, axes = plt.subplots(len(STATIONS), 1, figsize=(13, 13), sharex=True)
++fig, axes = plt.subplots(len(STATIONS), 1, figsize=figure_size(13, 13), sharex=True)
+ for year_index, year in enumerate(YEARS):
+     for station_index, (ax, (name, _, _)) in enumerate(zip(axes, STATIONS)):
+         is_spinup = year == 2000
+@@ -113,16 +115,19 @@ for year_index, year in enumerate(YEARS):
+                 alpha=1.0 if is_spinup else 0.78,
+                 zorder=3 if is_spinup else 2)
+         if year_index == 0:
+-            ax.axhline(0, color="black", linewidth=0.5)
++            ax.axhline(0, color="black", linewidth=0.5, linestyle="--")
+             ax.grid(alpha=0.2)
+             ax.set_ylabel(f"{name}\n(m³/s)")
+ axes[0].legend(ncol=4, title="Model year", frameon=False)
+ axes[-1].xaxis.set_major_locator(mdates.MonthLocator())
+ axes[-1].xaxis.set_major_formatter(mdates.DateFormatter("%b"))
+ axes[-1].set_xlim(datetime(2001, 1, 1), datetime(2002, 1, 1))
+-fig.suptitle("Daily mean discharge by calendar day (Default experiment)\n"
+-             "2000 Feb 29 omitted from overlay; interannual runoff also differs", y=1.005)
+-fig.tight_layout()
+-fig.savefig(FIGURE_DIR / "f02-spinup_comparison.png", dpi=180, bbox_inches="tight")
++fig.suptitle("t02-f02 Discharge Hydrograph: Spin-up Comparison (Default experiment)\n"
++             "2000 Feb 29 omitted from overlay; interannual runoff also differs\n"
++             "Negative values indicate flow opposite to the model-defined direction",
++             y=0.995, va="top")
++# Keep the three-line title inside the saved canvas (about 0.75 inch).
++fig.tight_layout(rect=(0, 0, 1, 1 - 0.75 / fig.get_size_inches()[1]))
++save_full_canvas(fig, FIGURE_DIR / "f02-spinup_comparison.png")
+ plt.close(fig)
+ print(f"Wrote {FIGURE_DIR / 'f02-spinup_comparison.png'}")
+diff --git a/tutorial/tutorial02-mekong_netcdf_4exp/v03-discharge_comparison.py b/tutorial/tutorial02-mekong_netcdf_4exp/v03-discharge_comparison.py
+index d91af0a0..b3bc2080 100755
+--- a/tutorial/tutorial02-mekong_netcdf_4exp/v03-discharge_comparison.py
++++ b/tutorial/tutorial02-mekong_netcdf_4exp/v03-discharge_comparison.py
+@@ -11,6 +11,7 @@ import matplotlib.pyplot as plt
+ from netCDF4 import Dataset, num2date
+ import numpy as np
+ from station_csv import DEFAULT_STATION_CSV, read_station_records
++from figure_settings import figure_size, save_full_canvas
+ 
+ # User settings: one continuous period and six one-based map-cell locations.
+ RUN_DIR = Path(__file__).resolve().parent / "out"
+@@ -177,7 +178,7 @@ with Dataset(ANALYSIS_FILE) as analysis:
+                        + timedelta(days=int(day))
+                        for day in analysis.variables["time"][:]]
+ 
+-fig, axes = plt.subplots(3, 2, figsize=(15, 10), sharex=True)
++fig, axes = plt.subplots(3, 2, figsize=figure_size(15, 10), sharex=True)
+ for station_index, (ax, (station_name, _, _)) in enumerate(zip(axes.flat, STATIONS)):
+     for experiment_index, (experiment, label) in enumerate(EXPERIMENTS.items()):
+         values = plotted_values[experiment_index, station_index]
+@@ -186,7 +187,7 @@ for station_index, (ax, (station_name, _, _)) in enumerate(zip(axes.flat, STATIO
+                 linewidth=2.4 if is_default else 1.05,
+                 alpha=1.0 if is_default else 0.88,
+                 zorder=4 if is_default else 2, label=label)
+-    ax.axhline(0, color="black", linewidth=0.6, zorder=1)
++    ax.axhline(0, color="black", linewidth=0.6, linestyle="--", zorder=1)
+     ax.grid(alpha=0.2)
+     ax.set_title(station_name, loc="left")
+     ax.set_ylabel("Discharge (m³/s)")
+@@ -197,13 +198,13 @@ for ax in axes[-1, :]:
+     ax.xaxis.set_major_formatter(mdates.DateFormatter("%b\n%Y"))
+ axes[0, 0].set_xlim(datetime.combine(START_DATE, datetime.min.time()),
+                     datetime.combine(END_DATE, datetime.min.time()))
+-fig.suptitle("Daily mean discharge at six Mekong model cells\n"
+-             "1 May 2001 – 31 March 2002", y=0.99)
++fig.suptitle("t02-f03 Discharge Hydrograph: Four Experiments, 1 May 2001 – 31 March 2002\n"
++             "Negative values indicate flow opposite to the model-defined direction", y=0.99)
+ handles, labels = axes[0, 0].get_legend_handles_labels()
+ fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.5, 0.935),
+            ncol=4, frameon=False)
+ fig.tight_layout(rect=(0, 0, 1, 0.90))
+ output_path = FIGURE_DIR / "f03-discharge_comparison.png"
+-fig.savefig(output_path, dpi=180, bbox_inches="tight")
++save_full_canvas(fig, output_path)
+ plt.close(fig)
+ print(f"Wrote {output_path}")
+diff --git a/tutorial/tutorial02-mekong_netcdf_4exp/v04-annual_max_discharge.py b/tutorial/tutorial02-mekong_netcdf_4exp/v04-annual_max_discharge.py
+index d9555d50..d03a7396 100644
+--- a/tutorial/tutorial02-mekong_netcdf_4exp/v04-annual_max_discharge.py
++++ b/tutorial/tutorial02-mekong_netcdf_4exp/v04-annual_max_discharge.py
+@@ -16,6 +16,8 @@ from matplotlib.ticker import FuncFormatter
+ from netCDF4 import Dataset, num2date
+ import numpy as np
+ 
++from figure_settings import figure_size, save_full_canvas, set_geographic_ticks
++
+ try:
+     from cmf_colormap import get_cmap
+ except ModuleNotFoundError as exc:
+@@ -508,7 +510,7 @@ def main():
+         "tutorial02_soft_elevation", ["#4D4D4D", "#A0A0A0"])
+     elevation_cmap.set_bad((1, 1, 1, 0))
+ 
+-    fig, axes = plt.subplots(3, 4, figsize=(20, 14.5))
++    fig, axes = plt.subplots(3, 4, figsize=figure_size(20, 14.5))
+     for column, (experiment, label) in enumerate(EXPERIMENTS.items()):
+         raster_ax = axes[0, column]
+         maximum = annual_grids[experiment]
+@@ -526,9 +528,9 @@ def main():
+         raster_ax.set_xlim(98, 109.5)
+         raster_ax.set_ylim(8.5, 22)
+         raster_ax.set_aspect(1 / np.cos(np.deg2rad(11.5)))
+-        raster_ax.set_xlabel("Longitude (°E)")
++        raster_ax.set_xlabel("Longitude")
+         if column == 0:
+-            raster_ax.set_ylabel("Latitude (°N)")
++            raster_ax.set_ylabel("Latitude")
+ 
+         network_ax = axes[1, column]
+         network_ax.set_facecolor("#FAFAFA")
+@@ -551,9 +553,9 @@ def main():
+             ZERO_COLOR, linewidth=1.5, zorder=3)
+         network_ax.set_xlim(*NETWORK_MAPS.PANEL_C_EXTENT[:2])
+         network_ax.set_ylim(*NETWORK_MAPS.PANEL_C_EXTENT[2:])
+-        network_ax.set_xlabel("Longitude (°E)")
++        network_ax.set_xlabel("Longitude")
+         if column == 0:
+-            network_ax.set_ylabel("Latitude (°N)")
++            network_ax.set_ylabel("Latitude")
+         network_ax.set_aspect(1 / np.cos(np.deg2rad(11.5)))
+ 
+         axes[2, column].set_axis_off()
+@@ -595,12 +597,12 @@ def main():
+         )
+         difference_ax.set_xlim(*NETWORK_MAPS.PANEL_C_EXTENT[:2])
+         difference_ax.set_ylim(*NETWORK_MAPS.PANEL_C_EXTENT[2:])
+-        difference_ax.set_xlabel("Longitude (°E)")
++        difference_ax.set_xlabel("Longitude")
+         if panel == 0:
+-            difference_ax.set_ylabel("Latitude (°N)")
++            difference_ax.set_ylabel("Latitude")
+         difference_ax.set_aspect(1 / np.cos(np.deg2rad(11.5)))
+ 
+-    fig.suptitle("Mekong annual maximum absolute daily-mean discharge (2001)", y=0.98)
++    fig.suptitle("t02-f04 Discharge Map: Annual Maximum Absolute Daily-Mean Discharge (2001)", y=0.98)
+     fig.text(0.015, 0.82, "Computational-grid raster", rotation=90,
+              va="center", ha="center", fontsize=10)
+     fig.text(0.015, 0.50, "Geographic river network", rotation=90,
+@@ -641,6 +643,9 @@ def main():
+             center - width / 2, difference_box.y0, width, difference_box.height,
+         ])
+     axes[2, 3].set_axis_off()
++    for map_ax in axes.flat:
++        if map_ax.axison:
++            set_geographic_ticks(map_ax, (*map_ax.get_xlim(), *map_ax.get_ylim()))
+     row_colorbars = [
+         ("Annual maximum absolute daily-mean discharge (m³/s)",
+          ScalarMappable(norm=norm, cmap=cmap), "min"),
+@@ -651,11 +656,10 @@ def main():
+     ]
+     fig.canvas.draw()
+     for row, (label, mappable, extend) in enumerate(row_colorbars):
++        # After drawing, the position is the map area itself, so the colorbar
++        # starts and ends with the maps in its row.
+         bounds = axes[row, 1].get_position()
+-        color_ax = fig.add_axes([
+-            0.925, bounds.y0 + 0.08 * bounds.height,
+-            0.014, 0.84 * bounds.height,
+-        ])
++        color_ax = fig.add_axes([0.925, bounds.y0, 0.014, bounds.height])
+         colorbar = fig.colorbar(mappable, cax=color_ax, extend=extend)
+         if row == 2:
+             colorbar.set_ticks(DIFFERENCE_LEVELS)
+@@ -668,7 +672,7 @@ def main():
+         colorbar.ax.tick_params(labelsize=7)
+ 
+     output = FIGURE_DIR / "f04-annual_max_discharge.png"
+-    fig.savefig(output, dpi=180, bbox_inches="tight")
++    save_full_canvas(fig, output)
+     plt.close(fig)
+     print(f"Daily mean time axis: {len(reference_times)} complete records for {YEAR}; "
+           f"outflw and pthflw are aligned.")
+diff --git a/tutorial/tutorial02-mekong_netcdf_4exp/figure_settings.py b/tutorial/tutorial02-mekong_netcdf_4exp/figure_settings.py
+new file mode 100644
+index 00000000..9ce7df0f
+--- /dev/null
++++ b/tutorial/tutorial02-mekong_netcdf_4exp/figure_settings.py
+@@ -0,0 +1,73 @@
++#!/usr/bin/env python3
++"""Shared output settings for the Tutorial 02 figure scripts.
++
++v00-visualize_all.sh sets FIG_WIDTH, FIG_HEIGHT, and DPI and passes them as
++environment variables, so each setting is maintained in one place. The rules
++follow visualization/figure_making_guideline.md: complete-figure dimensions in
++inches with 0 meaning automatic, the full canvas saved without automatic
++trimming, colorbars as long as their map, and one longitude/latitude tick
++interval per map.
++"""
++import os
++
++from matplotlib.ticker import MultipleLocator
++
++
++def _setting(name, default):
++    """Read a numeric setting from the environment; empty or unset uses the default."""
++    value = os.environ.get(name, "").strip()
++    return float(value) if value else default
++
++
++FIG_WIDTH = _setting("FIG_WIDTH", 0.0)    # Complete figure width [inches]; 0 = automatic.
++FIG_HEIGHT = _setting("FIG_HEIGHT", 0.0)  # Complete figure height [inches]; 0 = automatic.
++DPI = _setting("DPI", 200.0)              # PNG resolution [dots per inch].
++
++
++def figure_size(default_width, default_height):
++    """Return the complete figure size in inches.
++
++    Both settings 0: the script's designed size. One setting fixed: keep the
++    designed width-to-height ratio. Both fixed: use them as given; map axes
++    keep their geographic aspect inside that box.
++    """
++    if FIG_WIDTH > 0 and FIG_HEIGHT > 0:
++        return FIG_WIDTH, FIG_HEIGHT
++    if FIG_HEIGHT > 0:
++        return FIG_HEIGHT * default_width / default_height, FIG_HEIGHT
++    if FIG_WIDTH > 0:
++        return FIG_WIDTH, FIG_WIDTH * default_height / default_width
++    return default_width, default_height
++
++
++def geographic_tick_step(xmin, xmax, ymin, ymax):
++    """Choose one intuitive degree interval for both axes from the shorter map side."""
++    span = min(xmax - xmin, ymax - ymin)
++    for shortest_side, step in ((15.0, 5.0), (6.0, 2.0), (3.0, 1.0)):
++        if span >= shortest_side:
++            return step
++    return 0.5
++
++
++def set_geographic_ticks(ax, extent):
++    """Use the same longitude and latitude major-tick interval on a map."""
++    step = geographic_tick_step(*extent)
++    ax.xaxis.set_major_locator(MultipleLocator(step))
++    ax.yaxis.set_major_locator(MultipleLocator(step))
++
++
++def add_aligned_colorbar(fig, ax, mappable, label, pad=0.015, width=0.022, **kwargs):
++    """Add a vertical colorbar whose top and bottom match the map area.
++
++    The figure is drawn first so the map's geographic aspect ratio is applied
++    before its plotting area is measured.
++    """
++    fig.canvas.draw()
++    box = ax.get_position()
++    color_ax = fig.add_axes([box.x1 + pad, box.y0, width, box.height])
++    return fig.colorbar(mappable, cax=color_ax, label=label, **kwargs)
++
++
++def save_full_canvas(fig, path):
++    """Save the complete canvas at the selected DPI, without automatic trimming."""
++    fig.savefig(path, dpi=DPI)

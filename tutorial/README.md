@@ -71,7 +71,7 @@ repository ZIP as the package.
 | Tutorial | Learning objective | Manual |
 | --- | --- | --- |
 | [Tutorial01 — Get Started](tutorial01-get_started/tutorial_design.md) | Navigate the v5 repository, locate GOSH inputs, build and run a short Mekong example, and find its outputs. | [Beginner manual](tutorial01-get_started/manual_tutorial01-get_started.md) |
-| [Tutorial02 — Mekong NetCDF four-experiment comparison](tutorial02-mekong_netcdf_4exp/tutorial_design.md) | Run annual NetCDF experiments and compare model configurations through hydrograph and spatial output analyses. | Manual not yet prepared. |
+| [Tutorial02 — Mekong NetCDF four-experiment comparison](tutorial02-mekong_netcdf_4exp/tutorial_design.md) | Run annual NetCDF experiments and compare model configurations through hydrograph and spatial output analyses. | Draft manual: [Part A](tutorial02-mekong_netcdf_4exp/tutorial02_manual.md), [Part B](tutorial02-mekong_netcdf_4exp/tutorial02_results.md) |
 
 ## Contributor learning resource
 

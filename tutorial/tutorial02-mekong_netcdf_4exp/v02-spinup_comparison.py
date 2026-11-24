@@ -10,6 +10,8 @@ import matplotlib.pyplot as plt
 from netCDF4 import Dataset, num2date
 import numpy as np
 
+from figure_settings import figure_size, save_full_canvas
+
 # User settings: this figure uses only the Default experiment's daily NetCDF output.
 RUN_DIR = Path(__file__).resolve().parent / "out" / "mek_default"
 FIGURE_DIR = Path(__file__).resolve().parent / "figure"
@@ -103,7 +105,7 @@ with Dataset(ANALYSIS_FILE) as analysis:
                        for day in analysis.variables["time"][:]]
 
 FIGURE_DIR.mkdir(parents=True, exist_ok=True)
-fig, axes = plt.subplots(len(STATIONS), 1, figsize=(13, 13), sharex=True)
+fig, axes = plt.subplots(len(STATIONS), 1, figsize=figure_size(13, 13), sharex=True)
 for year_index, year in enumerate(YEARS):
     for station_index, (ax, (name, _, _)) in enumerate(zip(axes, STATIONS)):
         is_spinup = year == 2000
@@ -113,16 +115,19 @@ for year_index, year in enumerate(YEARS):
                 alpha=1.0 if is_spinup else 0.78,
                 zorder=3 if is_spinup else 2)
         if year_index == 0:
-            ax.axhline(0, color="black", linewidth=0.5)
+            ax.axhline(0, color="black", linewidth=0.5, linestyle="--")
             ax.grid(alpha=0.2)
             ax.set_ylabel(f"{name}\n(m³/s)")
 axes[0].legend(ncol=4, title="Model year", frameon=False)
 axes[-1].xaxis.set_major_locator(mdates.MonthLocator())
 axes[-1].xaxis.set_major_formatter(mdates.DateFormatter("%b"))
 axes[-1].set_xlim(datetime(2001, 1, 1), datetime(2002, 1, 1))
-fig.suptitle("Daily mean discharge by calendar day (Default experiment)\n"
-             "2000 Feb 29 omitted from overlay; interannual runoff also differs", y=1.005)
-fig.tight_layout()
-fig.savefig(FIGURE_DIR / "f02-spinup_comparison.png", dpi=180, bbox_inches="tight")
+fig.suptitle("t02-f02 Discharge Hydrograph: Spin-up Comparison (Default experiment)\n"
+             "2000 Feb 29 omitted from overlay; interannual runoff also differs\n"
+             "Negative values indicate flow opposite to the model-defined direction",
+             y=0.995, va="top")
+# Keep the three-line title inside the saved canvas (about 0.75 inch).
+fig.tight_layout(rect=(0, 0, 1, 1 - 0.75 / fig.get_size_inches()[1]))
+save_full_canvas(fig, FIGURE_DIR / "f02-spinup_comparison.png")
 plt.close(fig)
 print(f"Wrote {FIGURE_DIR / 'f02-spinup_comparison.png'}")

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="330" viewBox="0 0 600 330" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <title>Catchments, outlets, and the two kinds of bifurcation</title>
+  <defs>
+    <marker id="mainHead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#285A9B"/>
+    </marker>
+    <marker id="chanHead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#B2182B"/>
+    </marker>
+    <marker id="overHead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#76B77B"/>
+    </marker>
+  </defs>
+  <rect width="600" height="330" fill="#FFFFFF"/>
+
+  <!-- Square model cells in the background (dashed) -->
+  <g stroke="#B0B0B0" stroke-width="1" stroke-dasharray="4 3" fill="none">
+    <rect x="20" y="30" width="100" height="100"/><rect x="120" y="30" width="100" height="100"/><rect x="220" y="30" width="100" height="100"/>
+    <rect x="20" y="130" width="100" height="100"/><rect x="120" y="130" width="100" height="100"/><rect x="220" y="130" width="100" height="100"/>
+  </g>
+
+  <!-- Unit catchments: the land each cell's river drains, with irregular shapes -->
+  <g stroke="#202020" stroke-width="1.2">
+    <path d="M22,40 L95,32 L132,58 L118,112 L84,138 L40,124 L24,86 z" fill="#DCE8E1"/>
+    <path d="M132,58 L205,36 L238,70 L226,128 L176,150 L118,112 z" fill="#DDE6EF"/>
+    <path d="M84,138 L118,112 L176,150 L170,214 L110,226 L58,198 z" fill="#EDE0E5"/>
+    <path d="M226,128 L300,118 L316,184 L268,226 L196,214 L170,214 L176,150 z" fill="#E4E8D5"/>
+  </g>
+
+  <!-- Grid-cell center of the top-left cell, to show it is not the outlet -->
+  <circle cx="70" cy="80" r="5" fill="#FFFFFF" stroke="#222222" stroke-width="1.2"/>
+
+  <!-- Headwater guide: from the middle of a catchment with no river flowing in to its outlet -->
+  <line x1="66" y1="84" x2="100" y2="120" stroke="#888888" stroke-width="1.2" opacity="0.8"/>
+
+  <!-- Main channel: outlet to outlet -->
+  <g stroke="#285A9B" stroke-width="2.6" fill="none" marker-end="url(#mainHead)">
+    <line x1="104" y1="122" x2="160" y2="146"/>
+    <line x1="170" y1="140" x2="166" y2="205"/>
+    <line x1="210" y1="135" x2="176" y2="144"/>
+  </g>
+  <!-- Channel bifurcation: a real side channel splits off -->
+  <path d="M172,212 Q222,232 260,218" stroke="#B2182B" stroke-width="2.2" fill="none" marker-end="url(#chanHead)"/>
+  <!-- Overland bifurcation: used only when water spreads over the land -->
+  <path d="M172,146 Q225,175 262,214" stroke="#76B77B" stroke-width="2.2" fill="none" marker-end="url(#overHead)"/>
+
+  <!-- Outlets: where each catchment's river leaves it -->
+  <g fill="#FCE4EC" stroke="#D81B60" stroke-width="1.4">
+    <rect x="98" y="116" width="10" height="10"/>
+    <rect x="166" y="140" width="10" height="10"/>
+    <rect x="203" y="128" width="10" height="10"/>
+    <rect x="166" y="206" width="10" height="10"/>
+    <rect x="261" y="212" width="10" height="10"/>
+  </g>
+
+  <!-- Key -->
+  <g transform="translate(345,40)">
+    <text x="0" y="0" font-weight="bold">What the symbols mean</text>
+    <rect x="0" y="14" width="22" height="16" fill="#DDE6EF" stroke="#202020"/>
+    <text x="32" y="27">Unit catchment (drains to one outlet)</text>
+    <rect x="6" y="44" width="10" height="10" fill="#FCE4EC" stroke="#D81B60" stroke-width="1.4"/>
+    <text x="32" y="54">Outlet: where its river leaves it</text>
+    <circle cx="11" cy="76" r="5" fill="#FFFFFF" stroke="#222222" stroke-width="1.2"/>
+    <text x="32" y="80">Grid-cell center (not the outlet)</text>
+    <line x1="0" y1="102" x2="22" y2="102" stroke="#285A9B" stroke-width="2.6" marker-end="url(#mainHead)"/>
+    <text x="32" y="106">Main channel, outlet to outlet</text>
+    <line x1="0" y1="128" x2="22" y2="128" stroke="#B2182B" stroke-width="2.2" marker-end="url(#chanHead)"/>
+    <text x="32" y="132">Channel bifurcation: a real</text>
+    <text x="32" y="148">side channel, used at normal flow</text>
+    <line x1="0" y1="170" x2="22" y2="170" stroke="#76B77B" stroke-width="2.2" marker-end="url(#overHead)"/>
+    <text x="32" y="174">Overland bifurcation: used only</text>
+    <text x="32" y="190">when water spreads over land</text>
+    <line x1="0" y1="212" x2="22" y2="212" stroke="#888888" stroke-width="1.2" opacity="0.8"/>
+    <text x="32" y="216">Headwater guide: drawing aid</text>
+    <text x="32" y="232">only, not a river path</text>
+  </g>
+  <text x="20" y="262" font-size="12" fill="#444444">Catchments follow the land, so they are irregular and need not match the square cells (dashed).</text>
+  <text x="20" y="280" font-size="12" fill="#444444">Colors match Figure 1c.</text>
+</svg>

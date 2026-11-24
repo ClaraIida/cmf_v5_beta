@@ -16,6 +16,8 @@ from matplotlib.ticker import FuncFormatter
 from netCDF4 import Dataset, num2date
 import numpy as np
 
+from figure_settings import figure_size, save_full_canvas, set_geographic_ticks
+
 try:
     from cmf_colormap import get_cmap
 except ModuleNotFoundError as exc:
@@ -508,7 +510,7 @@ def main():
         "tutorial02_soft_elevation", ["#4D4D4D", "#A0A0A0"])
     elevation_cmap.set_bad((1, 1, 1, 0))
 
-    fig, axes = plt.subplots(3, 4, figsize=(20, 14.5))
+    fig, axes = plt.subplots(3, 4, figsize=figure_size(20, 14.5))
     for column, (experiment, label) in enumerate(EXPERIMENTS.items()):
         raster_ax = axes[0, column]
         maximum = annual_grids[experiment]
@@ -526,9 +528,9 @@ def main():
         raster_ax.set_xlim(98, 109.5)
         raster_ax.set_ylim(8.5, 22)
         raster_ax.set_aspect(1 / np.cos(np.deg2rad(11.5)))
-        raster_ax.set_xlabel("Longitude (°E)")
+        raster_ax.set_xlabel("Longitude")
         if column == 0:
-            raster_ax.set_ylabel("Latitude (°N)")
+            raster_ax.set_ylabel("Latitude")
 
         network_ax = axes[1, column]
         network_ax.set_facecolor("#FAFAFA")
@@ -551,9 +553,9 @@ def main():
             ZERO_COLOR, linewidth=1.5, zorder=3)
         network_ax.set_xlim(*NETWORK_MAPS.PANEL_C_EXTENT[:2])
         network_ax.set_ylim(*NETWORK_MAPS.PANEL_C_EXTENT[2:])
-        network_ax.set_xlabel("Longitude (°E)")
+        network_ax.set_xlabel("Longitude")
         if column == 0:
-            network_ax.set_ylabel("Latitude (°N)")
+            network_ax.set_ylabel("Latitude")
         network_ax.set_aspect(1 / np.cos(np.deg2rad(11.5)))
 
         axes[2, column].set_axis_off()
@@ -595,12 +597,12 @@ def main():
         )
         difference_ax.set_xlim(*NETWORK_MAPS.PANEL_C_EXTENT[:2])
         difference_ax.set_ylim(*NETWORK_MAPS.PANEL_C_EXTENT[2:])
-        difference_ax.set_xlabel("Longitude (°E)")
+        difference_ax.set_xlabel("Longitude")
         if panel == 0:
-            difference_ax.set_ylabel("Latitude (°N)")
+            difference_ax.set_ylabel("Latitude")
         difference_ax.set_aspect(1 / np.cos(np.deg2rad(11.5)))
 
-    fig.suptitle("Mekong annual maximum absolute daily-mean discharge (2001)", y=0.98)
+    fig.suptitle("t02-f04 Discharge Map: Annual Maximum Absolute Daily-Mean Discharge (2001)", y=0.98)
     fig.text(0.015, 0.82, "Computational-grid raster", rotation=90,
              va="center", ha="center", fontsize=10)
     fig.text(0.015, 0.50, "Geographic river network", rotation=90,
@@ -641,6 +643,9 @@ def main():
             center - width / 2, difference_box.y0, width, difference_box.height,
         ])
     axes[2, 3].set_axis_off()
+    for map_ax in axes.flat:
+        if map_ax.axison:
+            set_geographic_ticks(map_ax, (*map_ax.get_xlim(), *map_ax.get_ylim()))
     row_colorbars = [
         ("Annual maximum absolute daily-mean discharge (m³/s)",
          ScalarMappable(norm=norm, cmap=cmap), "min"),
@@ -651,11 +656,10 @@ def main():
     ]
     fig.canvas.draw()
     for row, (label, mappable, extend) in enumerate(row_colorbars):
+        # After drawing, the position is the map area itself, so the colorbar
+        # starts and ends with the maps in its row.
         bounds = axes[row, 1].get_position()
-        color_ax = fig.add_axes([
-            0.925, bounds.y0 + 0.08 * bounds.height,
-            0.014, 0.84 * bounds.height,
-        ])
+        color_ax = fig.add_axes([0.925, bounds.y0, 0.014, bounds.height])
         colorbar = fig.colorbar(mappable, cax=color_ax, extend=extend)
         if row == 2:
             colorbar.set_ticks(DIFFERENCE_LEVELS)
@@ -668,7 +672,7 @@ def main():
         colorbar.ax.tick_params(labelsize=7)
 
     output = FIGURE_DIR / "f04-annual_max_discharge.png"
-    fig.savefig(output, dpi=180, bbox_inches="tight")
+    save_full_canvas(fig, output)
     plt.close(fig)
     print(f"Daily mean time axis: {len(reference_times)} complete records for {YEAR}; "
           f"outflw and pthflw are aligned.")
