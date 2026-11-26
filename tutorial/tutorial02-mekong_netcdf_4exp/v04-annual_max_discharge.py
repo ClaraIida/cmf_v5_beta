@@ -510,7 +510,7 @@ def main():
         "tutorial02_soft_elevation", ["#4D4D4D", "#A0A0A0"])
     elevation_cmap.set_bad((1, 1, 1, 0))
 
-    fig, axes = plt.subplots(3, 4, figsize=figure_size(20, 14.5))
+    fig, axes = plt.subplots(3, 4, figsize=figure_size(15.6, 14.5))
     for column, (experiment, label) in enumerate(EXPERIMENTS.items()):
         raster_ax = axes[0, column]
         maximum = annual_grids[experiment]
@@ -593,7 +593,7 @@ def main():
         right_label = EXPERIMENTS[right]
         difference_ax.set_title(
             f"{DIFFERENCE_IMPACTS[panel]}\n{left_label} − {right_label}",
-            fontsize=9,
+            fontsize=11,
         )
         difference_ax.set_xlim(*NETWORK_MAPS.PANEL_C_EXTENT[:2])
         difference_ax.set_ylim(*NETWORK_MAPS.PANEL_C_EXTENT[2:])
@@ -602,13 +602,7 @@ def main():
             difference_ax.set_ylabel("Latitude")
         difference_ax.set_aspect(1 / np.cos(np.deg2rad(11.5)))
 
-    fig.suptitle("t02-f04 Discharge Map: Annual Maximum Absolute Daily-Mean Discharge (2001)", y=0.98)
-    fig.text(0.015, 0.82, "Computational-grid raster", rotation=90,
-             va="center", ha="center", fontsize=10)
-    fig.text(0.015, 0.50, "Geographic river network", rotation=90,
-             va="center", ha="center", fontsize=10)
-    fig.text(0.015, 0.19, "Sequential scheme difference", rotation=90,
-             va="center", ha="center", fontsize=10)
+    fig.suptitle("Largest Daily Discharge in 2001 (t02-f04)", y=0.985)
 
     handles = [
         Line2D([], [], color="#333333", linewidth=1.0,
@@ -618,20 +612,21 @@ def main():
                label="Channel bifurcation (Default only)"),
     ]
     fig.legend(handles=handles, loc="lower center", ncol=2,
-               bbox_to_anchor=(0.49, 0.040), frameon=False, fontsize=8)
+               bbox_to_anchor=(0.5, 0.045), frameon=False, fontsize=12)
     fig.text(
         0.5, 0.005,
-        "Absolute rows show max_t |daily-mean Q|; maxima need not be simultaneous. "
+        "Absolute rows show max_t |daily-mean Q|; maxima need not be simultaneous.\n"
         "Difference row compares adjacent configurations: Default − No Bifurcation, "
-        "No Bifurcation − Kinematic Wave, and Kinematic Wave − No Floodplain; "
+        "No Bifurcation − Kinematic Wave, and Kinematic Wave − No Floodplain;\n"
         "values beyond ±10,000 "
         "m³/s use the end colors; "
         "gray dashed bifurcations are positional references only.",
-        ha="center", va="bottom", fontsize=8,
+        ha="center", va="bottom", fontsize=10,
     )
 
-    fig.subplots_adjust(left=0.055, right=0.90, top=0.94, bottom=0.13,
-                        wspace=0.08, hspace=0.25)
+    # Fixed margins sized to the map shapes, so the maps fill their columns.
+    fig.subplots_adjust(left=0.061, right=0.905, top=0.945, bottom=0.105,
+                        wspace=0.15, hspace=0.25)
     # Center each difference map between the two configuration panels it compares.
     for panel in range(len(DIFFERENCE_PAIRS)):
         left_box = axes[1, panel].get_position()
@@ -655,11 +650,22 @@ def main():
          ScalarMappable(norm=difference_norm, cmap=difference_cmap), "both"),
     ]
     fig.canvas.draw()
-    for row, (label, mappable, extend) in enumerate(row_colorbars):
-        # After drawing, the position is the map area itself, so the colorbar
-        # starts and ends with the maps in its row.
+    # After drawing, each position is the map area itself, so the row labels sit
+    # just left of the first map and the colorbars just right of the last one.
+    fig_width = fig.get_size_inches()[0]
+    first_map_left = axes[0, 0].get_position().x0
+    last_map_right = axes[0, -1].get_position().x1
+    for row, row_label in enumerate(("Computational-grid raster",
+                                     "Geographic river network",
+                                     "Sequential scheme difference")):
         bounds = axes[row, 1].get_position()
-        color_ax = fig.add_axes([0.925, bounds.y0, 0.014, bounds.height])
+        fig.text(first_map_left - 0.75 / fig_width, (bounds.y0 + bounds.y1) / 2,
+                 row_label, rotation=90, va="center", ha="center", fontsize=12)
+    for row, (label, mappable, extend) in enumerate(row_colorbars):
+        # The colorbar starts and ends with the maps in its row.
+        bounds = axes[row, 1].get_position()
+        color_ax = fig.add_axes([last_map_right + 0.25 / fig_width, bounds.y0,
+                                 0.28 / fig_width, bounds.height])
         colorbar = fig.colorbar(mappable, cax=color_ax, extend=extend)
         if row == 2:
             colorbar.set_ticks(DIFFERENCE_LEVELS)
@@ -668,8 +674,8 @@ def main():
             colorbar.set_ticks(ticks)
             colorbar.ax.yaxis.set_major_formatter(
                 FuncFormatter(lambda value, _position: f"{value:,.0f}"))
-        colorbar.set_label(label, fontsize=8)
-        colorbar.ax.tick_params(labelsize=7)
+        colorbar.set_label(label, fontsize=10)
+        colorbar.ax.tick_params(labelsize=9)
 
     output = FIGURE_DIR / "f04-annual_max_discharge.png"
     save_full_canvas(fig, output)

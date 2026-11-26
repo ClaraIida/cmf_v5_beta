@@ -10,6 +10,7 @@ interval per map.
 """
 import os
 
+import matplotlib
 from matplotlib.ticker import MultipleLocator
 
 
@@ -22,6 +23,10 @@ def _setting(name, default):
 FIG_WIDTH = _setting("FIG_WIDTH", 0.0)    # Complete figure width [inches]; 0 = automatic.
 FIG_HEIGHT = _setting("FIG_HEIGHT", 0.0)  # Complete figure height [inches]; 0 = automatic.
 DPI = _setting("DPI", 200.0)              # PNG resolution [dots per inch].
+BASE_FONT_SIZE = 12.0                     # Default text size [pt]; Matplotlib's default is 10.
+
+# Titles, axis labels, and tick labels scale from this size in every figure script.
+matplotlib.rcParams["font.size"] = BASE_FONT_SIZE
 
 
 def figure_size(default_width, default_height):

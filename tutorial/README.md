@@ -58,7 +58,7 @@ tutorial's `design/` directory. Keep figures used as examples under
 without generated images in a learner package. A learner package excludes
 `design/`, completed solutions, build products, modified inputs, model outputs,
 and other completed learner artifacts. It includes starting materials,
-required shared inputs, manuals, approved reference figures, and an empty
+required shared inputs, manuals, the shared `tutorial/glossary.md`, approved reference figures, and an empty
 generated-output location where appropriate. A GitHub checkout is a developer
 repository, not automatically a prepared learner package. There is currently
 no tutorial package assembler; the v4-oriented `doc/make_package.sh` is not a
@@ -71,7 +71,7 @@ repository ZIP as the package.
 | Tutorial | Learning objective | Manual |
 | --- | --- | --- |
 | [Tutorial01 — Get Started](tutorial01-get_started/tutorial_design.md) | Navigate the v5 repository, locate GOSH inputs, build and run a short Mekong example, and find its outputs. | [Beginner manual](tutorial01-get_started/manual_tutorial01-get_started.md) |
-| [Tutorial02 — Mekong NetCDF four-experiment comparison](tutorial02-mekong_netcdf_4exp/tutorial_design.md) | Run annual NetCDF experiments and compare model configurations through hydrograph and spatial output analyses. | Draft manual: [Part A](tutorial02-mekong_netcdf_4exp/tutorial02_manual.md), [Part B](tutorial02-mekong_netcdf_4exp/tutorial02_results.md) |
+| [Tutorial02 — Mekong NetCDF four-experiment comparison](tutorial02-mekong_netcdf_4exp/tutorial_design.md) | Run annual NetCDF experiments and compare model configurations through hydrograph and spatial output analyses. | Draft manual: [Part A](tutorial02-mekong_netcdf_4exp/Tutorial_02_Manual_Part_A.md), [Part B](tutorial02-mekong_netcdf_4exp/Tutorial_02_Manual_Part_B.md) |
 
 ## Contributor learning resource
 
@@ -91,6 +91,7 @@ validated Tutorial03 package.
 | This `README.md` | Framework principles, overview, and tutorial index. |
 | [`how_to_develop_tutorials.md`](how_to_develop_tutorials.md) | Human-facing development and review workflow. |
 | [`agent_tutorial_development.md`](agent_tutorial_development.md), [`agent_manual_authoring.md`](agent_manual_authoring.md) | Reusable AI instructions for executable tutorials and learner manuals. |
+| [`glossary.md`](glossary.md) | Plain-language glossary of terms shared by all tutorial manuals. |
 | `<tutorial>/tutorial_design.md`, `<tutorial>/design/manual_design.md` | Tutorial-specific experiment and educational design, including required learner actions and completion criteria. |
 | `<tutorial>/manual_*.md` | Learner-facing guide to performing the experiment and checking its learning goals. |
 | [`tutorial_requirements.csv`](tutorial_requirements.csv) | One-row-per-tutorial summary and design review of learner objectives, required operations, provided materials, intentionally absent artifacts, learner results, and compliance checks. It is a review aid, not a replacement for the individual specifications. |

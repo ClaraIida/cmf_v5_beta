@@ -7,6 +7,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.collections import LineCollection
 from matplotlib.colors import BoundaryNorm, LinearSegmentedColormap, ListedColormap, LogNorm
+from matplotlib.legend_handler import HandlerTuple
 from matplotlib.lines import Line2D
 from matplotlib.patches import FancyArrowPatch, Patch
 from matplotlib.path import Path as MplPath
@@ -44,6 +45,9 @@ LABEL_OFFSETS = {
     "My Thuan": (7, 9),
     "Can Tho": (7, -14),
 }
+# Figure 1c shows outlet squares just south of Prek Kdam and Can Tho, so their
+# names go to the left of the station cross there instead of over the outlet.
+OUTLET_MAP_LABEL_OFFSETS = {**LABEL_OFFSETS, "Prek Kdam": (-72, -4), "Can Tho": (-58, -4)}
 
 
 def read_map_data():
@@ -106,68 +110,6 @@ def read_catchment_mapping(geometry, river_cells):
     if np.any(valid & ~maps_to_river):
         raise ValueError("catmxy assigns high-resolution pixels to non-river map cells")
     return catmx, catmy, valid
-
-
-def compute_headwater_guides(geometry, river_cells, destination_rows,
-                             destination_cols, catmx, catmy, catvalid,
-                             outlon, outlat):
-    """Return centroid-to-outlet segments for cells without incoming main links."""
-    nx, ny, _, _, _, _, _, _, _, hires_resolution, hires_west, _, _, hires_north = geometry
-    ncell = nx * ny
-    incoming_count = np.bincount(
-        destination_rows * nx + destination_cols, minlength=ncell
-    ).reshape(ny, nx)
-    headwater_ids = np.flatnonzero((river_cells & (incoming_count == 0)).ravel())
-
-    # catmxy stores the assigned coarse one-based x/y indices in two int16 records.
-    # Only pixels with an in-range assignment are included; missing and unassigned
-    # sentinels have already been excluded by read_catchment_mapping().
-    pixel_rows, pixel_cols = np.nonzero(catvalid)
-    labels = ((catmy[catvalid].astype(np.int64) - 1) * nx
-              + catmx[catvalid].astype(np.int64) - 1)
-    pixel_counts = np.bincount(labels, minlength=ncell)
-    longitude_sums = np.bincount(
-        labels, weights=hires_west + (pixel_cols + 0.5) * hires_resolution,
-        minlength=ncell)
-    latitude_sums = np.bincount(
-        labels, weights=hires_north - (pixel_rows + 0.5) * hires_resolution,
-        minlength=ncell)
-    centroid_lon = np.full(ncell, np.nan)
-    centroid_lat = np.full(ncell, np.nan)
-    np.divide(longitude_sums, pixel_counts, out=centroid_lon, where=pixel_counts > 0)
-    np.divide(latitude_sums, pixel_counts, out=centroid_lat, where=pixel_counts > 0)
-
-    valid_centroid = pixel_counts[headwater_ids] > 0
-    valid_outlet = (
-        np.isfinite(outlon.ravel()[headwater_ids]) &
-        np.isfinite(outlat.ravel()[headwater_ids]) &
-        (outlon.ravel()[headwater_ids] != -9999) &
-        (outlat.ravel()[headwater_ids] != -9999)
-    )
-    guide_ids = headwater_ids[valid_centroid & valid_outlet]
-    segments = np.stack((
-        np.column_stack((centroid_lon[guide_ids], centroid_lat[guide_ids])),
-        np.column_stack((outlon.ravel()[guide_ids], outlat.ravel()[guide_ids]))
-    ), axis=1)
-
-    if not np.all(np.isfinite(segments)):
-        raise ValueError("A headwater guide has a non-finite centroid or outlet")
-    expected_outlets = np.column_stack((outlon.ravel()[guide_ids], outlat.ravel()[guide_ids]))
-    if not np.array_equal(segments[:, 1, :], expected_outlets):
-        raise ValueError("A headwater guide does not terminate at its cell outlet")
-
-    headwater_rows, headwater_cols = np.unravel_index(headwater_ids, (ny, nx))
-    touches_map_edge = (
-        (headwater_rows == 0) | (headwater_rows == ny - 1) |
-        (headwater_cols == 0) | (headwater_cols == nx - 1)
-    )
-    stats = {
-        "detected": int(headwater_ids.size),
-        "valid_centroids": int(np.count_nonzero(valid_centroid)),
-        "plotted": int(guide_ids.size),
-        "map_edge_candidates": int(np.count_nonzero(touches_map_edge)),
-    }
-    return segments, stats
 
 
 def map_station_pixels(stations, geometry, catmx, catmy, valid):
@@ -254,7 +196,7 @@ def add_station_markers(ax, stations, lon, lat, outlon, outlat,
                         connector_linestyle="solid", connector_linewidth=0.65,
                         connector_alpha=0.85, connector_zorder=6,
                         station_linewidth=1.2, station_zorder=9,
-                        outlet_zorder=8):
+                        outlet_zorder=8, label_offsets=LABEL_OFFSETS):
     """Show station, grid-center, and outlet locations with selected connectors."""
     connector_segments = []
     for station in stations:
@@ -282,9 +224,12 @@ def add_station_markers(ax, stations, lon, lat, outlon, outlat,
                        facecolors=outlet_facecolor, edgecolors=outlet_edgecolor, s=25,
                        linewidths=0.7, zorder=outlet_zorder)
         if labels:
+            # A semi-transparent white box keeps each name readable over the map colors.
             ax.annotate(station["name"], station["station"],
-                        xytext=LABEL_OFFSETS[station["name"]],
-                        textcoords="offset points", fontsize=8, zorder=10)
+                        xytext=label_offsets[station["name"]],
+                        textcoords="offset points", fontsize=11.5, zorder=10,
+                        bbox=dict(boxstyle="round,pad=0.15", facecolor="white",
+                                  edgecolor="none", alpha=0.7))
 
 
 def add_common_legend(ax, include_network=False, show_outlets=True):
@@ -308,7 +253,7 @@ def add_common_legend(ax, include_network=False, show_outlets=True):
             Line2D([], [], color="#f28e2b", linewidth=1.5,
                    label="Flexible link (>8-neighbor)"),
         ])
-    ax.legend(handles=handles, loc="lower left", fontsize=7, framealpha=0.9)
+    ax.legend(handles=handles, loc="lower left", fontsize=11, framealpha=0.9)
 
 
 def add_directional_arrow(ax, segment, color, linewidth=0.8,
@@ -348,7 +293,7 @@ def plot_uparea(lon, lat, uparea, stations, outlon, outlat, geometry):
     """Panel (a): show upstream drainage area on the model's regular grid."""
     river = np.isfinite(uparea) & (uparea > 0)
     data = np.ma.masked_where(~river, uparea / 1e6)
-    fig, ax = plt.subplots(figsize=figure_size(8.5, 11.5))
+    fig, ax = plt.subplots(figsize=figure_size(7.9, 10.6))
     west, east, south, north = geometry[3:7]
     image = ax.imshow(data, origin="upper", extent=(west, east, south, north),
                       cmap="YlGnBu", norm=LogNorm(vmin=float(data.min()), vmax=float(data.max())),
@@ -357,16 +302,17 @@ def plot_uparea(lon, lat, uparea, stations, outlon, outlat, geometry):
                         connect_to="center", show_outlets=False)
     add_common_legend(ax, show_outlets=False)
     format_geographic_axes(ax, FULL_EXTENT, geometry)
-    fig.subplots_adjust(right=0.80)  # Room for the colorbar beside the map.
+    # Fixed margins sized to the map's shape; the right margin holds the colorbar.
+    fig.subplots_adjust(left=0.11, right=0.84, bottom=0.065, top=0.945)
     add_aligned_colorbar(fig, ax, image, "Upstream drainage area (km²)")
-    ax.set_title("t02-f01a Raster River Map:\nUpstream Area")
+    ax.set_title("Upstream Drainage Area (t02-f01a)")
     save_figure(fig, "f01a-upstream_area.png")
 
 
 def plot_grid_network(lon, lat, uparea, links, stations, outlon, outlat, geometry):
     """Panel (b): show nextxy links between regular computational cell centers."""
     _, _, rows, cols, dest_rows, dest_cols, segments, nonlocal_mask, _ = links
-    fig, ax = plt.subplots(figsize=figure_size(8.1, 8.4))
+    fig, ax = plt.subplots(figsize=figure_size(7.3, 8.4))
     west, east, south, north = geometry[3:7]
     image = ax.imshow(np.ma.masked_where(~np.isfinite(uparea) | (uparea <= 0), uparea / 1e6),
                       origin="upper", extent=(west, east, south, north), cmap="YlGnBu",
@@ -397,7 +343,8 @@ def plot_grid_network(lon, lat, uparea, links, stations, outlon, outlat, geometr
                         connect_to="center", show_outlets=False)
     add_common_legend(ax, include_network=True, show_outlets=False)
     format_geographic_axes(ax, BASIN_EXTENT, geometry)
-    ax.set_title("t02-f01b Line River Map:\nConnect Type")
+    fig.subplots_adjust(left=0.12, right=0.96, bottom=0.08, top=0.935)  # Map fills the canvas.
+    ax.set_title("Downstream Links Between Cells (t02-f01b)")
     print(f"Panel (b): {len(segments)} valid downstream links and "
           f"{arrow_count} directed arrows rendered ({local_arrows.U.size} local, "
           f"{flexible_arrows.U.size} flexible).")
@@ -405,7 +352,7 @@ def plot_grid_network(lon, lat, uparea, links, stations, outlon, outlat, geometr
 
 
 def plot_outlet_network(lon, lat, uparea, links, stations, outlon, outlat,
-                        bsncol, bif, geometry, headwater_guides, headwater_stats):
+                        bsncol, bif, geometry):
     """Panel (c): show outlet connectivity, basin colors, and bifurcations."""
     _, _, rows, cols, dest_rows, dest_cols, _, _, _ = links
     main_segments = np.stack(
@@ -451,30 +398,27 @@ def plot_outlet_network(lon, lat, uparea, links, stations, outlon, outlat,
     if source_error != 0.0 or destination_error != 0.0:
         raise ValueError("Bifurcation endpoints do not match cell outlet coordinates")
 
-    fig, ax = plt.subplots(figsize=figure_size(8.5, 9.2))
+    fig, ax = plt.subplots(figsize=figure_size(7.9, 9.2))
     west, east, south, north = geometry[3:7]
     resolution = geometry[2]
     x_edges = west + np.arange(geometry[0] + 1) * resolution
     y_edges = north - np.arange(geometry[1] + 1) * resolution
-    basin_cmap = ListedColormap(
-        ["#DCE8E1", "#E8E3D7", "#DDE6EF", "#EDE0E5", "#E4E8D5"])
+    basin_colors = ["#DCE8E1", "#E8E3D7", "#DDE6EF", "#EDE0E5", "#E4E8D5"]
+    basin_alpha = 0.72
+    basin_cmap = ListedColormap(basin_colors)
     basin_cmap.set_bad("white")
     basin_norm = BoundaryNorm(np.arange(0.5, 6.5, 1), basin_cmap.N)
     basin_values = np.ma.masked_where((bsncol < 1) | (bsncol > 5), bsncol)
     ax.imshow(basin_values, origin="upper", extent=(west, east, south, north),
               cmap=basin_cmap, norm=basin_norm, interpolation="nearest",
-              alpha=0.72, zorder=0)
+              alpha=basin_alpha, zorder=0)
     ax.vlines(x_edges, south, north, colors="#777777", linewidth=0.32,
               alpha=0.42, zorder=1)
     ax.hlines(y_edges, west, east, colors="#777777", linewidth=0.32,
               alpha=0.42, zorder=1)
-    guide_collection = LineCollection(
-        headwater_guides, colors="#888888", linewidths=0.7,
-        linestyles="solid", alpha=0.65, zorder=1.5, clip_on=True)
-    ax.add_collection(guide_collection)
     area_groups = np.digitize(
         np.log10(source_area), np.quantile(np.log10(source_area), [0.25, 0.5, 0.75]))
-    # Quiver widths are inches; all four classes exceed the 0.7-pt headwater guides.
+    # Quiver widths are inches.
     main_widths = (0.014, 0.018, 0.024, 0.032)
     main_colors = ("#7FA6D6", "#4F80BF", "#285A9B", "#103A70")
     main_arrows = []
@@ -556,7 +500,8 @@ def plot_outlet_network(lon, lat, uparea, links, stations, outlon, outlat,
                         connector_linestyle=STATION_LINK_STYLE,
                         connector_linewidth=1.0, connector_alpha=0.8,
                         connector_zorder=1.8, station_linewidth=1.9,
-                        station_zorder=9, outlet_zorder=9)
+                        station_zorder=9, outlet_zorder=9,
+                        label_offsets=OUTLET_MAP_LABEL_OFFSETS)
     handles = [
         Line2D([], [], color=STATION_COLOR, marker="x", linestyle="None",
                label="Station coordinate"),
@@ -570,16 +515,17 @@ def plot_outlet_network(lon, lat, uparea, links, stations, outlon, outlat,
         Line2D([], [], color=bif_colors[2], linewidth=0.7,
                label="Channel bifurcation (path-width colors)"),
         Line2D([], [], color="#76B77B", linewidth=1.0, label="Overland bifurcation"),
-        Line2D([], [], color="#888888", linewidth=0.7,
-               alpha=0.65, label="Headwater catchment guide"),
-        Patch(facecolor="#DDE6EF", edgecolor="none", label="Basin color class (bsncol.nc)"),
-        Line2D([], [], marker="s", linestyle="None", markersize=7,
-               markerfacecolor="none", markeredgecolor="#777777",
-               markeredgewidth=0.6, label="15-minute grid boundary"),
+        # One legend row shows all five river-basin display colors side by side.
+        tuple(Patch(facecolor=color, edgecolor="none", alpha=basin_alpha)
+              for color in basin_colors),
     ]
-    ax.legend(handles=handles, loc="lower left", fontsize=7, framealpha=0.94)
+    labels = [handle.get_label() for handle in handles[:-1]] + [
+        "River basin (5 display colors, bsncol.nc)"]
+    ax.legend(handles=handles, labels=labels, loc="lower left", fontsize=11,
+              framealpha=0.94, handler_map={tuple: HandlerTuple(ndivide=None, pad=0)})
     format_geographic_axes(ax, PANEL_C_EXTENT, geometry)
-    ax.set_title("t02-f01c Vector River Map:\nOutlet Bifurcation")
+    fig.subplots_adjust(left=0.11, right=0.96, bottom=0.075, top=0.94)  # Map fills the canvas.
+    ax.set_title("Outlets, Main Channels, and Bifurcations (t02-f01c)")
     save_figure(fig, "f01c-outlet_bifurcation.png")
     print(f"Panel (c): {len(main_segments)} main-channel arrows; "
           f"{channel_arrow_count} channel and {overland_arrows.U.size} overland "
@@ -587,14 +533,6 @@ def plot_outlet_network(lon, lat, uparea, links, stations, outlon, outlat,
           f"main {max(main_origin_error, main_destination_error):.2g}°, "
           f"channel {max(channel_origin_error, channel_destination_error):.2g}°, "
           f"overland {max(overland_origin_error, overland_destination_error):.2g}°.")
-    print(f"Panel (c) headwater guides: {headwater_stats['detected']} detected; "
-          f"{headwater_stats['valid_centroids']} valid centroids; "
-          f"{headwater_stats['plotted']} plotted; "
-          f"{headwater_stats['map_edge_candidates']} candidates touch the map edge.")
-    if headwater_stats["map_edge_candidates"]:
-        print("WARNING: map-edge cells with no incoming main-channel link are "
-              "connectivity-defined candidates; the regional products cannot "
-              "distinguish genuine headwaters from upstream links outside this map.")
 
 
 def boundary_segments(catmx, catmy, valid, x_edges, y_edges):
@@ -623,8 +561,7 @@ def segments_intersect_extent(segments, extent):
 
 
 def plot_delta_catchments(lon, lat, uparea, nextx, nexty, outlon, outlat,
-                          geometry, catmx, catmy, valid, stations, bif,
-                          headwater_guides):
+                          geometry, catmx, catmy, valid, stations, bif):
     """Panel (d): relate high-resolution catchments, outlets, and delta links."""
     (_, _, _, _, _, _, _, nxhi, nyhi, hires_resolution,
      hires_west, _, _, hires_north) = geometry
@@ -646,7 +583,7 @@ def plot_delta_catchments(lon, lat, uparea, nextx, nexty, outlon, outlat,
     hires_y_edges = hires_north - np.arange(row0, row1 + 1) * hires_resolution
     catchment_edges = boundary_segments(
         subx, suby, subvalid, hires_x_edges, hires_y_edges)
-    fig, ax = plt.subplots(figsize=figure_size(10.0, 11.0))
+    fig, ax = plt.subplots(figsize=figure_size(9.0, 9.3))
     catchment_cmap = LinearSegmentedColormap.from_list(
         "catchment_area_light_green",
         ["#FFFFD4", "#D9F0A3", "#78C679", "#31A354"])
@@ -673,12 +610,6 @@ def plot_delta_catchments(lon, lat, uparea, nextx, nexty, outlon, outlat,
               alpha=0.42, zorder=2.5)
     ax.hlines(y_edges, xmin, xmax, colors="#777777", linewidth=0.42,
               alpha=0.42, zorder=2.5)
-
-    visible_headwater_guides = headwater_guides[
-        segments_intersect_extent(headwater_guides, DELTA_EXTENT)]
-    ax.add_collection(LineCollection(
-        visible_headwater_guides, colors="#888888", linewidths=0.7,
-        alpha=0.65, zorder=2.8))
 
     river = np.isfinite(uparea) & (uparea > 0)
     outlet_rows, outlet_cols = np.where(
@@ -795,24 +726,19 @@ def plot_delta_catchments(lon, lat, uparea, nextx, nexty, outlon, outlat,
                label="Main channel (uparea classes)"),
         Line2D([], [], color=bif_colors[2], linewidth=1.3,
                label="Channel bifurcation (path-width colors)"),
-        Line2D([], [], color="#888888", linewidth=0.7, alpha=0.65,
-               label="Headwater catchment guide"),
-        Line2D([], [], marker="s", markerfacecolor="none",
-               markeredgecolor="#777777", linestyle="None", markersize=7,
-               label="15-minute grid boundary"),
-    ], loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=3,
-        fontsize=6.5, framealpha=0.94, columnspacing=1.15, handlelength=2.0)
-    fig.subplots_adjust(bottom=0.28, right=0.80)  # Room for the legend and colorbar.
+    ], loc="upper center", bbox_to_anchor=(0.5, -0.085), ncol=2,
+        fontsize=10.5, framealpha=0.94, columnspacing=1.15, handlelength=2.0)
+    # Fixed margins: the colorbar sits on the right and the legend below the map.
+    fig.subplots_adjust(left=0.10, right=0.83, bottom=0.20, top=0.945)
     format_geographic_axes(ax, DELTA_EXTENT, geometry)
     add_aligned_colorbar(fig, ax, mesh, "Mapped coarse-grid upstream drainage area (km²)")
-    ax.set_title("t02-f01d River Map Catchment:\nDelta Pixels")
+    ax.set_title("Catchments in the Delta (t02-f01d)")
     save_figure(fig, "f01d-delta_catchments.png")
     distinct = len(set(zip(subx[subvalid].tolist(), suby[subvalid].tolist())))
     print(f"Panel (d): {int(subvalid.sum())} mapped pixels, {distinct} catchments, "
           f"{int(unassigned_land.sum())} unassigned land pixels, "
           f"{len(catchment_edges)} boundaries, {len(channel_indices)} channel "
           f"bifurcation segments (IDs {bif['pth_id'][channel_indices].tolist()}), "
-          f"{len(visible_headwater_guides)} visible headwater guides, "
           f"and {len(visible_segments)} visible nextxy links.")
 
 
@@ -826,9 +752,6 @@ def main():
     map_station_pixels(STATIONS, geometry, catmx, catmy, catvalid)
     invalid_bifurcations = validate_outlets_and_bifurcations(
         STATIONS, geometry, catmx, catmy, catvalid, outlon, outlat, bif)
-    headwater_guides, headwater_stats = compute_headwater_guides(
-        geometry, river, dest_rows, dest_cols, catmx, catmy, catvalid,
-        outlon, outlat)
 
     # Confirm that My Thuan's mapped cell and Can Tho use distinct nextxy reaches.
     my_thuan = next(station for station in STATIONS if station["name"] == "My Thuan")
@@ -889,11 +812,9 @@ def main():
     plot_outlet_network(lon, lat, uparea,
                         (river, mask, rows, cols, dest_rows, dest_cols,
                          segments, nonlocal_mask, invalid),
-                        STATIONS, outlon, outlat, bsncol, bif, geometry,
-                        headwater_guides, headwater_stats)
+                        STATIONS, outlon, outlat, bsncol, bif, geometry)
     plot_delta_catchments(lon, lat, uparea, nextx, nexty, outlon, outlat,
-                          geometry, catmx, catmy, catvalid, STATIONS, bif,
-                          headwater_guides)
+                          geometry, catmx, catmy, catvalid, STATIONS, bif)
 
 
 if __name__ == "__main__":

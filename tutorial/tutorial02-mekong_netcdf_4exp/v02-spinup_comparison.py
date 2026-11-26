@@ -105,7 +105,9 @@ with Dataset(ANALYSIS_FILE) as analysis:
                        for day in analysis.variables["time"][:]]
 
 FIGURE_DIR.mkdir(parents=True, exist_ok=True)
-fig, axes = plt.subplots(len(STATIONS), 1, figsize=figure_size(13, 13), sharex=True)
+# Constrained layout reserves room for the title and labels once, without extra white space.
+fig, axes = plt.subplots(len(STATIONS), 1, figsize=figure_size(13, 13), sharex=True,
+                         layout="constrained")
 for year_index, year in enumerate(YEARS):
     for station_index, (ax, (name, _, _)) in enumerate(zip(axes, STATIONS)):
         is_spinup = year == 2000
@@ -117,17 +119,15 @@ for year_index, year in enumerate(YEARS):
         if year_index == 0:
             ax.axhline(0, color="black", linewidth=0.5, linestyle="--")
             ax.grid(alpha=0.2)
-            ax.set_ylabel(f"{name}\n(m³/s)")
-axes[0].legend(ncol=4, title="Model year", frameon=False)
+            ax.set_title(name, loc="left")
+            ax.set_ylabel("Discharge (m³/s)")
+# Below the panels, as in Figure 3, so the legend text does not cover any curve.
+handles, labels = axes[0].get_legend_handles_labels()
+fig.legend(handles, labels, loc="outside lower center", ncol=4, frameon=False, fontsize=14)
 axes[-1].xaxis.set_major_locator(mdates.MonthLocator())
 axes[-1].xaxis.set_major_formatter(mdates.DateFormatter("%b"))
 axes[-1].set_xlim(datetime(2001, 1, 1), datetime(2002, 1, 1))
-fig.suptitle("t02-f02 Discharge Hydrograph: Spin-up Comparison (Default experiment)\n"
-             "2000 Feb 29 omitted from overlay; interannual runoff also differs\n"
-             "Negative values indicate flow opposite to the model-defined direction",
-             y=0.995, va="top")
-# Keep the three-line title inside the saved canvas (about 0.75 inch).
-fig.tight_layout(rect=(0, 0, 1, 1 - 0.75 / fig.get_size_inches()[1]))
+fig.suptitle("Spin-up Year vs Later Years (t02-f02)")
 save_full_canvas(fig, FIGURE_DIR / "f02-spinup_comparison.png")
 plt.close(fig)
 print(f"Wrote {FIGURE_DIR / 'f02-spinup_comparison.png'}")

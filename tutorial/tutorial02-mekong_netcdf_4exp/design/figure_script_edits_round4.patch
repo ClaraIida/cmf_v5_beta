@@ -1,0 +1,63 @@
+--- a/tutorial/tutorial02-mekong_netcdf_4exp/v01-network_maps.py
++++ b/tutorial/tutorial02-mekong_netcdf_4exp/v01-network_maps.py
+@@ -45,6 +45,9 @@
+     "My Thuan": (7, 9),
+     "Can Tho": (7, -14),
+ }
++# Figure 1c shows outlet squares just south of Prek Kdam and Can Tho, so their
++# names go to the left of the station cross there instead of over the outlet.
++OUTLET_MAP_LABEL_OFFSETS = {**LABEL_OFFSETS, "Prek Kdam": (-72, -4), "Can Tho": (-58, -4)}
+ 
+ 
+ def read_map_data():
+@@ -193,7 +196,7 @@
+                         connector_linestyle="solid", connector_linewidth=0.65,
+                         connector_alpha=0.85, connector_zorder=6,
+                         station_linewidth=1.2, station_zorder=9,
+-                        outlet_zorder=8):
++                        outlet_zorder=8, label_offsets=LABEL_OFFSETS):
+     """Show station, grid-center, and outlet locations with selected connectors."""
+     connector_segments = []
+     for station in stations:
+@@ -223,7 +226,7 @@
+         if labels:
+             # A semi-transparent white box keeps each name readable over the map colors.
+             ax.annotate(station["name"], station["station"],
+-                        xytext=LABEL_OFFSETS[station["name"]],
++                        xytext=label_offsets[station["name"]],
+                         textcoords="offset points", fontsize=11.5, zorder=10,
+                         bbox=dict(boxstyle="round,pad=0.15", facecolor="white",
+                                   edgecolor="none", alpha=0.7))
+@@ -497,7 +500,8 @@
+                         connector_linestyle=STATION_LINK_STYLE,
+                         connector_linewidth=1.0, connector_alpha=0.8,
+                         connector_zorder=1.8, station_linewidth=1.9,
+-                        station_zorder=9, outlet_zorder=9)
++                        station_zorder=9, outlet_zorder=9,
++                        label_offsets=OUTLET_MAP_LABEL_OFFSETS)
+     handles = [
+         Line2D([], [], color=STATION_COLOR, marker="x", linestyle="None",
+                label="Station coordinate"),
+--- a/tutorial/tutorial02-mekong_netcdf_4exp/v02-spinup_comparison.py
++++ b/tutorial/tutorial02-mekong_netcdf_4exp/v02-spinup_comparison.py
+@@ -119,14 +119,15 @@
+         if year_index == 0:
+             ax.axhline(0, color="black", linewidth=0.5, linestyle="--")
+             ax.grid(alpha=0.2)
+-            ax.set_ylabel(f"{name}\n(m³/s)")
+-axes[0].legend(ncol=4, title="Model year", frameon=False, fontsize=14, title_fontsize=14)
++            ax.set_title(name, loc="left")
++            ax.set_ylabel("Discharge (m³/s)")
++# Below the panels, as in Figure 3, so the legend text does not cover any curve.
++handles, labels = axes[0].get_legend_handles_labels()
++fig.legend(handles, labels, loc="outside lower center", ncol=4, frameon=False, fontsize=14)
+ axes[-1].xaxis.set_major_locator(mdates.MonthLocator())
+ axes[-1].xaxis.set_major_formatter(mdates.DateFormatter("%b"))
+ axes[-1].set_xlim(datetime(2001, 1, 1), datetime(2002, 1, 1))
+-fig.suptitle("Spin-up Year vs Later Years, Default Experiment (t02-f02)\n"
+-             "2000 Feb 29 omitted from overlay; interannual runoff also differs\n"
+-             "Negative values indicate flow opposite to the model-defined direction")
++fig.suptitle("Spin-up Year vs Later Years (t02-f02)")
+ save_full_canvas(fig, FIGURE_DIR / "f02-spinup_comparison.png")
+ plt.close(fig)
+ print(f"Wrote {FIGURE_DIR / 'f02-spinup_comparison.png'}")

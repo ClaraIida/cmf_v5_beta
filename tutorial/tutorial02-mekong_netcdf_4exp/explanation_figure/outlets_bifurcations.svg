@@ -30,9 +30,6 @@
   <!-- Grid-cell center of the top-left cell, to show it is not the outlet -->
   <circle cx="70" cy="80" r="5" fill="#FFFFFF" stroke="#222222" stroke-width="1.2"/>
 
-  <!-- Headwater guide: from the middle of a catchment with no river flowing in to its outlet -->
-  <line x1="66" y1="84" x2="100" y2="120" stroke="#888888" stroke-width="1.2" opacity="0.8"/>
-
   <!-- Main channel: outlet to outlet -->
   <g stroke="#285A9B" stroke-width="2.6" fill="none" marker-end="url(#mainHead)">
     <line x1="104" y1="122" x2="160" y2="146"/>
@@ -70,9 +67,6 @@
     <line x1="0" y1="170" x2="22" y2="170" stroke="#76B77B" stroke-width="2.2" marker-end="url(#overHead)"/>
     <text x="32" y="174">Overland bifurcation: used only</text>
     <text x="32" y="190">when water spreads over land</text>
-    <line x1="0" y1="212" x2="22" y2="212" stroke="#888888" stroke-width="1.2" opacity="0.8"/>
-    <text x="32" y="216">Headwater guide: drawing aid</text>
-    <text x="32" y="232">only, not a river path</text>
   </g>
   <text x="20" y="262" font-size="12" fill="#444444">Catchments follow the land, so they are irregular and need not match the square cells (dashed).</text>
   <text x="20" y="280" font-size="12" fill="#444444">Colors match Figure 1c.</text>

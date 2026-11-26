@@ -178,7 +178,9 @@ with Dataset(ANALYSIS_FILE) as analysis:
                        + timedelta(days=int(day))
                        for day in analysis.variables["time"][:]]
 
-fig, axes = plt.subplots(3, 2, figsize=figure_size(15, 10), sharex=True)
+# Constrained layout places the title, legend, and panels without extra white space.
+fig, axes = plt.subplots(3, 2, figsize=figure_size(15, 10), sharex=True,
+                         layout="constrained")
 for station_index, (ax, (station_name, _, _)) in enumerate(zip(axes.flat, STATIONS)):
     for experiment_index, (experiment, label) in enumerate(EXPERIMENTS.items()):
         values = plotted_values[experiment_index, station_index]
@@ -198,12 +200,12 @@ for ax in axes[-1, :]:
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%b\n%Y"))
 axes[0, 0].set_xlim(datetime.combine(START_DATE, datetime.min.time()),
                     datetime.combine(END_DATE, datetime.min.time()))
-fig.suptitle("t02-f03 Discharge Hydrograph: Four Experiments, 1 May 2001 – 31 March 2002\n"
-             "Negative values indicate flow opposite to the model-defined direction", y=0.99)
+fig.suptitle("Daily Discharge at Six Sites, Four Experiments (t02-f03)\n"
+             "1 May 2001 – 31 March 2002\n"
+             "Negative values indicate flow opposite to the model-defined direction")
 handles, labels = axes[0, 0].get_legend_handles_labels()
-fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.5, 0.935),
-           ncol=4, frameon=False)
-fig.tight_layout(rect=(0, 0, 1, 0.90))
+# Below the panels: an outside legend at the top would overlap the title.
+fig.legend(handles, labels, loc="outside lower center", ncol=4, frameon=False, fontsize=14)
 output_path = FIGURE_DIR / "f03-discharge_comparison.png"
 save_full_canvas(fig, output_path)
 plt.close(fig)

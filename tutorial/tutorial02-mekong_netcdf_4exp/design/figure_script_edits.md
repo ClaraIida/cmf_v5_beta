@@ -3,7 +3,9 @@
 Developer-only record of every change made to Dai Yamazaki's Tutorial02 figure
 scripts on the `Tutorial2-Edits` branch. These edits were made at the
 researcher's (Clara's) request on 2026-11-18 **before permission to edit the
-scripts had been obtained from the script owner**. Nothing here is committed.
+scripts had been obtained from the script owner**. The first and second edits
+were later committed on `Tutorial2-Edits` in `5017e6dc`; the third edit
+(2026-11-24) and the fourth edit (2026-11-25) are not committed.
 Keep this file and `figure_script_edits.patch` up to date with any further
 change, so the edits can be removed or reapplied exactly.
 
@@ -36,6 +38,8 @@ No data, calculations, colours, extents, or output file names were changed.
 
 ## Manual temporarily shows `updated_figure/`
 
+**Superseded 2026-11-24:** at the researcher's request, Part B's seven images now point to `figure/` (the latest run, git-ignored) with captions "Your figure from `figure/`."; the `updated_figure/` PNGs are no longer linked. This is a temporary review setting; see `design/manual_design.md`, "Part B images come from `figure/` for review".
+
 At the researcher's request (2026-11-18), the manual shows previews made with
 the edited scripts instead of the approved references. `sample_figure/` is
 unchanged. The scripts still write to `figure/`; the researcher copies the
@@ -53,10 +57,14 @@ To undo this part, reverse each row (old ← new) and delete `updated_figure/`.
 `updated_figure/` is not ignored by Git, so its PNGs would be committed if
 added; keep it out of any commit until the script owner decides.
 
-## Pending figure edits (not made yet)
+## Third edit: listed edits 2–7, plus 8–11 (made 2026-11-24, not committed)
 
-The researcher is listing edits one at a time; Claude makes them all together
-when asked, then the researcher reruns the scripts. Record each here first.
+The researcher listed these edits one at a time and asked for them all on
+2026-11-24. Diff against `5017e6dc`:
+[`figure_script_edits_round3.patch`](figure_script_edits_round3.patch)
+(534 lines; checked with `git apply --check -R`; also covers `figure_settings.py`). The researcher reruns the
+scripts and checks the PNGs; until then `updated_figure/` shows the previous
+previews.
 
 | # | Requested | Edit | Where in the scripts | Knock-on |
 | --- | --- | --- | --- | --- |
@@ -68,9 +76,81 @@ when asked, then the researcher reruns the scripts. Record each here first.
 | 6 | 2026-11-19 | **Figure 1c: remove the headwater guides**, both the thin gray lines on the map and the "Headwater catchment guide" legend entry (researcher's choice: lines and legend, so nothing on the map is unexplained) | `v01-network_maps.py`, `plot_panel_c`: the `guide_collection = LineCollection(headwater_guides, …)` block and `ax.add_collection(guide_collection)`; the `Line2D(…, label="Headwater catchment guide")` legend handle; the comment "all four classes exceed the 0.7-pt headwater guides". Decide with the researcher whether `compute_headwater_guides`, the "Panel (c) headwater guides: …" print and the map-edge `WARNING` (which only describes the guides) also go | **Docs, update together:** B2 paragraph in `tutorial02_results.md` ("…and the thin gray lines are headwater guides…"); `explanation_figure/outlets_bifurcations.svg` (gray guide line and its key entry) and its alt text; B2 entry and item 5 diagram list in `design/manual_design.md` ("Explain that headwater guides in 1c are visual aids"); `tutorial_design.md` §5 panel (c) text; if the `WARNING` goes, B1 expected output ("the `WARNING` about map-edge cells is expected"); glossary "Headwater" if nothing else uses it |
 | 7 | 2026-11-19 | **Figure 1c legend: show all five river-basin colours.** Replace the single patch `Basin color class (bsncol.nc)` (`#DDE6EF`) with five small patches in the real colours `#DCE8E1`, `#E8E3D7`, `#DDE6EF`, `#EDE0E5`, `#E4E8D5` (drawn at the map's alpha 0.72), labelled as river basins, e.g. "River basin (5 display colours, `bsncol.nc`)". The colours mark river basins (which large river a cell drains to), not unit catchments; all five occur in the 1c extent (cells per colour 1–5: 16, 85, 319, 31, 2) | `v01-network_maps.py`, `plot_panel_c`: the `Patch(facecolor="#DDE6EF", …)` legend handle; colours from `basin_cmap` | Five patches in one legend row may need a custom handler (e.g. a tuple of patches with `HandlerTuple`); check the legend still fits the lower-left corner; B2 text and appendix row (c) may need "river basin" wording |
 
+### How the third edit was made
+
+| # | Made as |
+| --- | --- |
+| 2 | Legends +1 pt: `v01` 7 → 8 (1a–1c) and 6.5 → 7.5 (1d); `v02` legend and its title 11 pt; `v03` `fig.legend` 11 pt; `v04` 8 → 9 |
+| 3 | `v01` `add_station_markers`: names 9.5 pt on `bbox=dict(boxstyle="round,pad=0.15", facecolor="white", edgecolor="none", alpha=0.7)` |
+| 4 | `v01`: designed sizes 1a 7.9 × 10.6, 1b 7.3 × 8.4, 1c 7.9 × 9.2, 1d 9.0 × 9.3 in, each with fixed `subplots_adjust` margins sized to the map's shape; 1d legend moved up (`bbox_to_anchor=(0.5, -0.085)`). `v02`, `v03`: `layout="constrained"` instead of `tight_layout(rect=…)`, which had reserved the title space twice; `v03` legend uses `loc="outside lower center"` (below the panels; at the top it overlapped the title in the first rerun). `v04`: width 20 → 15.6 in, margins `left=0.061, right=0.905, top=0.945, bottom=0.085, wspace=0.15`; row labels and colorbars placed from the drawn map positions; footnote split into two lines to fit the narrower canvas |
+| 5 | Titles as listed; `v03` title now three lines (title, date range, negative-values line) |
+| 6 | Researcher's choice (2026-11-24): guides removed **everywhere**, from 1c and 1d with their legend entries, plus `compute_headwater_guides`, the "Panel (c) headwater guides" print, the map-edge `WARNING`, and "visible headwater guides" in the Panel (d) print. Also removed from `explanation_figure/outlets_bifurcations.svg` (line and key entry) |
+| 7 | One legend row of five patches (`HandlerTuple`), labelled "River basin (5 display colors, bsncol.nc)" |
+| 8 | Requested 2026-11-24 after the first rerun: **all figure text 2 pt bigger.** `figure_settings.py` sets `matplotlib.rcParams["font.size"] = 12` (`BASE_FONT_SIZE`; Matplotlib default 10), so default-sized titles, axis and tick labels grow in every script; explicit sizes +2: `v01` station names 9.5 → 11.5; `v04` difference titles 9 → 11, row labels 10 → 12, footnote 8 → 10, colorbar labels 8 → 10, colorbar ticks 7 → 9. To fit: 1d legend in two columns (canvas 9.0 × 9.3 in, `bottom=0.20`); `v04` footnote in three lines, legend at `y=0.045`, `bottom=0.105` |
+| 9 | Same request: **legends a little bigger**, +3 pt from the sizes after edit 2: `v01` 8 → 11 (1a–1c) and 7.5 → 10.5 (1d); `v02` legend and title 11 → 14; `v03` 11 → 14; `v04` 9 → 12 |
+| 10 | Requested 2026-11-24: **ID in brackets after the main title**, e.g. `Outlets, Main Channels, and Bifurcations (t02-f01c)`, for all seven figures. f02 becomes `Spin-up Year vs Later Years, Default Experiment (t02-f02)` to avoid two bracket groups. Departs further from the gallery guideline's ID-first title format (researcher's decision) |
+| 11 | Requested 2026-11-24: **remove self-evident legend entries.** Only "15-minute grid boundary" qualified, in 1c and 1d; the grid lines stay on the maps. Every other entry (stations, links, channels, bifurcations, catchment boundaries, unassigned land, basin colors, year and experiment lines) labels something a reader could not infer, so they stay |
+
+Layout was checked with placeholder-data mock-ups at the new sizes and margins
+(nothing clipped; no overlaps). The researcher's first rerun (2026-11-24, 16:24) showed the `v03` legend overlapping the title and about 0.6 in spare under the 1d legend; both were fixed, and `v04` did not run because the shell's `python3` was not the repository `.venv`.
+
+Documentation changed with it (undo together): Part B §2 (`WARNING` sentence),
+§3 (guide sentence replaced by a river-basin sentence; diagram alt text), the
+§3 map-file dropdown row 1c; `design/manual_design.md` diagram list, §B2 and
+§B3 entries; `tutorial_design.md` Section 4.3 panel (c), the panel paragraph,
+and the network-visualization row.
+
+## Fourth edit: listed edits 12–15 (made 2026-11-25, not committed)
+
+The researcher listed these edits one at a time and asked for them all on
+2026-11-25. Diff against the scripts after the third edit:
+[`figure_script_edits_round4.patch`](figure_script_edits_round4.patch)
+(63 lines; `v01` and `v02` only; checked with `git apply --check -R`). The scripts are frozen again;
+future edits go into a new pending list first.
+
+| # | Requested | Edit | Where in the scripts | Knock-on |
+| --- | --- | --- | --- | --- |
+| 12 | 2026-11-25 | **Figure 1c: station labels off the outlet squares.** The "Can Tho" and "Prek Kdam" boxes cover their outlets, so learners cannot see what starts there. Move each label so its outlet stays visible; Stung Treng and My Thuan are already clear. | `v01`: `LABEL_OFFSETS` (line 40), used by `add_station_markers` for all four Figure 1 maps, so check 1a, 1b and 1d after the change, or give 1c its own offsets | None in the manual: Part B §3 **Check the result** now uses My Thuan in Figure 1d (2026-11-25), so it does not depend on this edit; the edit only makes the Figure 1c labels easier to read |
+| 13 | 2026-11-25 | **Figure 2: short title only.** Keep the first line without the experiment name, `Spin-up Year vs Later Years (t02-f02)`, and remove the two descriptive lines ("2000 Feb 29 omitted from overlay; interannual runoff also differs" and "Negative values indicate flow opposite to the model-defined direction"); the caption carries them (researcher: description belongs in the caption). The dashed zero line stays. | `v02`: `fig.suptitle` (line 127) | Done in the manual already (2026-11-25): Part B Figure 2 caption names Default, the omitted 29 February, and what negative discharge means; the runoff point is in the sentence after the figure. Check the reclaimed space above the panels after the change |
+| 14 | 2026-11-25 | **Figure 2: site names as panel titles, discharge on the y axis.** Put each site's name (e.g. "Prek Kdam (Tonle Sap)") as a title above its panel, and label every y axis `Discharge (m³/s)` instead of the site name and unit. Matches Figure 3, which already titles each panel with its site. | `v02`: in the plotting loop (lines 119–122), replace `ax.set_ylabel(f"{name}\n(m³/s)")` with `ax.set_title(name, loc="left")` and `ax.set_ylabel("Discharge (m³/s)")` | Check that the 2000–2003 legend in the top panel does not cover the Vientiane title, and that the six titles fit with the constrained layout. No manual change: the caption already says "at six sites" and "Daily discharge (m³/s)" |
+| 15 | 2026-11-25 | **Figure 2 legend: no title, off the plot lines.** Remove the legend title "Model year" and move the legend out of the top panel, where its text covers the Vientiane curves, to one row below the panels, as in Figure 3. | `v02` line 123: replace `axes[0].legend(ncol=4, title="Model year", frameon=False, fontsize=14, title_fontsize=14)` with `handles, labels = axes[0].get_legend_handles_labels()` and `fig.legend(handles, labels, loc="outside lower center", ncol=4, frameon=False, fontsize=14)` (same call as `v03` line 208; works with the constrained layout, Matplotlib 3.11.2 in `.venv`) | Check that the legend sits below the month labels without overlapping them. No manual change: the caption already says the thick line is 2000, the spin-up year |
+
+### How the fourth edit was made
+
+| # | Made as |
+| --- | --- |
+| 12 | `v01`: new `OUTLET_MAP_LABEL_OFFSETS` (Prek Kdam `(-72, -4)`, Can Tho `(-58, -4)`, others as `LABEL_OFFSETS`) and a `label_offsets` argument to `add_station_markers`, passed only by Figure 1c; 1a, 1b and 1d unchanged. Both names now sit left of the station cross |
+| 13 | `v02`: `fig.suptitle("Spin-up Year vs Later Years (t02-f02)")`, one line |
+| 14 | `v02`: `ax.set_title(name, loc="left")` and `ax.set_ylabel("Discharge (m³/s)")` for every panel |
+| 15 | `v02`: `fig.legend(handles, labels, loc="outside lower center", ncol=4, frameon=False, fontsize=14)`, no legend title |
+
+Checked by drawing Figures 1a–1d and Figure 2 into a scratch folder from the map files and the saved `out/analysis/v02_spinup_station_discharge.nc` (the learner's `figure/` and `out/analysis/` were not touched): both outlets in 1c are visible; in Figure 2 the six titles, y labels and the legend below the month labels fit without overlap. The researcher reruns `v00` to regenerate `figure/`.
+
+Documentation changed with it (undo together): Part B Figure 2 caption (negative-discharge sentence) and §3 **Check the result** (My Thuan in Figure 1d); `design/manual_design.md` §B3 and §B4 entries.
+
 ## Undo
 
-From the repository root (run these yourself):
+**Fourth edit only** (back to the scripts after the third edit):
+
+```bash
+cd "${cmf_root}"
+git apply -R tutorial/tutorial02-mekong_netcdf_4exp/design/figure_script_edits_round4.patch
+```
+
+**Third edit** (undo the fourth edit first; back to the committed `5017e6dc` scripts):
+
+```bash
+cd "${cmf_root}"
+git apply -R tutorial/tutorial02-mekong_netcdf_4exp/design/figure_script_edits_round3.patch
+```
+
+Then remove the documentation changes listed under "How the third edit was made".
+
+**First and second edits** (now committed in `5017e6dc`; undo the third edit
+first). The commands below date from before that commit: `git restore` now
+returns to the committed edited scripts, so use
+`git apply -R tutorial/tutorial02-mekong_netcdf_4exp/design/figure_script_edits.patch`
+instead. Original instructions, from the repository root (run these yourself):
 
 ```bash
 cd "${cmf_root}"
@@ -102,3 +182,5 @@ git apply tutorial/tutorial02-mekong_netcdf_4exp/design/figure_script_edits.patc
 | 2026-11-18 | Patch and this record created; scripts not changed further | Claude, at Clara's request |
 | 2026-11-18 | Manual image links and captions point to new `updated_figure/` (previews); `sample_figure/` unchanged | Claude, at Clara's request |
 | 2026-11-18 | The seven PNGs from Clara's 13:56 `v00` run (edited scripts, defaults `FIG_WIDTH=0`, `FIG_HEIGHT=0`, `DPI=200`) copied from `figure/` to `updated_figure/`; all Part B image links resolve. Known layout issue: extra white space (f01a margins, about 1 inch under the f02 title and the f03 legend) | Claude, at Clara's request |
+| 2026-11-24 | Third edit: listed edits 2–7 made together; guides removed everywhere (researcher's choice); patch `figure_script_edits_round3.patch`; record notes that the first two edits were committed in `5017e6dc` | Claude, at Clara's request |
+| 2026-11-25 | Fourth edit: listed edits 12–15 made together (Figure 1c label positions; Figure 2 short title, site-name panel titles, `Discharge (m³/s)` axis labels, legend below the panels); patch `figure_script_edits_round4.patch` | Claude, at Clara's request |
