@@ -1,0 +1,14 @@
+total 110M
+-rwxr-xr-x 1 clara clara 634K Nov 26 15:43 MAIN_cmf*
+-rw-r--r-- 1 clara clara    0 Nov 26 15:43 console_2000.log
+-rw-r--r-- 1 clara clara 2.0K Nov 26 15:43 input_cmf.nam
+-rw-r--r-- 1 clara clara 2.0K Nov 26 15:43 input_cmf_2000.nam
+-rw-r--r-- 1 clara clara  46M Nov 26 15:43 log_CaMa.txt
+-rw-r--r-- 1 clara clara  46M Nov 26 15:43 log_CaMa_2000.txt
+-rw-r--r-- 1 clara clara   94 Nov 26 15:43 mapdata.txt
+-rw-r--r-- 1 clara clara 3.0M Nov 26 15:43 o_fldfrc2000.nc
+-rw-r--r-- 1 clara clara 5.2M Nov 26 15:43 o_outflw2000.nc
+-rw-r--r-- 1 clara clara 5.0M Nov 26 15:43 o_rivdph2000.nc
+-rw-r--r-- 1 clara clara 4.9M Nov 26 15:43 o_sfcelv2000.nc
+-rw-r--r-- 1 clara clara 134K Nov 26 15:43 restart2001010100.nc
+-rw-r--r-- 1 clara clara   35 Nov 26 15:43 run_time_2000.log

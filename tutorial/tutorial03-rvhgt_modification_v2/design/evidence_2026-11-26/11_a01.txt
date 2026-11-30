@@ -1,0 +1,3 @@
+[SUCCESS] Wrote analysis summaries, provisional sites/event, regional area series, and event difference map.
+[EVENT:PROVISIONAL] {'selection_status': 'provisional; researcher review required', 'rule': 'earliest interval-end timestamp attaining the maximum Control daily-snapshot sfcelv', 'site': 'Phnom Penh', 'target_lon': 104.932, 'target_lat': 11.562, 'ix_fortran_1based': 60, 'iy_fortran_1based': 94, 'cell_lon': 104.875, 'cell_lat': 11.625, 'distance_km_approx': 9.36111428688495, 'time_coordinate_interval_end': '2000-09-22T00:00:00', 'represented_day': '2000-09-21', 'control_peak_sfcelv_m': 12.497422218322754}
+[REGION:PROVISIONAL] Cell-center box: 104.0-108.0E, 8.0-13.0N; boundary-crossing catchments assigned by center.

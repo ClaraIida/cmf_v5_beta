@@ -111,7 +111,10 @@ Because rivers are stored as cell-to-cell links, a river traced through the grid
 
 **Check the result — drainage area at two sites**
 
-In Figure 1a above, find Ubon Ratchathani, on the Mun River, and Stung Treng, on the Mekong further downstream. Which site has more land draining to it, and how does the map show this?
+In Figure 1a above, find Ubon Ratchathani, on the Mun River, and Stung Treng, on the Mekong further downstream:
+
+- Which site has more land draining to it
+- How the map shows this
 
 <details>
 <summary>Check your answer</summary>
@@ -124,7 +127,10 @@ Stung Treng. Its cell is a darker blue, because it sits on the Mekong mainstream
 
 **Check the numbers — nonlocal links**
 
-From the lines printed under `[STEP 1/4]` in Section 1, how many downstream links does the network have, and how many of them are nonlocal?
+From the lines printed under `[STEP 1/4]` in Section 1, find:
+
+- How many downstream links the network has
+- How many of them are nonlocal
 
 <details>
 <summary>Check your answer</summary>
@@ -172,7 +178,10 @@ The high-resolution map `catmxy` assigns every 1-minute pixel to one coarse cell
 
 **Check the result — bifurcations at My Thuan**
 
-In Figure 1d above, find My Thuan's outlet, the pink square at the end of the dashed line from its station cross. How many channel bifurcations (red lines) meet at this outlet, and which way do their arrows point?
+In Figure 1d above, find My Thuan's outlet, the pink square at the end of the dashed line from its station cross:
+
+- How many channel bifurcations (red lines) meet at this outlet
+- Which way their arrows point
 
 <details>
 <summary>Check your answer</summary>
@@ -185,7 +194,11 @@ Two, and both arrows point into My Thuan's outlet (paths 327 and 331); none star
 
 **Check the numbers — bifurcation paths and catchments**
 
-From the lines printed under `[STEP 1/4]` in Section 1, how many bifurcation paths are channel bifurcations and how many are overland? How many catchments make up Figure 1d?
+From the lines printed under `[STEP 1/4]` in Section 1, find:
+
+- How many bifurcation paths are channel bifurcations
+- How many are overland
+- How many catchments make up Figure 1d
 
 <details>
 <summary>Check your answer</summary>
@@ -443,7 +456,10 @@ Only Default shows bifurcation lines in row 2, because only Default has bifurcat
 
 **Check the result — sign of the row 3 differences**
 
-In Figure 4 above, look at the right-hand map of row 3 (Kinematic Wave − No Floodplain). Are most links blue or red, and what does that sign mean?
+In Figure 4 above, look at the right-hand map of row 3 (Kinematic Wave − No Floodplain). Find:
+
+- Whether most links are blue or red
+- What that sign means
 
 <details>
 <summary>Check your answer</summary>

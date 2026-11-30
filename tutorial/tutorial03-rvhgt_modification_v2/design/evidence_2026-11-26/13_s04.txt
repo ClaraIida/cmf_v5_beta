@@ -1,0 +1,42 @@
+[STEP] Building existing downscaler with gfortran
+/home/clara/v5-tutorial-clara/etc/downscale_flddph/src/downscale_flddph_trib.F90:216:18:
+
+  216 |         lon(ix) = west3 + (real(ix)-0.5)*csize
+      |                  1
+Warning: Possible change of value in conversion from REAL(8) to REAL(4) at (1) [-Wconversion]
+/home/clara/v5-tutorial-clara/etc/downscale_flddph/src/downscale_flddph_trib.F90:219:18:
+
+  219 |         lat(iy) = north3 -(real(iy)-0.5)*csize
+      |                  1
+Warning: Possible change of value in conversion from REAL(8) to REAL(4) at (1) [-Wconversion]
+/home/clara/v5-tutorial-clara/etc/downscale_flddph/src/downscale_flddph_trib.F90:335:21:
+
+  335 |           lon_in(ix)=lon_ori+(real(ix)-0.5)*csize
+      |                     1
+Warning: Possible change of value in conversion from REAL(8) to REAL(4) at (1) [-Wconversion]
+/home/clara/v5-tutorial-clara/etc/downscale_flddph/src/downscale_flddph_trib.F90:340:22:
+
+  340 |           lat_in(iy) =lat_ori-(real(iy)-0.5)*csize
+      |                      1
+Warning: Possible change of value in conversion from REAL(8) to REAL(4) at (1) [-Wconversion]
+[SUCCESS] Derived flddph=max(rivdph-rivhgt,0) for 2000-09-22 00:00:00
+[CHECK] time index=264; shape=(120, 80); valid=3453; missing=6147; range=0..18.0938 m
+[SUCCESS] Wrote one Float32 map record: /home/clara/v5-tutorial-clara/tutorial/tutorial03-rivhgt_modification/out/downscaling/control/input/flddph_event.bin
+[STEP] Downscaling control in requested extent 102-108E, 9-15N
+ domain:   102.00000000000000        108.00000000000000        9.0000000000000000        15.000000000000000              360         360
+ domain+buf:   100.75000000000000        109.25000000000000        7.7500000000000000        16.250000000000000              510         510
+ ./map/1min/1min.catmxy.bin                                                                                                                                                                                                                                      
+ /home/clara/v5-tutorial-clara/tutorial/tutorial03-rivhgt_modification/out/downscaling/control/flddph_1min_provisional.bin                                                                                                                                       
+[CHECK] cells=129600; assigned=95543; min=0 m; max=17.5362 m; bytes=518400
+[SUCCESS] control downscaling output: /home/clara/v5-tutorial-clara/tutorial/tutorial03-rivhgt_modification/out/downscaling/control/flddph_1min_provisional.bin
+[SUCCESS] Derived flddph=max(rivdph-rivhgt,0) for 2000-09-22 00:00:00
+[CHECK] time index=264; shape=(120, 80); valid=3453; missing=6147; range=0..16.0039 m
+[SUCCESS] Wrote one Float32 map record: /home/clara/v5-tutorial-clara/tutorial/tutorial03-rivhgt_modification/out/downscaling/deep_channel/input/flddph_event.bin
+[STEP] Downscaling deep_channel in requested extent 102-108E, 9-15N
+ domain:   102.00000000000000        108.00000000000000        9.0000000000000000        15.000000000000000              360         360
+ domain+buf:   100.75000000000000        109.25000000000000        7.7500000000000000        16.250000000000000              510         510
+ ./map/1min/1min.catmxy.bin                                                                                                                                                                                                                                      
+ /home/clara/v5-tutorial-clara/tutorial/tutorial03-rivhgt_modification/out/downscaling/deep_channel/flddph_1min_provisional.bin                                                                                                                                  
+[CHECK] cells=129600; assigned=95543; min=0 m; max=16.0039 m; bytes=518400
+[SUCCESS] deep_channel downscaling output: /home/clara/v5-tutorial-clara/tutorial/tutorial03-rivhgt_modification/out/downscaling/deep_channel/flddph_1min_provisional.bin
+[WARNING] Reference-point, event, and regional-area choices remain provisional pending researcher review.

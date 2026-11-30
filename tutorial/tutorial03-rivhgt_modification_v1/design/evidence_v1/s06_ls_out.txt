@@ -1,0 +1,4 @@
+/home/clara/v5-tutorial-clara/tutorial/tutorial03-rivhgt_modification_v1
+total 8.0K
+drwxr-xr-x 2 clara clara 4.0K Nov 26 16:42 control/
+drwxr-xr-x 2 clara clara 4.0K Nov 26 16:43 deep_channel/

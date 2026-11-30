@@ -1,0 +1,4 @@
+Grid (rows, columns): (120, 80)
+River cells: 6566   Cells with no river: 3034
+Channel depth (m): smallest 1.00, middle 1.00, largest 10.85
+River cells at the 1.0 m minimum: 5031

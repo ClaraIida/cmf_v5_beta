@@ -594,7 +594,12 @@ diff mek_default.sh mek_nobif.sh
 
 `diff` (short for difference) prints only the lines that differ between the two files. `<` lines are from `mek_default.sh`, `>` lines from your copy, and `12c12` means line 12 changed; spacing before a `#` comment does not matter.
 
-Which lines did you change, and which of those changes are required? Then open the box to compare.
+In your comparison:
+
+- Which lines did you change
+- Which of those changes are required
+
+Then open the box to compare.
 
 <details>
 <summary>Check your answer</summary>
@@ -691,7 +696,12 @@ Open `mek_kine.sh` in your editor and make these changes.
 diff mek_default.sh mek_kine.sh
 ```
 
-Which experiment switches did you change, and on which lines? Then open the box to compare.
+In your comparison:
+
+- Which experiment switches did you change
+- On which lines
+
+Then open the box to compare.
 
 <details>
 <summary>Check your answer</summary>
@@ -801,7 +811,12 @@ Leave `LFLDOUT=".TRUE."`: it controls water flowing across the floodplain, which
 diff mek_default.sh mek_nofld.sh
 ```
 
-Which switches did you change, and which one is different from the Kinematic Wave experiment? Then open the box to compare.
+In your comparison:
+
+- Which switches did you change
+- Which one is different from the Kinematic Wave experiment
+
+Then open the box to compare.
 
 <details>
 <summary>Check your answer</summary>

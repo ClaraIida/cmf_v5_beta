@@ -1,0 +1,2 @@
+[STEP] Running deep_channel with CRIVHGT=/home/clara/v5-tutorial-clara/tutorial/tutorial03-rivhgt_modification/map_modify/rivhgt_deep.nc
+[SUCCESS] deep_channel completed in 19s; outputs are under /home/clara/v5-tutorial-clara/tutorial/tutorial03-rivhgt_modification/out/deep_channel

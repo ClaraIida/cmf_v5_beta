@@ -1,0 +1,8 @@
+control outflw ('time', 'lat', 'lon') (366, 120, 80) units= m3/s 2000-01-02 2001-01-01
+control rivdph ('time', 'lat', 'lon') (366, 120, 80) units= m 2000-01-02 2001-01-01
+control sfcelv ('time', 'lat', 'lon') (366, 120, 80) units= m 2000-01-02 2001-01-01
+control fldfrc ('time', 'lat', 'lon') (366, 120, 80) units= 1 2000-01-02 2001-01-01
+deep_channel outflw ('time', 'lat', 'lon') (366, 120, 80) units= m3/s 2000-01-02 2001-01-01
+deep_channel rivdph ('time', 'lat', 'lon') (366, 120, 80) units= m 2000-01-02 2001-01-01
+deep_channel sfcelv ('time', 'lat', 'lon') (366, 120, 80) units= m 2000-01-02 2001-01-01
+deep_channel fldfrc ('time', 'lat', 'lon') (366, 120, 80) units= 1 2000-01-02 2001-01-01

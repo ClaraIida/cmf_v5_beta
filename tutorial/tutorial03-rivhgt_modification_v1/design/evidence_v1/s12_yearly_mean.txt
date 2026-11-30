@@ -1,0 +1,3 @@
+Vientiane: yearly mean discharge (m3/s) Control 5055, Deep Channel 5055 (+0%)
+Phnom Penh: yearly mean discharge (m3/s) Control 17544, Deep Channel 17889 (+2%)
+Can Tho: yearly mean discharge (m3/s) Control 9265, Deep Channel 11534 (+24%)

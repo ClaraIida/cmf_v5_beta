@@ -1,0 +1,2 @@
+Change in channel depth (m): smallest 3.00, largest 3.00
+Deepest channel (m): Control 10.85, Deep Channel 13.85

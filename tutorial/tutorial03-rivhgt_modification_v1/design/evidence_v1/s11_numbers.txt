@@ -1,0 +1,2 @@
+Flooded area on the flood day (km2): Control 38149, Deep Channel 34383
+Days when Deep Channel's flooded area is smaller: 355 of 366

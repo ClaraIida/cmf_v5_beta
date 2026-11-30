@@ -1,0 +1,30 @@
+provisional_timeseries.csv max abs difference from reference:
+control_outflw         0.039062
+deep_channel_outflw    0.175781
+control_rivdph         0.000005
+deep_channel_rivdph    0.000086
+control_sfcelv         0.000015
+deep_channel_sfcelv    0.000086
+provisional_flooded_area.csv max abs difference from reference:
+control_flooded_area_km2         86.863075
+deep_channel_flooded_area_km2    44.846447
+deep_minus_control_km2           86.862515
+      site  control_outflw  deep_channel_outflw  control_rivdph  deep_channel_rivdph  control_sfcelv  deep_channel_sfcelv
+ Vientiane        11409.99              9079.28            9.85                 8.65          161.71               157.51
+Phnom Penh        54899.85             57347.24           19.95                22.33           12.50                11.88
+   Can Tho        20106.24             26653.34           13.12                15.72            2.98                 2.58
+ control_flooded_area_km2  deep_channel_flooded_area_km2  deep_minus_control_km2  control_included_cells
+                  38149.0                        34383.0                 -3766.0                     210
+variable experiment_or_difference units  valid_values     minimum     mean    maximum
+  outflw                  control  m3/s       1263798 -17573.5332 494.4465 65100.5977
+  outflw             deep_channel  m3/s       1263798 -16815.7461 502.2336 69301.5000
+  outflw       deep_minus_control  m3/s       1263798 -10008.6318   7.7872  8898.8770
+  rivdph                  control     m       1263798      0.0000   1.4656    29.8369
+  rivdph             deep_channel     m       1263798      0.0000   2.0114    31.9627
+  rivdph       deep_minus_control     m       1263798     -4.5607   0.5458     5.6622
+  sfcelv                  control     m       1263798     -0.0127 565.6392  5062.1172
+  sfcelv             deep_channel     m       1263798     -0.0805 563.1851  5061.5391
+  sfcelv       deep_minus_control     m       1263798     -7.5607  -2.4542     2.6622
+  fldfrc                  control     1       1263798      0.0000   0.0152     1.0000
+  fldfrc             deep_channel     1       1263798      0.0000   0.0104     0.9992
+  fldfrc       deep_minus_control     1       1263798     -0.6897  -0.0048     0.5037

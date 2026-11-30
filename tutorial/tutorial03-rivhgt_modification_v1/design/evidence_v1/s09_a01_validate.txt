@@ -1,0 +1,6 @@
+[SUCCESS] Outputs aligned: 366 daily records (2000 leap year), 80x120 grid.
+[CHECK] First/last interval-end time: 2000-01-02 00:00:00 / 2001-01-01 00:00:00
+[CHECK] Provisional Phnom Penh cell: ix=60, iy=94; event=2000-09-21
+[SITE:PROVISIONAL] Vientiane: (102.625E, 17.875N), distance~6.1 km
+[SITE:PROVISIONAL] Phnom Penh: (104.875E, 11.625N), distance~9.4 km
+[SITE:PROVISIONAL] Can Tho: (105.875E, 10.125N), distance~11.3 km

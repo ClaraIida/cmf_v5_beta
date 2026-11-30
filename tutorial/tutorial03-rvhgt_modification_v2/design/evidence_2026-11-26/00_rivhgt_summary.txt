@@ -1,0 +1,4 @@
+dimensions: ('lat', 'lon') shape: (120, 80) units: m
+river cells: 6566  missing cells: 3034
+depth min/median/max: 1.00 / 1.00 / 10.85 m
+cells at the 1.0 m minimum: 5031

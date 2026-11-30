@@ -72,6 +72,7 @@ repository ZIP as the package.
 | --- | --- | --- |
 | [Tutorial01 — Get Started](tutorial01-get_started/tutorial_design.md) | Navigate the v5 repository, locate GOSH inputs, build and run a short Mekong example, and find its outputs. | [Beginner manual](tutorial01-get_started/manual_tutorial01-get_started.md) |
 | [Tutorial02 — Mekong NetCDF four-experiment comparison](tutorial02-mekong_netcdf_4exp/tutorial_design.md) | Run annual NetCDF experiments and compare model configurations through hydrograph and spatial output analyses. | Draft manual: [Part A](tutorial02-mekong_netcdf_4exp/Tutorial_02_Manual_Part_A.md), [Part B](tutorial02-mekong_netcdf_4exp/Tutorial_02_Manual_Part_B.md) |
+| [Tutorial03 — Modify the river-depth map](tutorial03-rivhgt_modification_v1/tutorial_design.md) | Create a tutorial-owned +3 m river-depth map, select it in a matched experiment, and interpret the sensitivity of discharge, water depth, water-surface elevation, and inundation. | Draft v1 manual: [manual](<tutorial03-rivhgt_modification_v1/Tutorial_03_Manual (modified).md>); AI-generated original: [design](Tutorial_03_original/tutorial_design.md), [manual](<Tutorial_03_original/tutorial03-rivhgt_(v2).md>) |
 
 ## Contributor learning resource
 

@@ -1,6 +1,6 @@
 # Manual Design — Tutorial01: Get Started
 
-**Audience:** first-time CaMa-Flood users comfortable copying terminal commands, but unfamiliar with the v5 repository, Fortran builds, river maps, runoff forcing, and GOSH experiments.
+**Audience:** first-time CaMa-Flood users with a basic understanding of hydrology (discharge, runoff, river networks, floodplains) who are comfortable copying terminal commands, but unfamiliar with the v5 repository, Fortran builds, CaMa-Flood's river maps and runoff forcing, and GOSH experiments.
 
 The experiment contract is [`../tutorial_design.md`](../tutorial_design.md). Shared evidence and writing instructions are in [`../../agent_manual_authoring.md`](../../agent_manual_authoring.md).
 

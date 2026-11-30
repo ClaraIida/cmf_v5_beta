@@ -1,0 +1,12 @@
+42c42
+< CRIVHGT = "/home/clara/v5-tutorial-clara/map/mekong_15min/netcdf/rivhgt.nc"
+---
+> CRIVHGT = "/home/clara/v5-tutorial-clara/tutorial/tutorial03-rivhgt_modification/map_modify/rivhgt_deep.nc"
+48c48
+< CRESTDIR = "/home/clara/v5-tutorial-clara/tutorial/tutorial03-rivhgt_modification/out/control/"
+---
+> CRESTDIR = "/home/clara/v5-tutorial-clara/tutorial/tutorial03-rivhgt_modification/out/deep_channel/"
+68c68
+< COUTDIR = "/home/clara/v5-tutorial-clara/tutorial/tutorial03-rivhgt_modification/out/control/"
+---
+> COUTDIR = "/home/clara/v5-tutorial-clara/tutorial/tutorial03-rivhgt_modification/out/deep_channel/"

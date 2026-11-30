@@ -8,7 +8,7 @@
 
 ## Audience and prior knowledge
 
-The manual is for learners who have completed [Tutorial01](../../tutorial01-get_started/manual_tutorial01-get_started.md) and can therefore edit a shell script. From Tutorial01 they can already:
+The manual is for learners who have completed [Tutorial01](../../tutorial01-get_started/manual_tutorial01-get_started.md) and can therefore edit a shell script. They have a basic understanding of hydrology (discharge, hydrographs, floodplains, how a flood wave travels downstream); what is new to them is how CaMa-Flood represents rivers. Questions may ask them to reason hydrologically. From Tutorial01 they can already:
 
 - obtain the repository from the default GitHub branch, find its root, and set `cmf_root="$(pwd)"`;
 - run `s01-setup_fortran.sh`, activate `config/Mkinclude`, and build with `make all`;
@@ -76,6 +76,7 @@ One-page summary of how both learner files are laid out and written (researcher 
 **Boxes and spacing**
 
 - **One format for exercises and open questions (researcher request, 2026-11-25).** Exercises and open questions share one skeleton, in this order: bold label on its own line (**Type — topic**, or **Find …**); the question in plain sentences; any command to run, in a code block; the collapsed box (`Check your answer` for exercises, `Think about it, then open` for open questions); a `<br>` line unless a heading follows. No quoted (`>`) boxes. Inside the box, any expected output block comes first, then **one paragraph** that starts with the direct answer ("Two:", "No:", "Not quite.") and gives the reason in one or two sentences. For an open question, that paragraph also says what not to conclude and that the question is still open, in the same paragraph, not as separate one-line paragraphs.
+- **Multi-part questions as bullets (researcher requests, 2026-11-27).** When an exercise or open question asks more than one thing, write a short lead-in ending in a colon, then one bullet per part, with no question mark at the end of a bullet: "Which site has:" → "- More land draining to it", "- …". Bold section questions are not split.
 - Collapsed boxes use `<details><summary>…</summary>`, with a blank line after the summary line. Use `<code>` for file names in a summary line, because Markdown is not processed there.
 - Put a `<br>` line after a closed box when text, a table, or another exercise follows it, not a heading.
 - File listings inside a box are file trees with `...` for omitted entries; comparisons of scripts are shown in full.

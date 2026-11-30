@@ -1,0 +1,12 @@
+Vientiane:
+  Water depth (m):   Control 9.85  Deep Channel 8.65
+  Water surface (m): Control 161.71  Deep Channel 157.51
+  Discharge (m3/s):  Control 11410  Deep Channel 9079
+Phnom Penh:
+  Water depth (m):   Control 19.95  Deep Channel 22.33
+  Water surface (m): Control 12.50  Deep Channel 11.88
+  Discharge (m3/s):  Control 54900  Deep Channel 57347
+Can Tho:
+  Water depth (m):   Control 13.12  Deep Channel 15.72
+  Water surface (m): Control 2.98  Deep Channel 2.58
+  Discharge (m3/s):  Control 20106  Deep Channel 26653
