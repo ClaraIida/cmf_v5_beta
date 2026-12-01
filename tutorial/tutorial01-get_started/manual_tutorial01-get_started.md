@@ -213,9 +213,7 @@ cat tutorial_design.md
 cat tutorial01-get_started.sh
 ```
 
-`cat` prints a file in the terminal. The GOSH script is several screens long, so you do not need to read it all at once. Open it in an ordinary text editor to inspect its settings. `nano` and `vi` or `vim` are terminal editors; Visual Studio Code is a graphical editor that may be installed separately. Other plain-text editors for your operating system are also suitable. A word processor is not suitable because it can add document formatting to the script.
-
-If available, you can inspect without saving using `nano tutorial01-get_started.sh` and exit with Ctrl-X, choosing not to save if asked. In `vi` or `vim`, press Esc, type `:q!`, and press Enter to quit without saving. Editor commands are optional and availability varies by system.
+`cat` prints a file in the terminal. The GOSH script is several screens long, so you do not need to read it all at once. Open it in your own plain-text editor to inspect its settings, and close it without saving. A word processor is not suitable because it can add document formatting to the script.
 
 ### Experiment settings at a glance
 

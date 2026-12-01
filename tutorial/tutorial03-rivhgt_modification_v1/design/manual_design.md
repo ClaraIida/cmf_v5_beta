@@ -119,14 +119,22 @@ source and dates of each are in the Tutorial02 Manual Design.
   something just done, or a figure the learner made), **Find …** (going to look
   for something), **Check the numbers — topic** (testing a figure against
   printed or saved values).
+- Open questions ask learners to reason about why: why a model choice was
+  made, why a result depends on it, or why a figure cannot settle it
+  ("Why do you think there is a minimum depth of 1 m?"). Not yes/no questions
+  with an obvious "not necessarily" answer ("Is X the only choice?"). The box
+  gives the reasoning, then says what is still open (researcher request,
+  2026-11-30, all tutorials).
 - One skeleton for exercises and open questions: label; question in plain
   sentences; any command; a collapsed box (`Check your answer` or `Think about
   it, then open`); a `<br>` line unless a heading follows. No quoted (`>`)
   boxes and no `More detail` dropdowns.
 - A question with more than one part is written as a short lead-in followed
-  by one bullet per part, with no question mark at the end of a bullet
-  ("Which file holds:" → "- The channel depths", "- The long-term mean
-  discharge") (researcher requests, 2026-11-27).
+  by one bullet per part, and each bullet is a complete question ending in
+  "?" ("In that folder:" → "- Which file holds the channel depths?", "- Which
+  file holds the long-term mean discharge?"). No bare "Why" bullets: say what
+  the why is about (researcher requests, 2026-11-27; full questions
+  2026-11-30).
 - Inside a box: any output first, then one paragraph that starts with the
   direct answer ("Two:", "No:") and gives the reason in one or two sentences.
   An open-question answer also says what not to conclude, and that the question
@@ -141,10 +149,18 @@ source and dates of each are in the Tutorial02 Manual Design.
 - `cd "${cmf_root}"`, then a relative `cd`; `pwd` before `ls -lhF`. Shell
   scripts run from their folder with `bash <script>`; Python scripts with
   `python <script>`.
-- **Save the file first** (bold) before each `python` or `diff` that reads an
-  edited file, with the save keys (Ctrl+O, Enter in `nano`).
-- Edits are a numbered **Required** list in script order, each showing the new
-  line.
+- After an edit, just say to save the file ("Save the file."), with no reason
+  sentence; then "Run the script from the TutorialNN folder:" (researcher
+  request, 2026-11-30, all tutorials). No editor commands or save keys: learners open and edit
+  scripts in their own text editor (no `nano` lines; researcher request,
+  2026-11-30, all tutorials).
+- Concise throughout (researcher request, 2026-11-30): say each point once, in
+  the fewest sentences; no lead-in that repeats a table, caption, or the
+  answer just above; drop sentences that restate the one before.
+- Edits of two or more lines are a numbered **Required** list in script order,
+  each showing the new line. A single edit is one sentence (line number, old
+  value → new value) and the new line, without the list or the old line shown
+  separately (researcher request, 2026-11-30).
 - Output that only shows a command worked goes in a collapsed `Expected output`
   box, then a `<br>` and one or two visible sentences on what it shows.
 - Folder listings: a few example files as a file tree, with `...` for the
@@ -345,8 +361,7 @@ No Learning Check.
 **Question:** What does the river-depth map tell the model about each channel?
 
 **Idea:** Each river cell has a channel of fixed depth. The bed sits at the
-bank-top height minus the depth (`elevtn − rivhgt`). Water fills the channel
-first and spills onto the floodplain only above the bank top. *(Diagram here.)*
+bank-top height minus the depth (`elevtn − rivhgt`). *(Diagram here.)*
 
 **§2.1 How the map tools set the depth.** Bigger rivers get deeper channels;
 no channel is shallower than 1 m. Show the four depth settings from
@@ -361,8 +376,24 @@ the map's size and depths. How many river cells have the smallest depth?
 with long-term mean discharge below 100 m³/s. Only the large rivers are deeper, up to
 10.85 m near the Mekong mouth.
 
-**Open question:** Is adding the same 3 m to every channel the only way to make
-the model's channels deeper?
+**Open question — the 1 m minimum** (added 2026-11-30; reworded the same day:
+the earlier/later-flooding version was too obvious). Ask learners to reason
+about why the minimum exists, not to predict an obvious direction. Lead-in:
+77% of river cells share the same 1 m channel because 1 m is the smallest
+depth the map tools allow. Don't explain what a channel or floodplain is.
+Question: Why do you think the map tools set a minimum channel depth of 1 m?
+→ Without it, the formula would give the smallest streams channels only a few
+centimetres to tens of centimetres deep (0.1 m at 1 m³/s), so they would spill
+onto their floodplains at almost any flow and flood far too early in the wet
+season. 1 m is a default of the map tools, not a depth measured for each
+river, so how early the small rivers flood in the model partly reflects this
+choice. Which minimum suits the Mekong's small rivers is still an open
+question.
+
+**Open question:** Why might a modeller deepen every channel by the same
+amount rather than change the formula?
+→ One uniform change is easy to describe and to trace; the formula would deepen
+big and small rivers differently (§3.1). Neither is the only choice; still open.
 
 **Learning Check**
 - [ ] I can explain how a 3 m deeper channel changes where the water can go before it spills onto the floodplain, using `elevtn − rivhgt`.
@@ -372,10 +403,11 @@ the model's channels deeper?
 
 ### 3. Create the Deep Channel map
 
-**Question:** How do you make every channel deeper without changing the shared map?
+**Question:** What is the one change between Control and Deep Channel?
+(Reworded 2026-11-30: the old question, about not changing the shared map, was
+a file-handling point, not something to reason about.)
 
-**Idea:** Control reads the shared map. Deep Channel needs its own copy, with
-3 m added to every river cell, saved in this tutorial's `map_modify/` folder.
+**Idea:** Every river channel is 3 m deeper; nothing else changes.
 
 **§3.1 Add 3 m, or change the formula?** Adding 3 m to the map is not the same
 as setting `HO = 3` in the formula, because of the 1 m minimum:
@@ -387,13 +419,20 @@ as setting `HO = 3` in the formula, because of the 1 m minimum:
 
 Changing the formula would also rewrite the shared map files.
 
-**§3.2 Make the map.** Show the few lines of `s01-prepare_map.py` that set the
-paths and add the change. Learners change `0.0` to `3.0`, save, and run
-`python s01-prepare_map.py`.
-
-**Check the result — the new map:** Which line shows the shared map was not
-changed, and which shows how many channels got deeper?
-→ `[CHECK] Source SHA-256` (checked before and after) and `valid=6566`.
+**§3.2 Make the map**, in three short steps (researcher requests, 2026-11-30:
+one action per step; explain what a script did after it runs; code terms are
+fine where learners edit or read code, as in the older Tutorial03 draft):
+- **Step 1 — edit the script:** open `s01-prepare_map.py` in your text editor;
+  on line 19, change `RIVHGT_INCREMENT_M = 0.0` to `RIVHGT_INCREMENT_M = 3.0`.
+  3.0 m is the approved setting, not a value to estimate; the script stops
+  until it is changed.
+- **Step 2 — run the script:** save the file, then run the script from the
+  Tutorial03 folder (`python s01-prepare_map.py`); collapsed expected output.
+- **Step 3 — read the output:** the `SOURCE` / `OUTPUT` lines, then the older
+  draft's first sentence only: same 6,566 river cells and 3,034 cells with no river (`missing`)
+  cells, every river cell 3.0 m deeper (checksum and "not scientifically
+  preferable" sentences cut 2026-11-30 as unnecessary).
+- No Check the result here: Step 3 already answers it (removed 2026-11-30).
 
 **Troubleshooting:** map script asks you to edit the change · map already exists.
 
@@ -410,15 +449,15 @@ changed, and which shows how many channels got deeper?
 **Idea:** The `RIVHGT` setting at the top of `run-experiment.sh` is written into
 the namelist line `CRIVHGT`. The model reads exactly that path.
 
-Show three short excerpts: the `PROJ`/`RIVHGT`/`RUNDIR` lines, the `CRIVHGT`
-line, and the `CVARSOUT` line. The other settings are Tutorial02's Default,
-run for one year; link to Tutorial02 §4 and to the appendix page. One sentence:
-`s02-run_control.sh` is a short script that runs `run-experiment.sh`, and is
-what learners use to run Control in §6.
+Concise (researcher request, 2026-11-30): one excerpt, the
+`PROJ`/`RIVHGT`/`RUNDIR` lines, then two sentences (`PROJ` → output folder;
+`RIVHGT` → namelist → read exactly). Other settings are Tutorial02's Default,
+run for one year; link to Tutorial02 §4. Don't show the `CRIVHGT` line: the
+exercise asks learners to find it. No `CVARSOUT` (§9 lists the outputs) and no
+`s02-run_control.sh` sentence (§6 runs it).
 
-**Find the river-depth line:** Which namelist line tells the model which depth
-file to read, and which setting fills it in?
-→ `CRIVHGT = "$RIVHGT"`, filled by `RIVHGT="$MAP_NC/rivhgt.nc"`.
+**Find the river-depth line:** Which namelist line passes `RIVHGT` to the model?
+→ `CRIVHGT = "$RIVHGT"`, in `&NMAP`; `$MAP_NC` is the shared map folder.
 
 **Learning Check**
 - [ ] I can explain how `run-experiment.sh` tells the model which river-depth map to read, using the `RIVHGT` and `CRIVHGT` lines.
@@ -434,9 +473,13 @@ file to read, and which setting fills it in?
 `PROJ` (its own folder) and `RIVHGT` (the deeper map). Keeping everything else
 the same is what makes the comparison fair.
 
-Copy the script, change lines 19 and 20, save, and run `diff`. Explain
-`$SCRIPT_DIR` in one sentence: the script's own folder, so the path still works
-when the model runs in its run folder.
+In three short steps (researcher request, 2026-11-30, as in §3.2):
+- **Step 1 — copy the Control script:** `cp run-experiment.sh run-deep-channel.sh`.
+- **Step 2 — edit the copy:** **Required** list, lines 19 and 20. Explain
+  `$SCRIPT_DIR` in one sentence under line 20: the script's own folder, so the
+  path still works when the model runs in its run folder. Then "Save the file."
+- **Step 3 — compare the copy with the original:** run `diff`, then explain how
+  to read it (`<`, `>`, `19,20c19,20`) after the command, before the check.
 
 **Check the result — two changed lines:** Which lines does your comparison show?
 → Only `19,20c19,20`; any other line is an accidental edit.
@@ -454,9 +497,13 @@ when the model runs in its run folder.
 **Idea:** Each run saves the namelist it was given. Comparing the two shows
 what the model actually used.
 
-Run `bash s02-run_control.sh`, then `bash run-deep-channel.sh`. The `[STEP]`
-line shows which depth file each run reads. One sentence reminds learners of the end-of-day time stamps, with a link
-to Tutorial02 §5.
+Concise (researcher request, 2026-11-30): no lead-in before the run; run
+`bash s02-run_control.sh`, then `bash run-deep-channel.sh`. After the output:
+`s02-run_control.sh` runs `run-experiment.sh`; the `[STEP]` line shows which
+depth file each run reads. One sentence reminds learners of the end-of-day time
+stamps, with a link to Tutorial02 §5. The namelist point ("each run saved the
+namelist it was given") goes just before the `diff`, and the questions after
+the command.
 
 **Find the output folders:** list `out/` and `out/deep_channel/`.
 → The four `o_*2000.nc` files, the namelist, the log, and the Restart file.
@@ -465,8 +512,10 @@ to Tutorial02 §5.
 `input_cmf_2000.nam` files. Which lines differ, and why?
 → `CRIVHGT` (the map), plus `CRESTDIR` and `COUTDIR` (each run's own folder).
 
-**Open question:** Both runs start from the same artificial state. Do the first
-months show the effect of deeper channels alone?
+**Open question:** Both runs start from the same artificial state. Why might
+the first months of 2000 mix the start-up with the effect of deeper channels?
+→ Deep Channel's rivers have more room to fill from the same start, so early
+differences combine filling with the change itself; how long, still open.
 
 **Troubleshooting:** outputs already exist · required input is missing · a run fails.
 
@@ -560,15 +609,16 @@ are the state at the end of the day.
 `python a01-analyze_outputs.py --validate-only`, then
 `python a01-analyze_outputs.py`. The first only checks that the two runs line
 up; the second picks what the next sections look at, and saves the comparison
-data in `analysis/`. Name each choice in river terms here, as bullets:
+data in `analysis/`. Before the commands, one line only; after the expected
+output (2026-11-30: explain after the run), say what each command did and name
+each choice in river terms, as bullets:
 - three sites: the river cells nearest Vientiane (upstream, one channel),
   Phnom Penh (where the Mekong starts to split into the delta), and Can Tho
   (in the delta), to follow the river from upstream to the sea;
-- the flood day: Control's highest water level at Phnom Penh;
+- the flood day: 21 September 2000, Control's highest water level at Phnom Penh;
 - the region: a rectangle over the lower Mekong and the delta, where flooded
-  area is added up. "Provisional" means chosen by a simple rule
-that has not been reviewed yet. The flood day is 21 September 2000, Control's
-highest water level at Phnom Penh.
+  area is added up. Then: "Provisional" means chosen by a simple rule that
+  has not been reviewed yet.
 
 **Make the figure:** the figure command with `plot_model_fields`.
 
@@ -595,7 +645,7 @@ an answer.
 
 **Question:** Does a deeper channel always mean a higher water surface?
 
-**Idea:** Water surface = bed + water depth. The bed is 3 m lower in Deep
+**Idea:** In the model, `sfcelv = elevtn − rivhgt + rivdph`. The bed is 3 m lower in Deep
 Channel, so the surface rises only if the water is more than 3 m deeper:
 `Δsfcelv = Δrivdph − 3 m`. The three sites, chosen by `a01` in §9, are the
 nearest river cells to Vientiane, Phnom Penh, and Can Tho; show them in a small
@@ -612,8 +662,10 @@ water deeper or shallower, and its surface higher or lower?
 discharge 54,900 → 57,347 m³/s. At Vientiane, discharge and depth go down
 instead (11,410 → 9,079 m³/s).
 
-**Open question:** Is the nearest river cell the only reasonable cell to
-stand for Phnom Penh?
+**Open question:** Why might choosing a different cell for Phnom Penh also
+change the flood day?
+→ The flood day is Control's highest water level at this cell; a neighbouring
+cell peaks on its own day, changing every flood-day result in §9–13; still open.
 
 **Learning Check**
 - [ ] I can use `sfcelv = elevtn − rivhgt + rivdph` to explain how water in the deeper channel can be deeper while its surface is lower.
@@ -640,8 +692,10 @@ look alike, and in which do large ones stand out?
 → 38,149 km² (Control) and 34,383 km² (Deep Channel). Deep Channel is lower on
 355 of 366 days.
 
-**Open question:** Would a different region or edge rule give the same
-difference?
+**Open question:** Why does the difference in flooded area depend on where the
+region's edges are drawn?
+→ The total adds only the catchments counted inside; another rectangle or edge
+rule counts others. The 3,766 km² belongs to this region and rule; still open.
 
 **Learning Check**
 - [ ] I can explain why flooded fraction must be multiplied by `ctmare` before it can be added up.
@@ -667,8 +721,9 @@ rarely deepens by more (lower in 3,394 of 3,453 cells).
 → Higher in 1,130 cells, lower in 2,140; from −5,011 to +6,547 m³/s; cap
 1,804 m³/s.
 
-**Open question:** Does Figure 5 show *why* deeper channels change discharge
-where they do?
+**Open question:** Why can Figure 5 show where discharge changes, but not why
+it changes there?
+→ The depth changes everywhere at once, not one process at a time; still open.
 
 **Learning Check**
 - [ ] On Figure 5, I can describe how the discharge difference changes sign across the basin, without saying what causes it.
@@ -681,9 +736,8 @@ where they do?
 **Question:** What does downscaling add to the coarse flood result?
 
 **Idea:** Model cells are about 25 km wide. Downscaling spreads the floodplain
-water over a 2 km terrain map, so it lies in low ground. Floodplain depth is the
-water above the bank top, `max(rivdph − rivhgt, 0)`, and is zero while the river
-stays in its channel. It is not a new model run.
+water over a 2 km terrain map, so it lies in low ground. Floodplain depth is
+`max(rivdph − rivhgt, 0)`, zero while the river stays in its channel. It is not a new model run.
 
 **Downscale and make the figure:** run `bash s04-downscale_event.sh` (the
 first run builds the downscaler; its compiler warnings are harmless), then the
@@ -718,7 +772,6 @@ No Learning Check.
 
 | Page | Contents |
 | --- | --- |
-| `control_script.md` | All settings in `run-experiment.sh` and how `RIVHGT` reaches `CRIVHGT` |
 | `figure_scripts.md` | Each script that analyses the runs or draws a figure, what it reads and writes, and its section |
 | `reference_figures.md` | The six reference figures |
 | `troubleshooting.md` | One heading per problem, each with Symptom, Likely cause, Fix |

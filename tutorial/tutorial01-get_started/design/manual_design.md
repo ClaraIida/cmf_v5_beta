@@ -41,6 +41,8 @@ results; learners perform the build themselves.
 - End every major instructional section with one or two short **Learning Check** checklist items. Derive them from the introductory learning outcomes; they must be directly answerable from that section and check basic navigation, file/settings lookup, or successful workflow completion. Do not assess scientific mechanisms, model physics, or numerical methods. Do not add checks to introductions or developer-only notes.
 - Introduce data progressively: locate and list files, explain what they represent, then show the settings that select them.
 - Keep command blocks short and literal. Avoid advanced shell pipelines when `cat`, `ls`, or opening the file in an editor teaches the intended concept more directly.
+- Open questions, if any, ask learners to reason about why (why a model choice was made, or why a result depends on it), not yes/no questions with an obvious answer (researcher request, 2026-11-30, all tutorials).
+- No editor commands (`nano`, `vi`) or editor keys: learners open scripts in their own text editor (researcher request, 2026-11-30, all tutorials).
 - Put terminal output in separate blocks from instructions. Identify representative environment-dependent details and do not invent prompts or output.
 
 ## Required demonstrations by section

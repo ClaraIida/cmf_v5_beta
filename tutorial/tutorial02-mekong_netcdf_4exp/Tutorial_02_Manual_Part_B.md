@@ -18,13 +18,12 @@ These cover both parts of Tutorial02 and are in `Tutorial02_Appendices/`.
 |---|---|
 | [Figure files and scripts](Tutorial02_Appendices/figure_scripts.md) | which script makes each figure, what data it reads, and which section uses it |
 | [Reference figures](Tutorial02_Appendices/reference_figures.md) | what each figure should look like, to check your own after running `v00` |
-| [Default script settings](Tutorial02_Appendices/default_script.md) | every setting in `mek_default.sh`, what the four experiment switches control, and where the script writes its results |
 | [Map files](Tutorial02_Appendices/map_files.md) | which map files the model reads, and which ones are behind each panel of Figure 1 |
 | [Troubleshooting](Tutorial02_Appendices/troubleshooting.md) | what to do if the executable is missing, or a run stops or repeats |
 
-For plain-language explanations of technical terms, see the [shared glossary](../glossary.md), which all tutorials use.
+Technical terms are explained in the [shared glossary](../glossary.md).
 
-All results are **simulated**. No observed discharge is used; the comparisons show how the model responds to its settings. They are not an accuracy ranking and not a validation against real rivers.
+All results are **simulated**. No observed discharge is used; the comparisons show how the model responds to its settings, not how accurate it is.
 
 > **Draft status.** Blocks marked `[EXPECTED OUTPUT — to be captured from a real run]` will be replaced with real terminal output once the workflow has been run. Do not treat them as output you should see.
 
@@ -79,7 +78,7 @@ Wrote .../figure/f02-spinup_comparison.png
 
 The counts under `[STEP 1/4]` describe the river network the model routes water through: how many cells pass their water on to a downstream cell, how many of those connections skip a neighboring cell, and how many side channels (bifurcations) exist. Keep this terminal open: later sections ask about the lines printed under a `[STEP n/4]` heading.
 
-The figures are saved in `figure/` in the Tutorial02 folder, and the sections below show them from there, so they stay blank until you have run `v00`. To check that yours look right, compare them with the [Reference figures](Tutorial02_Appendices/reference_figures.md). Which script makes each figure, and what it reads, is in [Figure files and scripts](Tutorial02_Appendices/figure_scripts.md).
+The figures are saved in `figure/` in the Tutorial02 folder and appear in the sections below once you have run `v00`. Compare yours with the [Reference figures](Tutorial02_Appendices/reference_figures.md); [Figure files and scripts](Tutorial02_Appendices/figure_scripts.md) lists which script makes each.
 
 ## 2. Read the drainage area and river network (Figures 1a–1b)
 
@@ -93,7 +92,7 @@ Figure 1a shows how much land drains into each cell, so you can see where the la
 
 *Figure 1a. Upstream drainage area (`uparea`, km², logarithmic color scale) of each 0.25-degree cell over the model domain; crosses mark station coordinates and circles their grid-cell centers. Made from the river map; no model run is used.*
 
-`uparea` is the area of all the land upstream of each cell. It adds up as rivers join, so the main channels show up as lines of large values.
+In `uparea`, the main channels show up as lines of large values.
 
 Figure 1b adds, for each cell, an arrow to the cell its water flows into next:
 
@@ -101,7 +100,7 @@ Figure 1b adds, for each cell, an arrow to the cell its water flows into next:
 
 *Figure 1b. Downstream links stored in `nextxy`, drawn as arrows between grid-cell centers over faint `uparea`: blue arrows go to one of the eight neighboring cells, orange arrows are nonlocal links.*
 
-For each cell, `nextxy` records which cell its water flows into next, the cell downstream. Each of these connections is a **downstream link**. Because `nextxy` names the downstream cell rather than a compass direction, that cell does not have to be one of the eight cells around it; a link that skips past them is a **nonlocal link** (called *flexible* in the legend and the script's output).
+For each cell, `nextxy` records the cell downstream, which its water flows into next. Each of these connections is a **downstream link**. Because `nextxy` names the downstream cell rather than a compass direction, that cell does not have to be one of the eight cells around it; a link that skips past them is a **nonlocal link** (called *flexible* in the legend and the script's output).
 
 The diagram below shows these links on a few cells:
 
@@ -113,13 +112,13 @@ Because rivers are stored as cell-to-cell links, a river traced through the grid
 
 In Figure 1a above, find Ubon Ratchathani, on the Mun River, and Stung Treng, on the Mekong further downstream:
 
-- Which site has more land draining to it
-- How the map shows this
+- Which site has more land draining to it?
+- How does the map show this?
 
 <details>
 <summary>Check your answer</summary>
 
-Stung Treng. Its cell is a darker blue, because it sits on the Mekong mainstream below the point where the Mun and other tributaries have joined. All the land that drains past Ubon Ratchathani also drains past Stung Treng, along with the land of the Mekong above the junction. In `station_map_locations.csv`, the drainage areas are about 638,000 km² at Stung Treng and 107,000 km² at Ubon Ratchathani, about six times smaller.
+Stung Treng. Its cell is a darker blue, because it sits on the Mekong mainstream below the point where the Mun and other tributaries have joined. In `station_map_locations.csv`, the drainage areas are about 638,000 km² at Stung Treng and 107,000 km² at Ubon Ratchathani, about six times smaller.
 
 </details>
 
@@ -127,10 +126,10 @@ Stung Treng. Its cell is a darker blue, because it sits on the Mekong mainstream
 
 **Check the numbers — nonlocal links**
 
-From the lines printed under `[STEP 1/4]` in Section 1, find:
+From the lines printed under `[STEP 1/4]` in Section 1, answer:
 
-- How many downstream links the network has
-- How many of them are nonlocal
+- How many downstream links does the network have?
+- How many of them are nonlocal?
 
 <details>
 <summary>Check your answer</summary>
@@ -161,7 +160,7 @@ Figure 1c shows the same features on the model's river network in the lower Meko
 
 *Figure 1c. Unit-catchment outlets (pink squares) joined by main channels (blue arrows, thicker for larger drainage area), with channel bifurcations (red arrows) and overland bifurcations (green arrows); pale colors mark river basins, the river system each cell drains to (`bsncol.nc`).*
 
-Besides the main channel from `nextxy`, `bifprm.nc` lists **bifurcation paths**, places where a river splits into side branches. A **channel bifurcation** is a real side channel that carries water even at normal flow; an **overland bifurcation** carries water only when the river rises and spreads across the land.
+Besides the main channel from `nextxy`, `bifprm.nc` lists **bifurcation paths**, places where a river splits into side branches.
 
 Each path has a width for several height levels. The first value, `width_1`, is the width at the river-channel level:
 
@@ -180,8 +179,8 @@ The high-resolution map `catmxy` assigns every 1-minute pixel to one coarse cell
 
 In Figure 1d above, find My Thuan's outlet, the pink square at the end of the dashed line from its station cross:
 
-- How many channel bifurcations (red lines) meet at this outlet
-- Which way their arrows point
+- How many channel bifurcations (red lines) meet at this outlet?
+- Which way do their arrows point?
 
 <details>
 <summary>Check your answer</summary>
@@ -194,11 +193,11 @@ Two, and both arrows point into My Thuan's outlet (paths 327 and 331); none star
 
 **Check the numbers — bifurcation paths and catchments**
 
-From the lines printed under `[STEP 1/4]` in Section 1, find:
+From the lines printed under `[STEP 1/4]` in Section 1, answer:
 
-- How many bifurcation paths are channel bifurcations
-- How many are overland
-- How many catchments make up Figure 1d
+- How many bifurcation paths are channel bifurcations?
+- How many are overland?
+- How many catchments make up Figure 1d?
 
 <details>
 <summary>Check your answer</summary>
@@ -216,7 +215,7 @@ In Figure 1d, every outlet sits inside its own catchment. Is that true everywher
 <details>
 <summary>Think about it, then open</summary>
 
-Not quite. For 143 of 6,507 outlets, the 1-minute pixel at the outlet's position belongs to a different catchment, because the outlet positions (`lonlat.nc`) and the pixel assignments (`catmxy`) do not always agree. Why the two files differ is still an open question, so do not treat these as mistakes to fix, or assume the nearest catchment is the "right" one.
+Not quite. For 143 of 6,507 outlets, the 1-minute pixel at the outlet's position belongs to a different catchment, because the outlet positions (`lonlat.nc`) and the pixel assignments (`catmxy`) do not always agree. Why the two files differ is still an open question.
 
 </details>
 
@@ -236,8 +235,6 @@ Figure 2 compares the spin-up year with the three years after it, in Default:
 
 *Figure 2. Daily discharge (m³/s) in Default (`mek_default`) at six sites, one curve per year from 2000 to 2003 on a common January–December axis (29 February 2000 is left out of the plot only); the thick line is 2000, the spin-up year. Below the dashed zero line, water flows against the direction stored in the model.*
 
-Two things differ between 2000 and later years: 2000 started cold, and each year had different runoff. The plot cannot separate them.
-
 **Check the result — reverse flow at Prek Kdam**
 
 In Figure 2 above, in which months does discharge at Prek Kdam fall below zero?
@@ -253,7 +250,7 @@ From about June to September or early October, in every year: the curves dip bel
 
 **Check the numbers — flood peaks at Stung Treng**
 
-At Stung Treng, the 2000 and 2002 flood peaks in Figure 2 look the same height. Which is higher? `v02-spinup_comparison.py` saved the discharge behind Figure 2 in `out/analysis/v02_spinup_station_discharge.nc`, a NetCDF file, which is binary and cannot be read in a text editor. This command reads it with Python and prints Stung Treng's largest daily discharge (m³/s) in each year:
+At Stung Treng, the 2000 and 2002 flood peaks in Figure 2 look the same height. Which is higher? `v02-spinup_comparison.py` saved the discharge behind Figure 2 in `out/analysis/v02_spinup_station_discharge.nc`. This command prints Stung Treng's largest daily discharge (m³/s) in each year:
 
 ```bash
 python - <<'EOF'
@@ -284,12 +281,12 @@ EOF
 
 **Open question — spin-up**
 
-Does Figure 2 tell you whether one year of spin-up was enough?
+Why can't Figure 2 tell you whether one year of spin-up was enough?
 
 <details>
 <summary>Think about it, then open</summary>
 
-No: 2000 started from an artificial state and every year had different runoff, and Figure 2 cannot tell these two effects apart. Finding out would need a different kind of test from this tutorial, so whether one year of spin-up is enough is still an open question.
+Because 2000 started from an artificial state and every year had different runoff, and Figure 2 cannot tell these two effects apart. Finding out would need a different kind of test from this tutorial, so whether one year of spin-up is enough is still an open question.
 
 </details>
 
@@ -300,9 +297,9 @@ No: 2000 started from an artificial state and every year had different runoff, a
 
 ## 5. Extract discharge at one site
 
-**How do you get one site's hydrograph, its discharge through time, out of the model output?**
+**How do you get one site's hydrograph out of the model output?**
 
-Each `o_outflwYYYY.nc` file holds the simulated river discharge for every cell on every day of one year. A site's hydrograph, its discharge through time, comes from the one cell that represents the site. `station_map_locations.csv`, in the Tutorial02 folder, lists that cell and the coordinates for each of the six sites.
+Each `o_outflwYYYY.nc` file holds the simulated river discharge for every cell on every day of one year. A site's hydrograph comes from the one cell that represents the site. `station_map_locations.csv`, in the Tutorial02 folder, lists that cell and the coordinates for each of the six sites.
 
 `station_map_locations.csv` gives each cell's position in two ways. `map_x_1based` and `map_y_1based` count from 1, as CaMa-Flood does. `python_array_column_0based` and `python_array_row_0based` count from 0, as Python does. For Prek Kdam, cell (60, 93) in CaMa-Flood is column 59, row 92 in Python.
 
@@ -338,7 +335,7 @@ mek_kine days with negative discharge: 0
 
 <br>
 
-The result is Prek Kdam's 2001 hydrograph (`[:, row, col]` takes every day at one cell), the same series Figure 3 shows. Negative discharge means the Tonle Sap River flows against its usual downstream direction; compare how many days this happens in each experiment.
+The result is Prek Kdam's 2001 hydrograph (`[:, row, col]` takes every day at one cell), the same series Figure 3 shows. Compare how many days of negative discharge each experiment has.
 
 **Check the numbers — Stung Treng without bifurcation**
 
@@ -373,12 +370,12 @@ The two peaks are almost the same, less than 1% apart: Stung Treng is on the mai
 
 **Open question — sites**
 
-Prek Kdam is represented by one model cell. Is that cell the only reasonable choice?
+Prek Kdam is represented by one model cell. Why might a neighbouring cell give Prek Kdam a different hydrograph?
 
 <details>
 <summary>Think about it, then open</summary>
 
-Not necessarily: the cell is about 28 km across and its center is not at the site's coordinates, so a neighboring cell, possibly on a different branch of the river, could also have been chosen and could give a different hydrograph. Which cell best represents each site is still an open question, so treat each hydrograph as the flow of one model cell.
+The cell is about 28 km across and its center is not at the site's coordinates, so a neighboring cell, possibly on a different branch of the river, could also have been chosen; it drains a different area and so has its own hydrograph. Which cell best represents each site is still an open question.
 
 </details>
 
@@ -410,7 +407,7 @@ The table gives each site's river and what to look for in its panel:
 | My Thuan | Tien River, delta | Bifurcation sensitivity, compared with Can Tho |
 | Can Tho | Hau/Bassac River, delta | Bifurcation sensitivity, compared with My Thuan |
 
-Each site is represented by one 0.25° model cell, not the gauge point itself. For Prek Kdam, the gauge is at 104.804°E, 11.821°N, but the cell center is at 104.875°E, 11.875°N. The discharge shown for a site is the flow of that cell.
+Each site is represented by one 0.25° model cell, not the gauge point itself. For Prek Kdam, the gauge is at 104.804°E, 11.821°N, but the cell center is at 104.875°E, 11.875°N.
 
 Default and No Bifurcation use Local Inertial routing, which can simulate reverse flow ([Part A Section 4](Tutorial_02_Manual_Part_A.md#4-read-the-default-experiment)); in Figure 3 it appears as negative discharge. Kinematic Wave is not expected to represent it the same way.
 
@@ -427,14 +424,14 @@ No Floodplain. Without floodplain storage, high water stays in the river channel
 
 <br>
 
-**Open question — Prek Kdam and the delta**
+**Open question — the two delta branches**
 
-Default shows water flowing backwards at Prek Kdam, and large, opposite changes at My Thuan and Can Tho when bifurcation is turned off. Is this what really happens in the Mekong?
+When bifurcation is turned off, discharge changes in opposite directions at the two delta sites: Default carries more water than No Bifurcation at My Thuan, and less at Can Tho. Why do you think turning off bifurcation changes them in opposite directions?
 
 <details>
 <summary>Think about it, then open</summary>
 
-This tutorial cannot tell you: these runs are not compared with any measurements, and the coarse grid simplifies both the river and the delta. The figure shows how the model behaves with each setting, not how closely it matches the real river, so how to interpret these results is still an open question.
+Bifurcation paths move water between the delta's branches: in Figure 1d, channel bifurcations bring water into My Thuan's cell, and paths start at Can Tho's cell and carry water away. With bifurcation off, each cell sends all its water to one downstream cell, so My Thuan loses the water it received and Can Tho keeps the water it passed on. Which split of water between the branches is right is still an open question.
 
 </details>
 
@@ -452,14 +449,14 @@ Figure 4 maps each experiment's largest discharge in 2001, and the differences b
 
 *Figure 4. Largest daily discharge in 2001, ignoring direction (m³/s, logarithmic color scale; gray is exactly zero), one column per experiment (Default, No Bifurcation, Kinematic Wave, No Floodplain): row 1 on the model grid, row 2 on the river network (dashed lines are Default's bifurcations), and row 3 the difference between neighboring experiments, left minus right, on main channels only.*
 
-Only Default shows bifurcation lines in row 2, because only Default has bifurcation on; their absence elsewhere is a configuration difference, not missing data. The middle map of row 3 is labeled "impact of local inertial equation", but No Bifurcation and Kinematic Wave also differ in `LADPSTP`, so it is not a pure routing-equation comparison. Each cell's maximum is found separately, so maxima need not occur on the same day, and the colors do not show flow direction.
+Only Default shows bifurcation lines in row 2, because only Default has bifurcation on. The middle map of row 3 is labeled "impact of local inertial equation", but No Bifurcation and Kinematic Wave also differ in `LADPSTP`, so it is not a pure routing-equation comparison. Each cell's maximum is found separately, so maxima need not occur on the same day.
 
 **Check the result — sign of the row 3 differences**
 
-In Figure 4 above, look at the right-hand map of row 3 (Kinematic Wave − No Floodplain). Find:
+In Figure 4 above, look at the right-hand map of row 3 (Kinematic Wave − No Floodplain):
 
-- Whether most links are blue or red
-- What that sign means
+- Are most links blue or red?
+- What does that sign mean?
 
 <details>
 <summary>Check your answer</summary>
@@ -527,6 +524,6 @@ Still unresolved, and not answered by this tutorial:
 - Why 143 outlets fall in pixels assigned to a different catchment;
 - Whether one cold-start year is enough spin-up;
 - Which 0.25-degree cell best represents each of the six sites;
-- How to interpret the Prek Kdam reverse flow and the delta differences against reality.
+- Which split of water between the two delta branches is right.
 
-These are simulated model-sensitivity results; no observed discharge was used. To rerun or change an experiment, return to [Part A](Tutorial_02_Manual_Part_A.md).
+To rerun or change an experiment, return to [Part A](Tutorial_02_Manual_Part_A.md).

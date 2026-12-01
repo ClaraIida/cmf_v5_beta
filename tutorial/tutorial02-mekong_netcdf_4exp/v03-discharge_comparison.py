@@ -200,7 +200,7 @@ for ax in axes[-1, :]:
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%b\n%Y"))
 axes[0, 0].set_xlim(datetime.combine(START_DATE, datetime.min.time()),
                     datetime.combine(END_DATE, datetime.min.time()))
-fig.suptitle("Daily Discharge at Six Sites, Four Experiments (t02-f03)\n"
+fig.suptitle("Daily Discharge (outflw) at Six Sites, Four Experiments (t02-f03)\n"
              "1 May 2001 – 31 March 2002\n"
              "Negative values indicate flow opposite to the model-defined direction")
 handles, labels = axes[0, 0].get_legend_handles_labels()

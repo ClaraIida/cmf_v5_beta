@@ -1,6 +1,6 @@
 # Tutorial03: Modify the River-Depth Map
 
-In this tutorial you make every river channel in the Mekong map 3 m deeper, run the model for 2000 with the original and the deeper channels, and compare how the rivers and floodplains respond. You make the deeper map and the second experiment yourself, then analyse the results in six figures.
+In this tutorial you make every river channel in the Mekong map 3 m deeper, run the model for 2000 with the original and the deeper channels, and compare the two runs in six figures.
 
 By the end of Tutorial03 you will be able to:
 
@@ -33,12 +33,11 @@ These are in `Tutorial03_Appendices/`.
 
 | Appendix | Read it when you want to know… |
 |---|---|
-| [Control script settings](Tutorial03_Appendices/control_script.md) | every setting in `run-experiment.sh`, and how the river-depth file reaches the model |
 | [Figure scripts](Tutorial03_Appendices/figure_scripts.md) | which script makes each figure, what it reads and writes, and which section uses it |
 | [Reference figures](Tutorial03_Appendices/reference_figures.md) | what each figure should look like, to check your own |
 | [Troubleshooting](Tutorial03_Appendices/troubleshooting.md) | what to do if a script stops with a message, or your figures look different |
 
-For plain-language explanations of technical terms, see the [shared glossary](../glossary.md), which all tutorials use.
+Technical terms are explained in the [shared glossary](../glossary.md).
 
 All results are **simulated**. No observations are used; the comparison shows how the model responds to deeper channels, not how accurate it is.
 
@@ -48,7 +47,7 @@ In expected output, `...` marks lines left out, or parts that differ on your com
 
 **What does Tutorial03 change, and what will it compare?**
 
-Tutorial03 builds on [Tutorial01](../tutorial01-get_started/manual_tutorial01-get_started.md) and [Tutorial02](../tutorial02-mekong_netcdf_4exp/Tutorial_02_Manual_Part_A.md). It uses the same checkout, the same model program, and the same Python environment. Switch on the Python environment:
+Tutorial03 builds on [Tutorial01](../tutorial01-get_started/manual_tutorial01-get_started.md) and [Tutorial02](../tutorial02-mekong_netcdf_4exp/Tutorial_02_Manual_Part_A.md). It uses the same checkout, model program, and Python environment. Switch on the environment:
 
 ```bash
 cd "${cmf_root}"
@@ -56,11 +55,6 @@ source .venv/bin/activate
 ```
 
 You will run two experiments over the same Mekong rivers:
-
-- **Control (`control`)**: the river map as it comes. You are given this experiment.
-- **Deep Channel (`deep_channel`)**: every river channel is 3 m deeper; everything else is the same as Control. You create the deeper map and this experiment yourself.
-
-Each experiment has a short name, a `PROJ` name, and a script:
 
 | Experiment (`PROJ`) | Script | What changes from Control |
 | --- | --- | --- |
@@ -71,8 +65,8 @@ Both runs cover the year 2000 and start from a cold start (no Restart file). Eac
 
 A question to keep in mind: channel depth is hard to measure, so modellers often check it against other outputs. After making every channel 3 m deeper:
 
-- Which output changes the most: discharge, water-surface elevation, or flooded area
-- Which one changes the least
+- Which output changes the most: discharge, water-surface elevation, or flooded area?
+- Which one changes the least?
 
 Section 14 comes back to this.
 
@@ -80,7 +74,7 @@ Section 14 comes back to this.
 
 **What does the river-depth map tell the model about each channel?**
 
-Each river cell has a channel of fixed depth below its bank top. The model puts the channel bed at the bank-top height minus that depth (`elevtn − rivhgt`). Water fills the channel first, and spills onto the floodplain only when it rises above the bank top.
+Each river cell has a channel of fixed depth below its bank top. The model puts the channel bed at the bank-top height minus that depth (`elevtn − rivhgt`).
 
 The sketch below shows one channel in each experiment, with the names the model uses:
 
@@ -90,7 +84,7 @@ The channel depth `rivhgt` is a map parameter (a value stored in the map): the m
 
 ### 2.1 How the map tools set the depth
 
-The map tools size each channel from its long-term mean discharge (average river flow over many years): bigger rivers get deeper channels, and no channel is shallower than 1 m. The depth settings are in `map/tools/script_params/s01-channel_params.sh`:
+The map tools set each channel's depth from its long-term mean discharge, with these settings in `map/tools/script_params/s01-channel_params.sh`:
 
 ```sh
 # Channel cross-sections use H=max(HMIN,HC*Q**HP+HO) and W=max(WMIN,WC*Q**WP+WO), in m.
@@ -104,10 +98,10 @@ Here `H` is the channel depth and `Q` the long-term mean discharge, so depth = 0
 
 **Find the river-depth map**
 
-The map files the model reads are in `map/mekong_15min/netcdf/`. Go there and list them. Which file holds:
+List the map files the model reads, in `map/mekong_15min/netcdf/`. In that list:
 
-- The channel depths
-- The long-term mean discharge
+- Which file holds the channel depths?
+- Which file holds the long-term mean discharge?
 
 <details>
 <summary>Check your answer</summary>
@@ -169,14 +163,27 @@ River cells at the 1.0 m minimum: 5031
 
 <br>
 
-**Open question — one change for every river**
+**Open question — the 1 m minimum**
 
-Is adding the same 3 m to every river channel the only way to make the model's channels deeper?
+Why do you think the map tools set a minimum channel depth of 1 m?
 
 <details>
 <summary>Think about it, then open</summary>
 
-No: changing the settings of the formula would deepen big and small rivers by different amounts, and Section 3 shows one example. Tutorial03 uses one simple change because it is easy to describe, not because it is the natural or only choice. How best to deepen the model's channels is still an open question.
+Without a minimum, the formula would give the smallest streams very shallow channels, only 0.1 m deep at 1 m³/s, so they would spill onto their floodplains at almost any flow and flood far too early in the wet season. The 1 m is a default of the map tools, not a depth measured for each river, so how early the small rivers flood in the model partly reflects this choice. Which minimum suits the Mekong's small rivers is still an open question.
+
+</details>
+
+<br>
+
+**Open question — one change for every river**
+
+Why might a modeller deepen every channel by the same amount rather than change the formula?
+
+<details>
+<summary>Think about it, then open</summary>
+
+One uniform change is easy to describe and to trace: every difference between the runs comes from channels that are 3 m deeper. Changing the settings of the formula would deepen big and small rivers by different amounts, and Section 3 shows one example. How best to deepen the model's channels is still an open question.
 
 </details>
 
@@ -187,9 +194,9 @@ No: changing the settings of the formula would deepen big and small rivers by di
 
 ## 3. Create the Deep Channel map
 
-**How do you make every channel deeper without changing the shared map?**
+**What is the one change between Control and Deep Channel?**
 
-Control reads the shared river-depth map, which other tutorials use too. Deep Channel needs its own copy of the map, with 3 m added to every river channel, saved in this tutorial's `map_modify/` folder.
+Every river channel is 3 m deeper in Deep Channel; nothing else changes.
 
 ### 3.1 Add 3 m, or change the formula?
 
@@ -200,46 +207,17 @@ Adding 3 m to the finished map is not the same as setting `HO=3.0` in the formul
 | Small (`Q` = 25 m³/s, so 0.1 × √25 = 0.5 m) | 1.0 m | 4.0 m | 3.5 m |
 | Large (`Q` = 10,000 m³/s, so 0.1 × √10000 = 10 m) | 10.0 m | 13.0 m | 13.0 m |
 
-For most Mekong channels, which sit at the 1 m minimum, the two ways give different depths. Changing the formula would also mean rerunning the map tools, which rewrite the files in the shared map folder.
+Most Mekong channels sit at the 1 m minimum, where the two differ. Changing the formula would also mean rerunning the map tools, which rewrite the shared map files.
 
 ### 3.2 Make the map
 
-`s01-prepare_map.py`, in the Tutorial03 folder, reads the shared map and writes the deeper copy. These lines set where it reads from, where it writes to, and the size of the change:
+**Step 1 — edit the script**
 
-```python
-SOURCE = SCRIPT_DIR.parents[1] / "map/mekong_15min/netcdf/rivhgt.nc"
-OUTPUT = SCRIPT_DIR / "map_modify/rivhgt_deep.nc"
-# Learner activity: change this to 3.0 before creating the Deep Channel map.
-RIVHGT_INCREMENT_M = 0.0
-```
+Open `s01-prepare_map.py`, in the Tutorial03 folder, in your text editor. On line 19, change `RIVHGT_INCREMENT_M = 0.0` to `RIVHGT_INCREMENT_M = 3.0`. The value 3.0 m is the approved experiment setting, not a value to estimate; the script stops with a message until you change it.
 
-These lines add the change only to river cells (`valid`), so cells with no river stay empty:
+**Step 2 — run the script**
 
-```python
-valid = np.isfinite(values) & (values != np.float32(fill))
-...
-modified[valid] = (
-    modified[valid] + np.float32(RIVHGT_INCREMENT_M)
-).astype(np.float32)
-```
-
-You edit this script, which is expected; the shared map itself is never edited. Open it:
-
-```bash
-cd "${cmf_root}"
-cd tutorial/tutorial03-rivhgt_modification_v1
-nano s01-prepare_map.py
-```
-
-**Required:**
-
-1. Line 19, the size of the change:
-
-   ```python
-   RIVHGT_INCREMENT_M = 3.0
-   ```
-
-**Save the file first.** `python` runs the file as saved, not what is open in the editor (in `nano`: Ctrl+O, Enter, then Ctrl+X). Then run the script:
+Save the file, then run the script from the Tutorial03 folder:
 
 ```bash
 python s01-prepare_map.py
@@ -260,23 +238,16 @@ python s01-prepare_map.py
 
 <br>
 
-The new map has the same 6,566 river cells and 3,034 empty cells as the shared map, with every channel 3.0 m deeper. The SHA-256 checksum (a fingerprint of the file) of the shared map should match yours exactly.
+**Step 3 — read the output**
 
-**Check the result — the new map**
+The script read the shared map (`SOURCE`) and wrote the deeper copy to a new file (`OUTPUT`), so the shared map that Control and the other tutorials read stays unchanged:
 
-In the output above:
+```python
+SOURCE = SCRIPT_DIR.parents[1] / "map/mekong_15min/netcdf/rivhgt.nc"
+OUTPUT = SCRIPT_DIR / "map_modify/rivhgt_deep.nc"
+```
 
-- Which line shows that the shared map was not changed?
-- Which line shows how many channels got deeper?
-
-<details>
-<summary>Check your answer</summary>
-
-The `[CHECK] Source SHA-256` line: the script takes the shared map's fingerprint before and after writing, and stops if it changed. The `[SUCCESS] Shape` line gives `valid=6566`, the number of river cells whose channels are now 3 m deeper.
-
-</details>
-
-<br>
+Like the shared map, the new map has 6,566 river cells (`valid`) and 3,034 cells with no river (`missing`), and every river cell is 3.0 m deeper.
 
 **Troubleshooting:** [Map script asks you to edit the change](Tutorial03_Appendices/troubleshooting.md#map-script-asks-you-to-edit-the-change) · [Map already exists](Tutorial03_Appendices/troubleshooting.md#map-already-exists)
 
@@ -289,8 +260,6 @@ The `[CHECK] Source SHA-256` line: the script takes the shared map's fingerprint
 
 **How does an experiment tell the model which river-depth map to use?**
 
-The Control script keeps the experiment's name and its river-depth file near the top. It then writes the namelist (the model's list of settings), and the model reads the river-depth file named there.
-
 Open `run-experiment.sh` in the Tutorial03 folder. Its experiment settings are near the top:
 
 ```sh
@@ -300,31 +269,16 @@ RIVHGT="$MAP_NC/rivhgt.nc"
 RUNDIR="$SCRIPT_DIR/out/$PROJ"
 ```
 
-`PROJ` names the experiment and its output folder, `out/control/`, and `RIVHGT` names the river-depth file. One line of the namelist that `run-experiment.sh` writes, in its `&NMAP` block:
-
-```text
-CRIVHGT = "$RIVHGT"
-```
-
-The model reads exactly the path in `CRIVHGT`; it does not look for the file in the map folder. This line of the same namelist lists the four outputs:
-
-```text
-CVARSOUT = "outflw,rivdph,sfcelv,fldfrc"
-```
-
-The routing, floodplain, and time-step settings are those of Tutorial02's Default experiment ([Tutorial02 Section 4](../tutorial02-mekong_netcdf_4exp/Tutorial_02_Manual_Part_A.md#4-read-the-default-experiment)), run for one year. All settings are on the [Control script settings](Tutorial03_Appendices/control_script.md) page. You run Control with `s02-run_control.sh`, a three-line script that runs `run-experiment.sh` (Section 6).
+`PROJ` names the experiment and its output folder, `out/control/`. `RIVHGT` names the river-depth file: the script writes it into the namelist (the model's list of settings), and the model reads exactly that path. All other settings are those of Tutorial02's Default experiment ([Tutorial02 Section 4](../tutorial02-mekong_netcdf_4exp/Tutorial_02_Manual_Part_A.md#4-read-the-default-experiment)), run for one year.
 
 **Find the river-depth line**
 
-In `run-experiment.sh`, find:
-
-- The namelist line that tells the model which river-depth file to read.
-- The setting near the top that fills it in.
+In `run-experiment.sh`, which namelist line passes `RIVHGT` to the model?
 
 <details>
 <summary>Check your answer</summary>
 
-`CRIVHGT = "$RIVHGT"` in the `&NMAP` block, filled in by `RIVHGT="$MAP_NC/rivhgt.nc"` near the top. `$MAP_NC` is the shared folder `map/mekong_15min/netcdf/`.
+`CRIVHGT = "$RIVHGT"`, in the `&NMAP` block. `$MAP_NC` is the shared folder `map/mekong_15min/netcdf/`.
 
 </details>
 
@@ -337,16 +291,19 @@ In `run-experiment.sh`, find:
 
 **How do you point a copied experiment at the new map?**
 
-Deep Channel (`deep_channel`) is a copy of the Control script with two lines changed. Its new name sends its results to their own folder, and its new river-depth file makes the model read the deeper map. Everything else stays the same, which is what makes the comparison fair.
+Deep Channel (`deep_channel`) is a copy of the Control script with two lines changed. Its new name sends its results to their own folder, and its new river-depth file makes the model read the deeper map.
 
-Copy the Control script and open the copy:
+**Step 1 — copy the Control script**
 
 ```bash
 cd "${cmf_root}"
 cd tutorial/tutorial03-rivhgt_modification_v1
 cp run-experiment.sh run-deep-channel.sh
-nano run-deep-channel.sh
 ```
+
+**Step 2 — edit the copy**
+
+Open `run-deep-channel.sh` in your text editor and make these changes:
 
 **Required:**
 
@@ -364,7 +321,9 @@ nano run-deep-channel.sh
 
    `$SCRIPT_DIR` is the folder that holds the script. The model runs inside its own output folder and reads the path exactly as written, so the path must start from a fixed folder.
 
-**Save the file first** (see Section 3.2). Then compare the copy with the original. `diff` (short for difference) prints only the lines that differ: `<` lines come from the first file and `>` lines from the second, and `19,20c19,20` means lines 19–20 were changed.
+Save the file.
+
+**Step 3 — compare the copy with the original**
 
 ```bash
 diff run-experiment.sh run-deep-channel.sh
@@ -402,9 +361,7 @@ Only lines 19 and 20: any other line in your comparison is an accidental edit, a
 
 **How can you confirm that the two runs differ only in the river-depth map?**
 
-Each run writes the namelist it was given into its own output folder. Comparing the two namelists shows what the model actually used, not only what the scripts say.
-
-Run Control, then Deep Channel (`deep_channel`), from the Tutorial03 folder:
+Run both experiments from the Tutorial03 folder:
 
 ```bash
 bash s02-run_control.sh
@@ -425,11 +382,11 @@ bash run-deep-channel.sh
 
 <br>
 
-The `[STEP]` line shows which river-depth file each run reads. `[SUCCESS]` appears only after the script has checked that all four output files were written.
+`s02-run_control.sh` runs `run-experiment.sh`, the Control script from Section 4. The `[STEP]` line shows which river-depth file each run reads.
 
 **Find the output folders**
 
-Each run writes to `out/` followed by its `PROJ` name. Go to the Tutorial03 folder, list `out/`, then list Deep Channel's folder.
+List `out/`, then list Deep Channel's folder.
 
 <details>
 <summary>Check your answer</summary>
@@ -464,20 +421,18 @@ Two folders, one for each `PROJ`. Each holds the four outputs for 2000, the name
 
 <br>
 
-As in Tutorial02, each daily value is stamped at the end of its day: the first is stamped 2000-01-02 and the last 2001-01-01 ([Tutorial02 Section 5](../tutorial02-mekong_netcdf_4exp/Tutorial_02_Manual_Part_A.md#5-run-default-for-20002003)).
+As in Tutorial02, each daily value is stamped at the end of its day, so 1 January is stamped 2000-01-02 ([Tutorial02 Section 5](../tutorial02-mekong_netcdf_4exp/Tutorial_02_Manual_Part_A.md#5-run-default-for-20002003)).
 
 **Check the result — what the model was given**
 
-From the Tutorial03 folder, compare the two namelists:
+Each run saved the namelist it was given. Compare the two:
+
+```bash
+diff out/control/input_cmf_2000.nam out/deep_channel/input_cmf_2000.nam
+```
 
 - Which lines differ?
 - Why does each one differ?
-
-```bash
-cd "${cmf_root}"
-cd tutorial/tutorial03-rivhgt_modification_v1
-diff out/control/input_cmf_2000.nam out/deep_channel/input_cmf_2000.nam
-```
 
 <details>
 <summary>Check your answer</summary>
@@ -505,12 +460,12 @@ Three lines: `CRIVHGT` is the river-depth map, and `CRESTDIR` and `COUTDIR` are 
 
 **Open question — one-year cold start**
 
-Both runs start from the same artificial river state on 1 January 2000. Do the first months of 2000 show the effect of deeper channels alone?
+Both runs start from the same artificial river state on 1 January 2000. Why might the first months of 2000 mix the start-up with the effect of deeper channels?
 
 <details>
 <summary>Think about it, then open</summary>
 
-Not necessarily: the deeper channels also fill up differently from the artificial start, and that can mix with the effect of the change itself. Early-year differences should not be read as the effect of deeper channels alone, and how long the start affects the results is still an open question.
+From the same start, Deep Channel's rivers have more room to fill, so they fill up differently, and early-year differences combine this filling with the effect of the change itself. How long the start affects the results is still an open question.
 
 </details>
 
@@ -584,7 +539,7 @@ Figure 1 shows the change you made in Section 3:
 
 *Figure 1. Channel depth `rivhgt` (m) in Control (left) and Deep Channel (centre), on one colour scale, and Deep Channel minus Control (right, m). Blank cells have no river.*
 
-Every river channel is 3 m deeper, so the difference map has one colour across the whole river network. Cells with no river have no channel depth, so they stay blank rather than showing zero.
+The difference map has one colour across the whole river network: every channel is 3 m deeper.
 
 **Check the result — the deepest channels**
 
@@ -641,18 +596,14 @@ Every river channel changed by exactly 3 m, from the shallowest to the deepest.
 
 Each run wrote four outputs. Discharge is the day's average; the other three are the state at the end of the day:
 
-- **Discharge (`outflw`)**: the volume of water flowing past each cell, averaged over the day, in m³/s.
+- **Discharge (`outflw`)**, in m³/s.
 - **Channel water depth (`rivdph`)**: how deep the water is above the channel bed, in m.
 - **Water-surface elevation (`sfcelv`)**: the height of the water surface above sea level, in m (see the sketch in Section 2).
 - **Flooded fraction (`fldfrc`)**: the share of each catchment under water, from 0 to 1.
 
 ### 9.1 Check the runs and choose the flood day
 
-`a01-analyze_outputs.py` first checks that the two runs line up. It then picks what the next sections look at, and saves the comparison data in `analysis/`:
-
-- **Three sites**: the river cells nearest Vientiane (upstream, where the river has one channel), Phnom Penh (where the Mekong starts to split into the delta), and Can Tho (in the delta), so the river can be followed from upstream to the sea.
-- **The flood day**: the day Control's water level at Phnom Penh is highest.
-- **The region**: a rectangle over the lower Mekong and the delta, where the flooded area is added up.
+Check the two runs and choose what the next sections look at:
 
 ```bash
 python a01-analyze_outputs.py --validate-only
@@ -678,7 +629,13 @@ python a01-analyze_outputs.py
 
 <br>
 
-Both runs have 366 days on the same grid, so they can be compared day by day and cell by cell. "Provisional" means chosen by a simple rule that has not been reviewed yet. The flood day is 21 September 2000, when Control's water level at Phnom Penh was highest.
+The first command only checked that the two runs line up: both have 366 days on the same grid, so they can be compared day by day and cell by cell. The second picked, and saved in `analysis/`:
+
+- **Three sites**: the river cells nearest Vientiane (upstream, where the river has one channel), Phnom Penh (where the Mekong starts to split into the delta), and Can Tho (in the delta), so the river can be followed from upstream to the sea.
+- **The flood day**: 21 September 2000, the day Control's water level at Phnom Penh is highest.
+- **The region**: a rectangle over the lower Mekong and the delta, where the flooded area is added up.
+
+"Provisional" means chosen by a simple rule that has not been reviewed yet.
 
 ### 9.2 Make Figure 2
 
@@ -709,7 +666,7 @@ Figure 2 shows how differently the four outputs describe the same day:
 
 *Figure 2. Control on the flood day, 21 September 2000: discharge (m³/s, daily average), channel water depth (m), water-surface elevation (m), and flooded fraction (0–1), each with its own colour scale. Blank cells have no river.*
 
-Discharge and water depth pick out the large rivers, and flooded fraction shows where water has spread beyond the channels. Water depth is measured from the channel bed, while water-surface elevation is measured from sea level.
+Discharge and water depth pick out the large rivers, and flooded fraction shows where water has spread beyond the channels.
 
 **Check the result — the land's height**
 
@@ -731,8 +688,8 @@ Water-surface elevation: it is measured from sea level. Rivers on the high plate
 
 In Section 2, the map tools sized each channel from its long-term mean discharge, in `outclm.nc`. But discharge (`outflw`) is what the model calculates, and it needs the channel sizes to do that:
 
-- How can the channel sizes come from discharge, if the model needs the channels before it can calculate discharge
-- How do the two discharges differ
+- How can the channel sizes come from discharge, if the model needs the channels before it can calculate discharge?
+- How do the two discharges differ?
 
 <details>
 <summary>Think about it, then open</summary>
@@ -744,7 +701,7 @@ In Section 2, the map tools sized each channel from its long-term mean discharge
 | How | A simple estimate: average runoff, added up along the river network from upstream | The full calculation, with water levels, flow speed, and floodplains |
 | Used for | Sizing the channels (`rivwth`, `rivhgt`) | The results you analyse |
 
-They are two different discharges, so there is no chicken-and-egg problem: the map tools first make a rough average discharge to size the channels, and only then does the model run and calculate the daily discharge. The channel depths therefore come from a simple estimate, not from the model's own results, and making the channels deeper in this tutorial does not change `outclm.nc`.
+They are two different discharges: the map tools make a rough average first, to size the channels, and only then does the model calculate the daily discharge. Making the channels deeper in this tutorial does not change `outclm.nc`.
 
 </details>
 
@@ -757,9 +714,9 @@ They are two different discharges, so there is no chicken-and-egg problem: the m
 
 **Does a deeper channel always mean a higher water surface?**
 
-The water surface is the channel bed plus the water depth: `sfcelv = elevtn − rivhgt + rivdph`. In Deep Channel the bed is 3 m lower, so the water surface is higher only if the water is more than 3 m deeper. At the same cell, the change in water surface is the change in water depth minus 3 m.
+In the model, `sfcelv = elevtn − rivhgt + rivdph`. In Deep Channel the bed is 3 m lower, so the water surface is higher only if the water is more than 3 m deeper.
 
-The three sites, chosen by `a01-analyze_outputs.py` in Section 9, are the nearest river cells to three places. Their cells are listed in `analysis/provisional_sites.csv`:
+The three sites' cells, chosen in Section 9.1, are listed in `analysis/provisional_sites.csv`:
 
 | Site | Model cell (column, row) | Distance from the place |
 | --- | --- | --- |
@@ -793,8 +750,6 @@ Figure 3 follows the two runs through the year at the three sites:
 <img src="figure/f03-river_timeseries.png" width="750" alt="Figure 3: discharge, water depth, and water-surface elevation through 2000 at three sites, Control and Deep Channel">
 
 *Figure 3. Daily discharge (m³/s, left), channel water depth (m, centre), and water-surface elevation (m, right) through 2000. Rows are the model cells nearest Vientiane (top), Phnom Penh (middle), and Can Tho (bottom); blue is Control and orange is Deep Channel.*
-
-These are simulated values at model cells, not measurements. Water depth and water-surface elevation can move in opposite directions, because the bed moved down by 3 m.
 
 **Check the result — Phnom Penh in the flood season**
 
@@ -858,12 +813,12 @@ Can Tho:
 
 **Open question — site choice**
 
-Is the nearest river cell the only reasonable cell to stand for Phnom Penh?
+Why might choosing a different cell for Phnom Penh also change the flood day?
 
 <details>
 <summary>Think about it, then open</summary>
 
-No: a neighbouring cell on another branch could also stand for Phnom Penh, and the flood day used in Sections 9–13 is chosen at this cell. Figure 3 describes these model cells, not the places themselves, and which cell is best is still an open question.
+The flood day is the day of Control's highest water level at this cell. A neighbouring cell, possibly on another branch, has its own hydrograph and could peak on another day, which would change every flood-day result in Sections 9–13. Which cell is best is still an open question.
 
 </details>
 
@@ -876,7 +831,7 @@ No: a neighbouring cell on another branch could also stand for Phnom Penh, and t
 
 **How do you add up flooding over a region?**
 
-Flooded fraction is a share of each catchment, so the same fraction can mean very different areas in a small and a large catchment. Multiplying it by the catchment area (`ctmare`, in m²) gives the flooded area, which can be added up; dividing by 1,000,000 gives km². The region, chosen by `a01-analyze_outputs.py` in Section 9, is a rectangle over the lower Mekong and the delta, and a catchment counts if its cell centre is inside it (210 cells).
+Flooded fraction is a share of each catchment, so the same fraction can mean very different areas in a small and a large catchment. Multiplying it by the catchment area (`ctmare`, in m²) gives the flooded area, which can be added up. A catchment counts towards the region if its cell centre is inside it (210 cells).
 
 Draw Figure 4:
 
@@ -905,7 +860,7 @@ Figure 4 goes from fraction, to area, to the region's total:
 
 *Figure 4. Top: flooded fraction on the flood day in Control and Deep Channel. Middle: flooded area of each catchment (km²) on the same day. Bottom: total flooded area in the region (dashed box) through 2000 (km²); blue is Control and orange is Deep Channel.*
 
-The results are simulated; no observed flood maps are used. The deeper channels hold more water before it spills, and the region's flooded area is smaller in Deep Channel for most of the flood season.
+The region's flooded area is smaller in Deep Channel for most of the flood season.
 
 **Check the result — when the runs differ**
 
@@ -917,7 +872,7 @@ In the bottom panel of Figure 4 above:
 <details>
 <summary>Check your answer</summary>
 
-From January to June both are close to zero, because there is almost no flooding in the dry season; they differ most in November and December, after the flood peak. The largest difference is 8,775 km², on 15 November.
+From January to June both are close to zero; they differ most in November and December, after the flood peak. The largest difference is 8,775 km², on 15 November.
 
 </details>
 
@@ -966,12 +921,12 @@ Because the flood is far bigger than the extra room: on the flood day, Control's
 
 **Open question — region choice**
 
-Would a different region, or counting catchments that only partly lie inside it, give the same difference in flooded area?
+Why does the difference in flooded area depend on where the region's edges are drawn?
 
 <details>
 <summary>Think about it, then open</summary>
 
-Not necessarily: another rectangle or edge rule includes other catchments and gives another total. The 3,766 km² belongs to this region and rule, not to the delta as a whole, and which region best describes the delta is still an open question.
+The total adds up only the catchments counted inside the region: another rectangle, or counting catchments that only partly lie inside it, includes other catchments and gives another total. The 3,766 km² belongs to this region and rule, not to the delta as a whole, and which region best describes the delta is still an open question.
 
 </details>
 
@@ -1013,7 +968,7 @@ Figure 5 shows where across the basin the deeper channels change the river:
 
 *Figure 5. Deep Channel minus Control on the flood day, 21 September 2000: discharge (m³/s), channel water depth (m), water-surface elevation (m), and flooded fraction. Red is larger in Deep Channel, blue is smaller, and grey is little change; each colour scale stops at the value on its colour bar.*
 
-The results are simulated. Discharge is lower along some reaches and higher along others, while the water surface is lower almost everywhere.
+Discharge is lower along some reaches and higher along others, while the water surface is lower almost everywhere.
 
 **Check the result — one colour**
 
@@ -1088,7 +1043,7 @@ Phnom Penh: yearly mean discharge (m3/s) Control 17544, Deep Channel 17889 (+2%)
 Can Tho: yearly mean discharge (m3/s) Control 9265, Deep Channel 11534 (+24%)
 ```
 
-Not from new water: upstream at Vientiane, where the river has no branches, the yearly flow is exactly the same in both runs. Over a whole year, water held on floodplains cannot make up a difference this large, so in Control this water must have reached the sea by another branch of the delta; deeper channels change how the delta shares its water between branches. Which branch carries less in Deep Channel is not shown by these three sites, and is still an open question.
+Not from new water: at Vientiane, upstream of the branches, the yearly flow is the same in both runs, and floodplain storage cannot make up a difference this large over a year. So in Control this water reaches the sea by another delta branch: deeper channels change how the delta shares its water. Which branch carries less is not shown by these three sites, and is still an open question.
 
 </details>
 
@@ -1096,12 +1051,12 @@ Not from new water: upstream at Vientiane, where the river has no branches, the 
 
 **Open question — the cause of the pattern**
 
-Does Figure 5 show why deeper channels change discharge where they do?
+Why can Figure 5 show where discharge changes, but not why it changes there?
 
 <details>
 <summary>Think about it, then open</summary>
 
-No: the experiment changes the channel depth everywhere at once, not one process at a time, so the maps show where the river responds but not which process causes it. A pattern on the map should not be read as its cause, and what causes it is still an open question.
+Because the experiment changes the channel depth everywhere at once, not one process at a time, so the maps show where the river responds but not which process causes it. What causes it is still an open question.
 
 </details>
 
@@ -1114,7 +1069,7 @@ No: the experiment changes the channel depth everywhere at once, not one process
 
 **What does downscaling add to the coarse flood result?**
 
-The model's cells are about 25 km wide, so the model gives one flood depth per catchment. Downscaling (finer detail from terrain) spreads that water over a one-minute (about 2 km) terrain map, so it lies in low ground and not on high ground. Its input is the floodplain depth (water above the bank top), `max(rivdph − rivhgt, 0)`, which is zero while the river stays in its channel.
+The model's cells are about 25 km wide, so the model gives one flood depth per catchment. Downscaling (finer detail from terrain) spreads that water over a one-minute (about 2 km) terrain map, so it lies in low ground and not on high ground. Its input is the floodplain depth, `max(rivdph − rivhgt, 0)`, which is zero while the river stays in its channel.
 
 ### 13.1 Downscale the flood day
 
@@ -1183,8 +1138,6 @@ Figure 6 zooms in on the lower Mekong and the delta:
 
 *Figure 6. Flood depth (m) on the flood day, 21 September 2000, spread over the one-minute terrain map, for Control (left) and Deep Channel (right), on one colour scale. Blank pixels are not assigned to any catchment.*
 
-Downscaling shows where the flood water lies within each catchment. It is not a new model run, and it does not test whether either run is right.
-
 **Check the result — two similar maps**
 
 In Figure 6 above, do the two runs look alike?
@@ -1192,7 +1145,7 @@ In Figure 6 above, do the two runs look alike?
 <details>
 <summary>Check your answer</summary>
 
-Broadly yes, at this colour scale: the flooding lies in the same low ground. Looking alike is not being identical, because no difference map is shown here.
+Broadly yes, at this colour scale: the flooding lies in the same low ground.
 
 </details>
 
@@ -1218,7 +1171,7 @@ From the second `[CHECK]` line of each run in Section 13.1, how deep is the deep
 
 **What did deeper channels change in the model, and what stays unresolved?**
 
-Section 1 asked which output changes the most when every channel is 3 m deeper, and which the least. Averaged over all river cells and all of 2000, the three outputs respond very differently:
+Back to the question from Section 1. Averaged over all river cells and all of 2000:
 
 | Output | Control | Deep Channel | Change |
 | --- | --- | --- | --- |
@@ -1241,14 +1194,15 @@ The table sums up what deeper channels did in this model and this year:
 
 Open questions from this tutorial:
 
-- Is adding the same 3 m to every river channel the only way to make the model's channels deeper? (Section 2)
-- Do the first months of 2000 show the effect of deeper channels alone? (Section 6)
-- Is the nearest river cell the only reasonable cell to stand for Phnom Penh? (Section 10)
-- Would a different region or edge rule give the same difference in flooded area? (Section 11)
-- Does Figure 5 show why deeper channels change discharge where they do? (Section 12)
+- Why do the map tools set a minimum channel depth of 1 m, and which minimum suits the Mekong's small rivers? (Section 2)
+- Why might a modeller deepen every channel by the same amount rather than change the formula? (Section 2)
+- Why might the first months of 2000 mix the start-up with the effect of deeper channels? (Section 6)
+- Why might choosing a different cell for Phnom Penh also change the flood day? (Section 10)
+- Why does the difference in flooded area depend on where the region's edges are drawn? (Section 11)
+- Why can Figure 5 show where discharge changes, but not why it changes there? (Section 12)
 - Which branch of the delta carries less water in Deep Channel? (Section 12)
 
-These results come from one year, a cold start, and provisional sites, flood day, and region. No observations are used, so they show how the model responds to deeper channels, not what a real channel project would do.
+These results come from one year, a cold start, and provisional sites, flood day, and region, with no observations.
 
 Further reading: Yamazaki, D. (2025). Advancing global river hydrodynamics simulations by catchment-based macro-scale floodplain modeling approach. *Geoscience Letters*, 12:72. <https://doi.org/10.1186/s40562-025-00452-z>. It explains how CaMa-Flood represents channels and floodplains, and why channel depth is one of the model's most uncertain parameters.
 

@@ -5,7 +5,7 @@ In this tutorial you run CaMa-Flood v5 over the Mekong basin for four years (200
 By the end of Tutorial02 you will be able to:
 
 - Create the three experiments yourself (No Bifurcation, Kinematic Wave, No Floodplain) by copying the Default script and changing a few settings;
-- Find where each run reads its river map and runoff (water draining off the land), and where it writes its results;
+- Find where each run reads its river map and runoff, and where it writes its results;
 - Run all four experiments for 2000–2003;
 - Compare them in figures: daily discharge at six sites, and each experiment's largest daily discharge in 2001 across the basin, with the differences between neighboring experiments;
 - Read the river-network maps to see how the model links grid cells into rivers;
@@ -41,11 +41,10 @@ These cover both parts of Tutorial02 and are in `Tutorial02_Appendices/`.
 |---|---|
 | [Figure files and scripts](Tutorial02_Appendices/figure_scripts.md) | which script makes each figure, what data it reads, and which section uses it |
 | [Reference figures](Tutorial02_Appendices/reference_figures.md) | what each figure should look like, to check your own after running `v00` |
-| [Default script settings](Tutorial02_Appendices/default_script.md) | every setting in `mek_default.sh`, what the four experiment switches control, and where the script writes its results |
 | [Map files](Tutorial02_Appendices/map_files.md) | which map files the model reads, and which ones are behind each panel of Figure 1 |
 | [Troubleshooting](Tutorial02_Appendices/troubleshooting.md) | what to do if the executable is missing, or a run stops or repeats |
 
-For plain-language explanations of technical terms, see the [shared glossary](../glossary.md), which all tutorials use.
+Technical terms are explained in the [shared glossary](../glossary.md).
 
 All results are **simulated**. No observed discharge is used; the comparisons show how the model responds to its settings, not how accurate it is.
 
@@ -78,18 +77,18 @@ You create the last three yourself. Each `PROJ` name is also the name of the exp
 | `mek_kine` | simpler routing equation, bifurcation off, fixed timestep | you create `mek_kine.sh` | Kinematic Wave |
 | `mek_nofld` | as Kinematic Wave, plus floodplain storage off | you create `mek_nofld.sh` | No Floodplain |
 
-Each experiment simulates four years. On the computer used to prepare this tutorial, the model itself took about 5 minutes for all four; yours may be faster or slower. The full experiment specification is in [`tutorial_design.md`](tutorial_design.md).
+Each experiment simulates four years. On the computer used to prepare this tutorial, the model itself took about 5 minutes for all four. The full experiment specification is in [`tutorial_design.md`](tutorial_design.md).
 
 ## 2. Check the NetCDF-enabled executable and set up Python
 
 **What does Tutorial02 need that Tutorial01 did not?**
 
-- **A NetCDF-enabled executable (model program).** Tutorial02 reads NetCDF (a common gridded-data file format) maps and runoff and writes NetCDF output. It uses the same program you built in Tutorial01, `src_main/MAIN_cmf`, so that program must have been built with NetCDF support turned on. The experiment scripts copy it into each experiment's folder before running; there is nothing new to build.
+- **A NetCDF-enabled executable (model program).** Tutorial02 reads NetCDF (a common gridded-data file format) maps and runoff and writes NetCDF output. It uses the same program you built in Tutorial01, `src_main/MAIN_cmf`, so that program must have been built with NetCDF support turned on. There is nothing new to build.
 - **A Python environment** for the figures. Tutorial01 made it optional, and you may have answered `n`.
 
 ### 2.1 Check the executable
 
-Whether `MAIN_cmf` can read NetCDF was decided when you built it, by one line in `config/Mkinclude`, your build settings from Tutorial01. The file name `MAIN_cmf` is the same either way, so check the setting itself:
+Whether `MAIN_cmf` can read NetCDF was set by one line in `config/Mkinclude`, your build settings from Tutorial01. Check that line:
 
 ```bash
 cd "${cmf_root}"
@@ -107,7 +106,7 @@ DCDF = -DUseCDF_CMF
 
 <br>
 
-This line turns on NetCDF reading and writing when the model is compiled. The `^` in the command shows only the active setting, not the comment lines that mention it. If nothing is printed, NetCDF is off; see [No NetCDF line in `config/Mkinclude`](Tutorial02_Appendices/troubleshooting.md#no-netcdf-line-in-configmkinclude).
+This line turns on NetCDF reading and writing when the model is compiled. If nothing is printed, NetCDF is off; see [No NetCDF line in `config/Mkinclude`](Tutorial02_Appendices/troubleshooting.md#no-netcdf-line-in-configmkinclude).
 
 **Check the result — the executable**
 
@@ -121,7 +120,7 @@ cd "${cmf_root}"
 ls -F src_main/MAIN_cmf
 ```
 
-You should see `src_main/MAIN_cmf*`; the `*` marks an executable.
+You should see `src_main/MAIN_cmf*`.
 
 </details>
 
@@ -136,7 +135,7 @@ cd "${cmf_root}"
 bash s02-python_setup.sh
 ```
 
-At `Create/update .venv and install requirements? [Y/n]:` answer `y`. The script installs the required packages, including the bundled `cmf_colormap` used by Figure 4, into a **Python environment**: a folder called `.venv/` inside the repository that keeps Tutorial02's packages separate, so your system Python is not changed.
+At `Create/update .venv and install requirements? [Y/n]:` answer `y`. The script installs the required packages, including the bundled `cmf_colormap` used by Figure 4, into a **Python environment**, the folder `.venv/` inside the repository.
 
 <details>
 <summary>Expected output</summary>
@@ -224,8 +223,6 @@ pwd
 ls -lhF
 ```
 
-`cd ..` moves up one folder; `cd ../map/mekong_15min` moves up again from `inp/` to the root and then into the map. You could also start each one from `cd "${cmf_root}"`.
-
 You should see, among others:
 
 ```text
@@ -257,7 +254,7 @@ Every run reads nine map files from `map/mekong_15min/netcdf/`, one for each pro
 
 ### 3.1 Runoff
 
-Tutorial02 uses `runoff2000.nc` to `runoff2003.nc`, the same daily runoff as Tutorial01 converted to NetCDF, one file per year. A NetCDF file describes its own contents; with the Python environment switched on, print a summary of each of the four files:
+Tutorial02 uses `runoff2000.nc` to `runoff2003.nc`, the same daily runoff as Tutorial01 converted to NetCDF. With the Python environment switched on, print a summary of each:
 
 ```bash
 cd "${cmf_root}"
@@ -341,22 +338,20 @@ inpmat_repo-mek_1deg.bin
 
 **Where are the settings that define an experiment, and what does each switch control?**
 
-Default (`mek_default`) is defined by a single script. Open `tutorial/tutorial02-mekong_netcdf_4exp/mek_default.sh` in a plain-text editor such as `nano`, without saving changes. The settings you change are in the user-settings block at the top; [Default script settings](Tutorial02_Appendices/default_script.md) shows the whole block and explains each line.
-
-Four switches in that block define the four experiments:
+Open `mek_default.sh`, in the Tutorial02 folder, in your text editor. Four switches in its user-settings block at the top define the four experiments:
 
 - **Routing equation** (`LKINE`, `.FALSE.` in Default): `.FALSE.` is Local Inertial, which can simulate water flowing upstream (reverse flow); `.TRUE.` is the simpler Kinematic Wave.
 - **Bifurcation flow** (`LPTHOUT`, `.TRUE.`): water can split into side channels, read from `bifprm.nc`.
-- **Floodplain storage** (`LFPLAIN`, `.TRUE.`): water can spread from the channel onto a floodplain.
+- **Floodplain storage** (`LFPLAIN`, `.TRUE.`): water can be stored on the floodplain.
 - **Adaptive time step** (`LADPSTP`, `.TRUE.`): the model shortens its 10-minute step (`DT=600`) when the water moves fast. This one is numerical, how the time step is chosen; the other three are physical, what the model includes.
 
-Two lines further down matter later. `RUNDIR` is where the results go:
+Further down, `RUNDIR` is where the results go:
 
 ```text
 RUNDIR="${SCRIPT_DIR}/out/${PROJ}"
 ```
 
-Only `PROJ` changes it, so a different `PROJ` keeps each experiment's results apart. `CVARSOUT`, in the namelist the script writes, lists what the model saves, river discharge (`outflw`) and discharge along bifurcation paths (`pthflw`); you will change it in Section 6:
+Only `PROJ` changes it, so a different `PROJ` keeps each experiment's results apart. `CVARSOUT`, in the namelist the script writes, lists the outputs the model saves; you change it in Section 6:
 
 ```text
 CVARSOUT = "outflw,pthflw"   ! Daily means: grid discharge and bifurcation-path discharge [m3/s].
@@ -364,12 +359,12 @@ CVARSOUT = "outflw,pthflw"   ! Daily means: grid discharge and bifurcation-path 
 
 **Open question — timestep**
 
-All four experiments finish without any errors. Does that mean a 10-minute step is right for all of them?
+All four experiments finish without any errors. Why can a time step that runs without errors still give misleading results?
 
 <details>
 <summary>Think about it, then open</summary>
 
-Not necessarily: a run that finishes shows the model worked, not that its answers are accurate, and a step that is too long can distort results without an error. The Kinematic Wave experiment (`mek_kine`) and No Floodplain (`mek_nofld`) always take 10-minute steps, so in Part B some of the difference between No Bifurcation (`mek_nobif`) and the Kinematic Wave experiment may come from the time step. Whether 10 minutes is short enough is still an open question.
+A run that finishes shows the model worked, not that its answers are accurate: a step that is too long can distort the flow without causing an error. The Kinematic Wave experiment (`mek_kine`) and No Floodplain (`mek_nofld`) always take 10-minute steps, so in Part B some of the difference between No Bifurcation (`mek_nobif`) and the Kinematic Wave experiment may come from the time step. Whether 10 minutes is short enough is still an open question.
 
 </details>
 
@@ -386,15 +381,13 @@ Not necessarily: a run that finishes shows the model worked, not that its answer
 The script runs the model once per calendar year:
 
 - **2000** starts cold, without a Restart (`LRESTART=.FALSE.`); the model sets up initial river storage itself. Because the river starts from this artificial state, 2000 is the **spin-up** year.
-- **2001–2003** each start from the Restart written at the end of the previous year, for example `restart2001010100.nc` for 2001. A Restart is the river's state at the end of the previous year, like a saved game, so the river does not start from scratch each January.
+- **2001–2003** each start from the Restart written at the end of the previous year, for example `restart2001010100.nc` for 2001. A Restart works like a saved game, so the river does not start from scratch each January.
 
 Each year's results are kept separately. This line of the namelist that `mek_default.sh` writes gives each year its own discharge file (`o_outflw2000.nc`, `o_outflw2001.nc`, …):
 
 ```text
 COUTTAG = "$YEAR"            ! Annual tag in the output filename.
 ```
-
-The script also keeps each year's namelist and log.
 
 ```bash
 cd "${cmf_root}"
@@ -422,7 +415,7 @@ Results: .../tutorial/tutorial02-mekong_netcdf_4exp/out/mek_default
 
 <br>
 
-Each year prints a block like the 2003 one in the box, where `Exit status: 0` means the year ran without an error and `[SUCCESS]` names its discharge (`o_outflw`) and bifurcation-path discharge (`o_pthflw`) files. The last two lines confirm all four years finished and give the output folder.
+Each year prints a block like the 2003 one in the box, where `[SUCCESS]` names its discharge (`o_outflw`) and bifurcation-path discharge (`o_pthflw`) files. The last two lines confirm all four years finished and give the output folder.
 
 **Find the output folder**
 
@@ -471,7 +464,7 @@ out/mek_default/
 
 `MAIN_cmf*` is the script's own copy of Tutorial01's `src_main/MAIN_cmf`, so each experiment keeps the program it ran with.
 
-Every year has its own `o_outflw` file, namelist, and log; that is `COUTTAG` at work. `restart2001010100.nc` is the state at the end of the 2000 run. The logs are too long to read through, so use `grep`, which prints only the lines that contain a given text. From inside `out/mek_default/`:
+Every year has its own `o_outflw` file, namelist, and log; that is `COUTTAG` at work. `restart2001010100.nc` is the state at the end of the 2000 run. To find lines in the logs, use `grep` from inside `out/mek_default/`:
 
 ```bash
 grep "NetCDF Restart file" log_CaMa_2001.txt
@@ -525,8 +518,6 @@ first: 2000-01-02 00:00:00  last: 2001-01-01 00:00:00
 
 <br>
 
-Each of the 366 daily records is stamped at the end of the day it averages: the first (2 January) holds 1 January's mean, and the last (1 January 2001) holds 31 December's.
-
 ### Learning Check
 
 - [ ] I can explain why the 2003 run does not start from scratch, and name the file that carries its starting state.
@@ -535,9 +526,11 @@ Each of the 366 daily records is stamped at the end of the day it averages: the 
 
 ## 6. Create the No Bifurcation experiment
 
-**How do you make a new experiment without changing the original?**
+**What defines a new experiment?**
 
-Copy a working script, give the copy its own name, and change the settings that define the new experiment. The original stays untouched, so every new experiment can still be compared with it, and the new name sends results to a new folder. Here you make No Bifurcation (`mek_nobif`): the same as Default, except that water cannot split into side channels.
+A new experiment is a copy of a working script with its own name, which sends its results to a new folder, and the settings that make it different. Here you make No Bifurcation (`mek_nobif`): the same as Default, except that water cannot split into side channels.
+
+**Step 1 — copy the Default script**
 
 ```bash
 cd "${cmf_root}"
@@ -545,7 +538,9 @@ cd tutorial/tutorial02-mekong_netcdf_4exp
 cp mek_default.sh mek_nobif.sh
 ```
 
-Open `mek_nobif.sh` in your editor and make these changes.
+**Step 2 — edit the copy**
+
+Open `mek_nobif.sh` in your text editor and make these changes.
 
 **Required:**
 
@@ -582,22 +577,22 @@ Open `mek_nobif.sh` in your editor and make these changes.
 
    Change only the two `printf` lines. Keep `YEAR=$NEXT_YEAR` below them, because it moves the run on to the next year.
 
-**Check the result — your No Bifurcation edits**
+Save the file.
 
-**Save the file first.** `diff` and `bash` read the file as it is saved, not what is open in your editor, so unsaved changes are not compared or run. Save with Ctrl+S in most editors, or Ctrl+O then Enter in `nano`.
-
-Then compare it with `mek_default.sh`:
+**Step 3 — compare the copy with Default**
 
 ```bash
 diff mek_default.sh mek_nobif.sh
 ```
 
-`diff` (short for difference) prints only the lines that differ between the two files. `<` lines are from `mek_default.sh`, `>` lines from your copy, and `12c12` means line 12 changed; spacing before a `#` comment does not matter.
+`diff` prints only the lines that differ between the two files. `<` lines are from `mek_default.sh`, `>` lines from your copy, and `12c12` means line 12 changed; spacing before a `#` comment does not matter.
+
+**Check the result — your No Bifurcation edits**
 
 In your comparison:
 
-- Which lines did you change
-- Which of those changes are required
+- Which lines did you change?
+- Which of those changes are required?
 
 Then open the box to compare.
 
@@ -645,13 +640,17 @@ Lines 12 (`PROJ`), 19 (`LPTHOUT`), and 144 (`CVARSOUT`) are required; lines 2 an
 
 The Kinematic Wave experiment (`mek_kine`) uses the simpler Kinematic Wave routing equation and always takes 10-minute steps, because shortening the step is recommended only for the default equation. The model cannot combine this equation with bifurcation, so bifurcation is switched off too, as in No Bifurcation (`mek_nobif`).
 
+**Step 1 — copy the Default script**
+
 ```bash
 cd "${cmf_root}"
 cd tutorial/tutorial02-mekong_netcdf_4exp
 cp mek_default.sh mek_kine.sh
 ```
 
-Open `mek_kine.sh` in your editor and make these changes.
+**Step 2 — edit the copy**
+
+Open `mek_kine.sh` in your text editor and make these changes.
 
 **Required:**
 
@@ -688,18 +687,20 @@ Open `mek_kine.sh` in your editor and make these changes.
 
    Change only the two `printf` lines and keep `YEAR=$NEXT_YEAR` below them.
 
-**Check the result — your Kinematic Wave edits**
+Save the file.
 
-**Save the file first** (Section 6 explains why), then compare it with `mek_default.sh`:
+**Step 3 — compare the copy with Default**
 
 ```bash
 diff mek_default.sh mek_kine.sh
 ```
 
+**Check the result — your Kinematic Wave edits**
+
 In your comparison:
 
-- Which experiment switches did you change
-- On which lines
+- Which experiment switches did you change?
+- On which lines are they?
 
 Then open the box to compare.
 
@@ -755,7 +756,9 @@ The Kinematic Wave experiment differs from No Bifurcation in both `LKINE` and `L
 
 **How do you turn off floodplain storage, and what does that change for high water?**
 
-No Floodplain (`mek_nofld`) has the same settings as the Kinematic Wave experiment (`mek_kine`), with floodplain storage turned off. In the Kinematic Wave experiment, water that rises above the channel can spread onto the floodplain and be stored there, like a basin beside the river that fills in a flood and drains back slowly; in No Floodplain, all the water stays in the river channel. Like the other new scripts, start from `mek_default.sh`:
+No Floodplain (`mek_nofld`) has the same settings as the Kinematic Wave experiment (`mek_kine`), with floodplain storage turned off. In the Kinematic Wave experiment, water above the channel can be stored on the floodplain; in No Floodplain, all the water stays in the river channel.
+
+**Step 1 — copy the Default script**
 
 ```bash
 cd "${cmf_root}"
@@ -763,7 +766,9 @@ cd tutorial/tutorial02-mekong_netcdf_4exp
 cp mek_default.sh mek_nofld.sh
 ```
 
-Open `mek_nofld.sh` in your editor and make these changes.
+**Step 2 — edit the copy**
+
+Open `mek_nofld.sh` in your text editor and make these changes.
 
 **Required:**
 
@@ -803,18 +808,20 @@ Open `mek_nofld.sh` in your editor and make these changes.
 
 Leave `LFLDOUT=".TRUE."`: it controls water flowing across the floodplain, which is separate from floodplain storage (`LFPLAIN`).
 
-**Check the result — your No Floodplain edits**
+Save the file.
 
-**Save the file first** (Section 6 explains why), then compare it with `mek_default.sh`:
+**Step 3 — compare the copy with Default**
 
 ```bash
 diff mek_default.sh mek_nofld.sh
 ```
 
+**Check the result — your No Floodplain edits**
+
 In your comparison:
 
-- Which switches did you change
-- Which one is different from the Kinematic Wave experiment
+- Which switches did you change?
+- Which one is different from the Kinematic Wave experiment?
 
 Then open the box to compare.
 
@@ -871,7 +878,7 @@ Because `LFPLAIN` is the only setting that differs from the Kinematic Wave exper
 
 **How do separate experiments keep their results apart?**
 
-Each script writes only into its own folder, so the results of Default (`mek_default`) stay in place. Run the three new scripts one after another:
+Run the three new scripts one after another:
 
 ```bash
 cd "${cmf_root}"
@@ -893,7 +900,7 @@ Results: .../tutorial/tutorial02-mekong_netcdf_4exp/out/mek_nofld
 
 <br>
 
-Each script ends with the two lines in the box, with its own `PROJ`: all four years finished, and `Results:` gives the experiment's own folder.
+Each script ends with the two lines in the box, with its own `PROJ`: all four years finished, and `Results:` gives the experiment's own folder. Each script writes only into that folder, so Default's results stay in place.
 
 **Check the result — the new output folders**
 

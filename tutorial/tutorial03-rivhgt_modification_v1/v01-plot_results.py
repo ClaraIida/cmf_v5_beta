@@ -99,7 +99,7 @@ def plot_model_fields(event: dict[str, str]) -> None:
         else:
             vmin, vmax = float(np.nanpercentile(values, 1)), float(np.nanpercentile(values, 99))
         m = ax.pcolormesh(da.lon, da.lat, values, shading="auto", cmap=FIELD_CMAP, vmin=vmin, vmax=vmax)
-        ax.set_title(title); ax.set_xlabel("Longitude (°E)"); ax.set_ylabel("Latitude (°N)")
+        ax.set_title(f"{title} ({name})"); ax.set_xlabel("Longitude (°E)"); ax.set_ylabel("Latitude (°N)")
         fig.colorbar(m, ax=ax, label=unit)
     fig.suptitle(f"Control model fields — represented day {event['represented_day']} (interval ends {event['time_coordinate_interval_end']})")
     finish(fig, "f02-model_fields.png")
@@ -111,21 +111,23 @@ def plot_timeseries() -> None:
     with (ANALYSIS / "provisional_sites.csv").open(newline="") as stream:
         site_rows = {row["site"]: row for row in csv.DictReader(stream)}
     sites = list(dict.fromkeys(row["site"] for row in rows))
-    variables = [("outflw", "Discharge (m³/s)"), ("rivdph", "River depth (m)"), ("sfcelv", "Water-surface elevation (m)")]
+    variables = [("outflw", "Discharge", "m³/s"), ("rivdph", "River depth", "m"), ("sfcelv", "Water-surface elevation", "m")]
     fig, axes = plt.subplots(len(sites), len(variables), figsize=(14, 10), sharex=True, constrained_layout=True)
     for r, site in enumerate(sites):
         subset = [row for row in rows if row["site"] == site]
         dates = np.array([np.datetime64(row["represented_day"]) for row in subset])
-        for c, (variable, ylabel) in enumerate(variables):
+        for c, (variable, long_name, unit) in enumerate(variables):
             ax = axes[r, c]
             for experiment, label in (("control", "Control"), ("deep_channel", "Deep Channel")):
                 values = np.array([float(row[f"{experiment}_{variable}"]) for row in subset])
                 ax.plot(dates, values, lw=1.6 if label == "Control" else 1.2, color=EXPERIMENT_COLORS[label], label=label)
-            if r == 0: ax.set_title(variable)
+            if r == 0: ax.set_title(f"{long_name} ({variable})")
             if c == 0:
                 selected = site_rows[site]
                 coords = f"{float(selected['cell_lon']):.3f}°E, {float(selected['cell_lat']):.3f}°N"
-                ax.set_ylabel(f"{site} ({coords})\n{ylabel}")
+                ax.set_ylabel(f"{site} ({coords})\n{unit}")
+            else:
+                ax.set_ylabel(unit)
             ax.grid(alpha=0.25)
             if r == 0 and c == 0: ax.legend(frameon=False)
     for ax in axes[-1, :]:
@@ -182,7 +184,7 @@ def plot_sensitivity(event: dict[str, str]) -> None:
             if not np.isfinite(vmax) or vmax == 0: vmax = 1.0
             m = ax.pcolormesh(ds.lon, ds.lat, data, shading="auto", cmap=DIFF_CMAP,
                               norm=TwoSlopeNorm(vmin=-vmax, vcenter=0.0, vmax=vmax))
-            ax.set_title(f"{title} (Deep − Control)"); ax.set_xlabel("Longitude (°E)"); ax.set_ylabel("Latitude (°N)")
+            ax.set_title(f"{title} ({name}), Deep − Control"); ax.set_xlabel("Longitude (°E)"); ax.set_ylabel("Latitude (°N)")
             unit = "m³/s" if name == "outflw" else ("fraction" if name == "fldfrc" else "m")
             fig.colorbar(m, ax=ax, label=unit + f" (display capped at |P98|={vmax:.3g})")
         fig.suptitle(f"Event sensitivity on represented day {event['represented_day']} — provisional point/date")
