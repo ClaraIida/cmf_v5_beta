@@ -19,9 +19,9 @@ They will be checked again in a fresh v1 run before the manual is written.
 
 | # | Decision | Status |
 | --- | --- | --- |
-| 1 | Tutorial02 is required first. The manual does not remind learners about `cmf_root`; commands simply use it | Decided 2026-11-26 |
+| 1 | Tutorial02 is required first. §1 reminds learners to set `cmf_root` at the repository root (2026-12-01, replaces "no reminder" from 2026-11-26); later commands simply use it | Decided 2026-12-01 |
 | 2 | Control is run with `bash s02-run_control.sh`, as in the old manual; §4 says in one sentence that it runs `run-experiment.sh` | Decided 2026-11-26 |
-| 3 | Each script is run in the section that analyses its figure, with one short command per figure (see [Running scripts by section](#running-scripts-by-section)) | Decided 2026-11-26 |
+| 3 | All analysis scripts run once in §7 (`a01`, `s04`, then `python v01-plot_results.py` for all six figures), as Tutorial02 Part B does with `v00`; §8–§13 only read their figure (see [Making the figures in §7](#making-the-figures-in-7)). Replaces the 2026-11-26 decision to run one Python block per figure section, which showed learners Python internals (`runpy`) | Decided 2026-12-01 |
 | 4 | The figure sections (§8–§13) show the learner's own figures from `figure/`; the reference figures go on an appendix page | Decided 2026-11-26 |
 | 5 | One teaching diagram: a channel cross-section | Decided 2026-11-26 |
 | 6 | The "add 3 m vs change the formula" comparison stays in the main text, for now | Decided 2026-11-26 |
@@ -69,6 +69,11 @@ source and dates of each are in the Tutorial02 Manual Design.
 
 - Each section: the question in bold → the idea → commands → output → what it
   means → exercise → troubleshooting link → Learning Check.
+- Working folder (researcher request, 2026-12-01): the first command block of
+  every section that runs commands starts with `cd "${cmf_root}"` and
+  `cd tutorial/tutorial03-rivhgt_modification_v1` (or the folder it needs).
+  Repeat the pair when a command follows one that moved into another folder
+  (§6: `diff` after the `out/deep_channel` listing).
 - One manual file; sections numbered 1–14 (`## 1.`); subheadings `### 2.1`;
   `### Learning Check` is not numbered.
 - Titles say what the section contains. No "If…", "When…", "Before you
@@ -103,7 +108,8 @@ source and dates of each are in the Tutorial02 Manual Design.
   choices.
 - "Simulated, not observed": at the start of the manual and in each comparison
   section.
-- `cmf_root` is used in commands without reminders; Tutorial02 taught it.
+- `cmf_root` is set once in §1 (with the note that a new terminal needs it
+  set again); later commands use it without reminders.
 
 **Length**
 
@@ -198,7 +204,8 @@ source and dates of each are in the Tutorial02 Manual Design.
 **Learning Checks** (Tutorial02 rules 1–17, in short)
 
 - Test the idea and name one piece of evidence ("I can explain why …, using …").
-- One to three per section, at least one that explains why or what happens.
+- One to three per section, at least one that explains why or what happens;
+  at least two in a section with a figure or two or more exercises (2026-12-01).
 - Specific, plain, direct; no word with two meanings; one idea per check.
 - Only what the learner has seen, answerable from that section, not answered
   by the line just above it.
@@ -343,7 +350,10 @@ statement, and the `...` note.
 
 **Question:** What does Tutorial03 change, and what will it compare?
 
-- Link to Tutorial01 and Tutorial02, and say to switch on the Python environment. No `cmf_root` reminder.
+- Link to Tutorial01 and Tutorial02. Open a terminal at the repository root,
+  set `cmf_root` (`pwd`, `cmf_root="$(pwd)"`) and switch on the Python
+  environment, in one block; then one line: `cmf_root` exists only in this
+  terminal, so set it again in a new one (2026-12-01, as Tutorial02 §1).
 - One bullet per experiment, then a small table (name, `PROJ`, script, what changes).
 - Each run covers 2000 from a cold start and takes under half a minute.
 - End with the opening question (chosen 2026-11-27, question Q1 in
@@ -522,54 +532,64 @@ differences combine filling with the change itself; how long, still open.
 **Learning Check**
 - [ ] I can show, from the two runs' namelists, that the river-depth map is the only setting the model was given differently.
   → Only `CRIVHGT` differs, apart from the two folder lines.
+- [ ] I can explain how the two runs keep their results apart, using the `COUTDIR` lines in their namelists.
+  → Each run's `PROJ` becomes its own output folder (`out/control/`, `out/deep_channel/`), written into `COUTDIR`, so neither run overwrites the other.
 
 ---
 
-### Running scripts by section (§7–§13)
+### Making the figures in §7
 
-`v01-plot_results.py` draws all six figures at once and stops at Figure 6 if
-the downscaling has not run. To make each figure in its own section without
-changing the script, each section runs a short command that loads `v01` and
-draws only its figure. Tested on 2026-11-26: each prints one
-`[SUCCESS] Wrote …/figure/f0N-….png` line.
+Researcher decision, 2026-12-01 (replaces "Running scripts by section",
+2026-11-26). §7 runs the three scripts once, in order, as Tutorial02 Part B
+runs `v00` once in §B1:
 
-```bash
-python - <<'EOF'
-import runpy
-v01 = runpy.run_path("v01-plot_results.py")
-v01["plot_map_change"]()
-EOF
-```
+1. `python a01-analyze_outputs.py --validate-only`, then
+   `python a01-analyze_outputs.py` (checks the runs; chooses sites, flood day,
+   region);
+2. `bash s04-downscale_event.sh` (downscales the flood day for both runs);
+3. `python v01-plot_results.py` (draws all six figures; needs steps 1 and 2).
 
-| Section | Runs first | Figure command (last line) |
-| --- | --- | --- |
-| §8 Figure 1 | — (needs only the two maps) | `v01["plot_map_change"]()` |
-| §9 Figure 2 | `a01-analyze_outputs.py --validate-only`, then `a01-analyze_outputs.py` | `v01["plot_model_fields"](v01["load_event"]())` |
-| §10 Figure 3 | — | `v01["plot_timeseries"]()` |
-| §11 Figure 4 | — | `v01["plot_flooded_area"](v01["load_event"]())` |
-| §12 Figure 5 | — | `v01["plot_sensitivity"](v01["load_event"]())` |
-| §13 Figure 6 | `bash s04-downscale_event.sh` | `v01["plot_downscaling"](v01["load_event"]())` |
+The figures are the learner's own, in `figure/` (ignored by Git), as in
+Tutorial02. §8–§13 show and read them and run only their Check the numbers
+commands. Why: the old per-section block (`runpy.run_path`,
+`v01["plot_…"](v01["load_event"]())`) was Python plumbing, not CaMa-Flood,
+and needed no script change to remove.
 
-§7 explains the command once in plain words ("this loads the drawing steps
-from `v01-plot_results.py` and draws one figure"); later sections show the
-full command block with their own last line. The appendix page
-`figure_scripts.md` says that `python v01-plot_results.py` redraws all six at
-once after everything has run.
+### 7. Make the six figures
 
-### 7. Scripts for Analysing the Two Runs
-
-**Question:** What do you need to make the figures?
-
-**Idea:** Each section makes its own figure. Three scripts do the work:
-`a01` checks the two runs and chooses the sites, the flood day, and the region
-(§9); `s04` spreads the flood day's water over a fine terrain map (§13); and
-`v01` holds the drawing steps for all six figures.
+**Question:** How do you make the figures that Sections 8–13 read?
 
 What learners need: both runs from §6, the Python environment switched on,
-and the Tutorial03 folder as the working directory. Explain the figure command
-once (see [Running scripts by section](#running-scripts-by-section)). Say that
-figures are saved in `figure/` and appear in the manual once drawn, and link
-to the reference figures page.
+and the Tutorial03 folder as the working directory. One line before the
+steps: each of the next six sections reads one figure, and three scripts make
+them all now.
+
+**Step 1 — check the runs and choose the sites and flood day:**
+`python a01-analyze_outputs.py --validate-only`, then
+`python a01-analyze_outputs.py`. After the expected output (explain after the
+run), say what each command did: the first only checks that the two runs line
+up (366 days, same grid); the second picks what the next sections look at and
+saves it in `analysis/`. Name each choice in river terms, as bullets:
+- three sites: the river cells nearest Vientiane (upstream, one channel),
+  Phnom Penh (where the Mekong starts to split into the delta), and Can Tho
+  (in the delta), to follow the river from upstream to the sea;
+- the flood day: 21 September 2000, Control's highest water level at Phnom Penh;
+- the region: a rectangle over the lower Mekong and the delta, where flooded
+  area is added up. Then: "Provisional" means chosen by a simple rule that
+  has not been reviewed yet.
+
+**Step 2 — downscale the flood day:** `bash s04-downscale_event.sh`. After the
+expected output: it spread the flood day's water over a fine terrain map for
+both runs (explained in §13); the first time it also builds the program, and
+the four `Warning` lines from that build do not stop it.
+**Troubleshooting:** downscaling asks for the flood day first · downscaler
+cannot be built.
+
+**Step 3 — draw the figures:** `python v01-plot_results.py`; expected output:
+six `[SUCCESS] Wrote …/figure/f0N-….png` lines. Then: the figures are saved in
+`figure/` and appear in Sections 8–13; compare with the reference figures
+page. Keep this terminal open: §13 asks about the `[CHECK]` lines printed in
+Step 2.
 
 **Troubleshooting:** maps in different colours from the references.
 
@@ -582,7 +602,32 @@ No Learning Check.
 **Idea:** Figure 1 shows the old and new depths on one colour scale, and their
 difference: 3 m on every river cell, blank where there is no river.
 
-**Make the figure:** the figure command with `plot_map_change`.
+Explain the three maps in figure order (left, centre, right): one sentence on
+what the colours show, then one bullet per map with a bold label naming the
+map ("**Left map (Control).**"), then one line on the blank cells. Learners
+expect to see rivers as lines, so they are confused by the coloured land and
+the solid red map. (Format and wording from Clara, 2026-12-01.)
+
+**Left and centre maps — what the colours show:**
+- every land cell in CaMa-Flood is a river cell, with one channel draining its
+  own small catchment, and the whole cell is coloured by that channel's depth;
+- most cells are at the 1 m minimum (Section 2), the lowest colour, so they
+  merge into the dark purple that fills the land; the lines are chains of
+  cells along the larger, deeper rivers;
+- in the centre map those channels are 4 m, so the land turns blue-green;
+- the large rivers look almost the same in both maps because the colour scale
+  stops at 8.8 m (from Control's depths): every deeper channel is the same
+  yellow, 66 in Control and 179 in Deep Channel;
+- the blank cells are sea.
+
+**Right map — why it is solid red:** every channel, from the 1 m streams to
+the Mekong main stem, is 3 m deeper, so the map is one colour, the red at
++3 m on its colour bar.
+
+Do not explain why 3 m matters more on small rivers here; the new question
+after Check the numbers tests it.
+
+**Show the figure** (made in §7).
 
 **Check the result:** (two bullets)
 - Where in the basin are the deepest channels?
@@ -590,12 +635,26 @@ difference: 3 m on every river cell, blank where there is no river.
 → On the largest rivers, deepest near the Mekong mouth (10.85 m, now 13.85 m),
 where long-term mean discharge is largest.
 
-**Check the numbers:** smallest and largest difference between the two maps.
-→ 3.0 m and 3.0 m.
+No Check the numbers (cut 2026-12-01): its output, 3.00 m everywhere and the
+deepest channel 10.85 → 13.85 m, repeated Section 3's map checks, Section 2's
+10.85 m, and the solid red map.
+
+**Check the result — small and large rivers** (the questions give the
+10.85 m → 13.85 m themselves):
+- A 1 m channel becomes 4 m deep. How much more water can it hold before it spills onto the floodplain?
+- The deepest channel goes from 10.85 m to 13.85 m. Why does the extra 3 m matter less there?
+→ Width and length stay the same, so the water a channel holds before it
+spills grows with its depth: the 4 m channel holds four times as much; the
+13.85 m channel about 28% more, because 3 m is small next to 10.85 m. 77% of
+river cells are at 1 m, so the change matters most for the small rivers.
+(Reworded 2026-12-01: "Why does the same 3 m change a small river's channel
+more…" was confusing, since both channels change by exactly 3 m.)
 
 **Learning Check**
-- [ ] On Figure 1, I can explain why the difference map shows 3 m on every river channel and nothing outside the river network.
-  → The script adds 3 m only to river cells; cells with no river stay empty.
+- [ ] On Figure 1, I can explain why every land cell is coloured, not only the large rivers.
+  → Every land cell has a river channel, and its colour is that channel's depth; most are 1 m (the lowest colour), and all of them are 3 m deeper in Deep Channel.
+- [ ] I can explain why the same 3 m deepening matters more for a small river than for the Mekong main stem, using the water each channel holds before it spills.
+  → Width and length stay the same, so a 1 m channel made 4 m holds four times as much water; the 10.85 m channel holds only about 28% more.
 
 ### 9. Analyse the four model outputs (Figure 2)
 
@@ -605,22 +664,9 @@ where long-term mean discharge is largest.
 (`rivdph`), water-surface height (`sfcelv`), and flooded fraction (`fldfrc`)
 are the state at the end of the day.
 
-**Check the runs and choose the flood day:** run
-`python a01-analyze_outputs.py --validate-only`, then
-`python a01-analyze_outputs.py`. The first only checks that the two runs line
-up; the second picks what the next sections look at, and saves the comparison
-data in `analysis/`. Before the commands, one line only; after the expected
-output (2026-11-30: explain after the run), say what each command did and name
-each choice in river terms, as bullets:
-- three sites: the river cells nearest Vientiane (upstream, one channel),
-  Phnom Penh (where the Mekong starts to split into the delta), and Can Tho
-  (in the delta), to follow the river from upstream to the sea;
-- the flood day: 21 September 2000, Control's highest water level at Phnom Penh;
-- the region: a rectangle over the lower Mekong and the delta, where flooded
-  area is added up. Then: "Provisional" means chosen by a simple rule that
-  has not been reviewed yet.
+The flood day, sites and region were chosen in §7 Step 1.
 
-**Make the figure:** the figure command with `plot_model_fields`.
+**Show the figure** (made in §7).
 
 **Check the result:** Which map shows mostly the land's height, and why?
 → Water-surface height: it is measured from sea level, so it ranges from about
@@ -645,13 +691,20 @@ an answer.
 
 **Question:** Does a deeper channel always mean a higher water surface?
 
-**Idea:** In the model, `sfcelv = elevtn − rivhgt + rivdph`. The bed is 3 m lower in Deep
-Channel, so the surface rises only if the water is more than 3 m deeper:
-`Δsfcelv = Δrivdph − 3 m`. The three sites, chosen by `a01` in §9, are the
+**Idea:** The water surface sits at the channel bed plus the water depth above
+it (`sfcelv = elevtn − rivhgt + rivdph`). Deep Channel's bed is 3 m lower, so
+its water must be 3 m deeper just to reach Control's height
+(`Δsfcelv = Δrivdph − 3 m`). Say it as two bullets: water depth more than 3 m
+greater than Control's → surface higher; less than 3 m greater → surface
+lower. (Reworded 2026-12-01: "higher only if the water is more than 3 m
+deeper" was confusing, since the channel is also "3 m deeper".) The three
+sites, chosen by `a01` in §7, are the
 nearest river cells to Vientiane, Phnom Penh, and Can Tho; show them in a small
-table.
+table (site, model cell, distance from the city to the cell centre; the city
+coordinates are in `a01`'s `SITES`). (2026-12-01: the header "Distance from the
+place" was unclear.)
 
-**Make the figure:** the figure command with `plot_timeseries`.
+**Show the figure** (made in §7).
 
 **Check the result:** At Phnom Penh in the flood season, is Deep Channel's
 water deeper or shallower, and its surface higher or lower?
@@ -682,7 +735,7 @@ areas. Fraction × catchment area (`ctmare`) gives an area that can be added up.
 The region, chosen by `a01` in §9, is a rectangle over the lower Mekong and
 delta (210 cells, counted by cell centre).
 
-**Make the figure:** the figure command with `plot_flooded_area`.
+**Show the figure** (made in §7).
 
 **Check the result:** In which row of Figure 4 do small and large catchments
 look alike, and in which do large ones stand out?
@@ -711,7 +764,7 @@ rule counts others. The 3,766 km² belongs to this region and rule; still open.
 Deep Channel is larger, blue where smaller. Colours stop at a cap (shown on the
 colour bar), so the largest differences all look the same.
 
-**Make the figure:** the figure command with `plot_sensitivity`.
+**Show the figure** (made in §7).
 
 **Check the result:** Which map is almost all one colour, and why?
 → Water-surface height, almost all blue: the bed is 3 m lower and the water
@@ -739,12 +792,9 @@ it changes there?
 water over a 2 km terrain map, so it lies in low ground. Floodplain depth is
 `max(rivdph − rivhgt, 0)`, zero while the river stays in its channel. It is not a new model run.
 
-**Downscale and make the figure:** run `bash s04-downscale_event.sh` (the
-first run builds the downscaler; its compiler warnings are harmless), then the
-figure command with `plot_downscaling`.
-
-**Troubleshooting:** downscaling asks for the flood day first · downscaler
-cannot be built.
+**Show the figure** (downscaled and drawn in §7). Before Check the numbers,
+say that for each run the first `[CHECK]` line printed in §7 Step 2 describes
+the floodplain depth on the model grid, and the second the one-minute result.
 
 **Check the result:** Do the two experiments look alike?
 → Broadly, yes. Looking alike is not the same as being identical.

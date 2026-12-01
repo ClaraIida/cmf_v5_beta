@@ -18,7 +18,7 @@ Contents:
 4. [Read the Control experiment](#4-read-the-control-experiment)
 5. [Create the Deep Channel experiment](#5-create-the-deep-channel-experiment)
 6. [Run Control and Deep Channel](#6-run-control-and-deep-channel)
-7. [Scripts for Analysing the Two Runs](#7-scripts-for-analysing-the-two-runs)
+7. [Make the six figures](#7-make-the-six-figures)
 8. [Analyse the river-depth change (Figure 1)](#8-analyse-the-river-depth-change-figure-1)
 9. [Analyse the four model outputs (Figure 2)](#9-analyse-the-four-model-outputs-figure-2)
 10. [Compare the river through time (Figure 3)](#10-compare-the-river-through-time-figure-3)
@@ -47,12 +47,15 @@ In expected output, `...` marks lines left out, or parts that differ on your com
 
 **What does Tutorial03 change, and what will it compare?**
 
-Tutorial03 builds on [Tutorial01](../tutorial01-get_started/manual_tutorial01-get_started.md) and [Tutorial02](../tutorial02-mekong_netcdf_4exp/Tutorial_02_Manual_Part_A.md). It uses the same checkout, model program, and Python environment. Switch on the environment:
+Tutorial03 builds on [Tutorial01](../tutorial01-get_started/manual_tutorial01-get_started.md) and [Tutorial02](../tutorial02-mekong_netcdf_4exp/Tutorial_02_Manual_Part_A.md). It uses the same checkout, model program, and Python environment. Open a terminal at the repository root, set `cmf_root`, and switch on the environment:
 
 ```bash
-cd "${cmf_root}"
+pwd
+cmf_root="$(pwd)"
 source .venv/bin/activate
 ```
+
+`cmf_root` exists only in this terminal. In a new terminal, go to the repository root and set it again.
 
 You will run two experiments over the same Mekong rivers:
 
@@ -220,6 +223,8 @@ Open `s01-prepare_map.py`, in the Tutorial03 folder, in your text editor. On lin
 Save the file, then run the script from the Tutorial03 folder:
 
 ```bash
+cd "${cmf_root}"
+cd tutorial/tutorial03-rivhgt_modification_v1
 python s01-prepare_map.py
 ```
 
@@ -364,6 +369,8 @@ Only lines 19 and 20: any other line in your comparison is an accidental edit, a
 Run both experiments from the Tutorial03 folder:
 
 ```bash
+cd "${cmf_root}"
+cd tutorial/tutorial03-rivhgt_modification_v1
 bash s02-run_control.sh
 bash run-deep-channel.sh
 ```
@@ -428,6 +435,8 @@ As in Tutorial02, each daily value is stamped at the end of its day, so 1 Januar
 Each run saved the namelist it was given. Compare the two:
 
 ```bash
+cd "${cmf_root}"
+cd tutorial/tutorial03-rivhgt_modification_v1
 diff out/control/input_cmf_2000.nam out/deep_channel/input_cmf_2000.nam
 ```
 
@@ -476,136 +485,19 @@ From the same start, Deep Channel's rivers have more room to fill, so they fill 
 ### Learning Check
 
 - [ ] I can show, from the two runs' namelists, that the river-depth map is the only setting the model was given differently.
+- [ ] I can explain how the two runs keep their results apart, using the `COUTDIR` lines in their namelists.
 
-## 7. Scripts for Analysing the Two Runs
+## 7. Make the six figures
 
-**What do you need to make the figures?**
+**How do you make the figures that Sections 8–13 read?**
 
-Each of the next six sections makes one figure and analyses it. Three scripts do the work:
+Each of the next six sections reads one figure. Three scripts make them all now. You need both runs from Section 6 and the Python environment switched on.
 
-- `a01-analyze_outputs.py` checks the two runs and chooses the sites, the flood day, and the region (Section 9);
-- `s04-downscale_event.sh` spreads the flood day's water over a fine terrain map (Section 13);
-- `v01-plot_results.py` holds the drawing steps for all six figures.
-
-You need both runs from Section 6, the Python environment switched on, and the Tutorial03 folder as your working folder:
+**Step 1 — check the runs and choose the sites and flood day**
 
 ```bash
 cd "${cmf_root}"
 cd tutorial/tutorial03-rivhgt_modification_v1
-```
-
-Each figure is drawn with a short command like this one. It loads the drawing steps from `v01-plot_results.py` and draws one figure; only the last line changes from section to section:
-
-```bash
-python - <<'EOF'
-import runpy
-v01 = runpy.run_path("v01-plot_results.py")
-v01["plot_map_change"]()
-EOF
-```
-
-Each command prints one `[SUCCESS] Wrote …` line. The figures are saved in `figure/` and appear in the sections below, so they stay blank until you have drawn them. Compare yours with the [reference figures](Tutorial03_Appendices/reference_figures.md).
-
-**Troubleshooting:** [Maps in different colours from the references](Tutorial03_Appendices/troubleshooting.md#maps-in-different-colours-from-the-references)
-
-## 8. Analyse the river-depth change (Figure 1)
-
-**Did the map change only the river channels, and by the same amount?**
-
-Draw Figure 1, which needs only the two maps:
-
-```bash
-python - <<'EOF'
-import runpy
-v01 = runpy.run_path("v01-plot_results.py")
-v01["plot_map_change"]()
-EOF
-```
-
-<details>
-<summary>Expected output</summary>
-
-```text
-[SUCCESS] Wrote .../tutorial/tutorial03-rivhgt_modification_v1/figure/f01-rivhgt_map_change.png
-```
-
-</details>
-
-<br>
-
-Figure 1 shows the change you made in Section 3:
-
-<img src="figure/f01-rivhgt_map_change.png" width="750" alt="Figure 1: channel depth in Control and Deep Channel, and their difference">
-
-*Figure 1. Channel depth `rivhgt` (m) in Control (left) and Deep Channel (centre), on one colour scale, and Deep Channel minus Control (right, m). Blank cells have no river.*
-
-The difference map has one colour across the whole river network: every channel is 3 m deeper.
-
-**Check the result — the deepest channels**
-
-In Figure 1 above:
-
-- Where in the basin are the deepest channels?
-- Why are the channels deepest in those places?
-
-<details>
-<summary>Check your answer</summary>
-
-On the main channels of the largest rivers, deepest near the Mekong mouth: the map tools give the deepest channels to the rivers with the largest long-term mean discharge (Section 2.1).
-
-</details>
-
-<br>
-
-**Check the numbers — the size of the change**
-
-This command prints the smallest and largest change in channel depth, and the deepest channel in each map:
-
-```bash
-python - <<'EOF'
-from netCDF4 import Dataset
-with Dataset("../../map/mekong_15min/netcdf/rivhgt.nc") as f:
-    before = f.variables["rivhgt"][:]
-with Dataset("map_modify/rivhgt_deep.nc") as f:
-    after = f.variables["rivhgt"][:]
-change = after - before
-print(f"Change in channel depth (m): smallest {change.min():.2f}, largest {change.max():.2f}")
-print(f"Deepest channel (m): Control {before.max():.2f}, Deep Channel {after.max():.2f}")
-EOF
-```
-
-<details>
-<summary>Check your answer</summary>
-
-```text
-Change in channel depth (m): smallest 3.00, largest 3.00
-Deepest channel (m): Control 10.85, Deep Channel 13.85
-```
-
-Every river channel changed by exactly 3 m, from the shallowest to the deepest.
-
-</details>
-
-### Learning Check
-
-- [ ] On Figure 1, I can explain why the difference map shows 3 m on every river channel and nothing outside the river network.
-
-## 9. Analyse the four model outputs (Figure 2)
-
-**What does each of the four outputs measure in the river?**
-
-Each run wrote four outputs. Discharge is the day's average; the other three are the state at the end of the day:
-
-- **Discharge (`outflw`)**, in m³/s.
-- **Channel water depth (`rivdph`)**: how deep the water is above the channel bed, in m.
-- **Water-surface elevation (`sfcelv`)**: the height of the water surface above sea level, in m (see the sketch in Section 2).
-- **Flooded fraction (`fldfrc`)**: the share of each catchment under water, from 0 to 1.
-
-### 9.1 Check the runs and choose the flood day
-
-Check the two runs and choose what the next sections look at:
-
-```bash
 python a01-analyze_outputs.py --validate-only
 python a01-analyze_outputs.py
 ```
@@ -629,7 +521,7 @@ python a01-analyze_outputs.py
 
 <br>
 
-The first command only checked that the two runs line up: both have 366 days on the same grid, so they can be compared day by day and cell by cell. The second picked, and saved in `analysis/`:
+The first command checked that the two runs line up: both have 366 days on the same grid, so they can be compared day by day and cell by cell. The second picked, and saved in `analysis/`:
 
 - **Three sites**: the river cells nearest Vientiane (upstream, where the river has one channel), Phnom Penh (where the Mekong starts to split into the delta), and Can Tho (in the delta), so the river can be followed from upstream to the sea.
 - **The flood day**: 21 September 2000, the day Control's water level at Phnom Penh is highest.
@@ -637,28 +529,131 @@ The first command only checked that the two runs line up: both have 366 days on 
 
 "Provisional" means chosen by a simple rule that has not been reviewed yet.
 
-### 9.2 Make Figure 2
-
-Draw Control's four outputs on the flood day:
+**Step 2 — downscale the flood day**
 
 ```bash
-python - <<'EOF'
-import runpy
-v01 = runpy.run_path("v01-plot_results.py")
-v01["plot_model_fields"](v01["load_event"]())
-EOF
+bash s04-downscale_event.sh
 ```
 
 <details>
 <summary>Expected output</summary>
 
 ```text
-[SUCCESS] Wrote .../tutorial/tutorial03-rivhgt_modification_v1/figure/f02-model_fields.png
+[STEP] Building existing downscaler with gfortran
+...
+Warning: Possible change of value in conversion from REAL(8) to REAL(4) at (1) [-Wconversion]
+[SUCCESS] Derived flddph=max(rivdph-rivhgt,0) for 2000-09-22 00:00:00
+[CHECK] time index=264; shape=(120, 80); valid=3453; missing=6147; range=0..18.0938 m
+...
+[STEP] Downscaling control in requested extent 102-108E, 9-15N
+...
+[CHECK] cells=129600; assigned=95543; min=0 m; max=17.5362 m; bytes=518400
+[SUCCESS] control downscaling output: .../tutorial/tutorial03-rivhgt_modification_v1/out/downscaling/control/flddph_1min_provisional.bin
+[SUCCESS] Derived flddph=max(rivdph-rivhgt,0) for 2000-09-22 00:00:00
+[CHECK] time index=264; shape=(120, 80); valid=3453; missing=6147; range=0..16.0039 m
+...
+[CHECK] cells=129600; assigned=95543; min=0 m; max=16.0039 m; bytes=518400
+[SUCCESS] deep_channel downscaling output: .../tutorial/tutorial03-rivhgt_modification_v1/out/downscaling/deep_channel/flddph_1min_provisional.bin
+[WARNING] Reference-point, event, and regional-area choices remain provisional pending researcher review.
 ```
 
 </details>
 
 <br>
+
+The script spread the flood day's water over a fine terrain map for both runs; Section 13 explains it. The first time, it also builds the downscaling program; the four `Warning` lines come from that build and do not stop it.
+
+**Troubleshooting:** [Downscaling asks for the flood day first](Tutorial03_Appendices/troubleshooting.md#downscaling-asks-for-the-flood-day-first) · [Downscaler cannot be built](Tutorial03_Appendices/troubleshooting.md#downscaler-cannot-be-built)
+
+**Step 3 — draw the figures**
+
+```bash
+python v01-plot_results.py
+```
+
+<details>
+<summary>Expected output</summary>
+
+```text
+[SUCCESS] Wrote .../tutorial/tutorial03-rivhgt_modification_v1/figure/f01-rivhgt_map_change.png
+[SUCCESS] Wrote .../tutorial/tutorial03-rivhgt_modification_v1/figure/f02-model_fields.png
+[SUCCESS] Wrote .../tutorial/tutorial03-rivhgt_modification_v1/figure/f03-river_timeseries.png
+[SUCCESS] Wrote .../tutorial/tutorial03-rivhgt_modification_v1/figure/f04-flood_fraction_and_cell_area.png
+[SUCCESS] Wrote .../tutorial/tutorial03-rivhgt_modification_v1/figure/f05-event_sensitivity.png
+[SUCCESS] Wrote .../tutorial/tutorial03-rivhgt_modification_v1/figure/f06-one_minute_inundation.png
+```
+
+</details>
+
+<br>
+
+The figures are saved in `figure/` and appear in Sections 8–13. Compare yours with the [reference figures](Tutorial03_Appendices/reference_figures.md). Keep this terminal open: Section 13 asks about the `[CHECK]` lines printed in Step 2.
+
+**Troubleshooting:** [Maps in different colours from the references](Tutorial03_Appendices/troubleshooting.md#maps-in-different-colours-from-the-references)
+
+## 8. Analyse the river-depth change (Figure 1)
+
+**Did the map change only the river channels, and by the same amount?**
+
+Figure 1 shows the change you made in Section 3:
+
+<img src="figure/f01-rivhgt_map_change.png" width="750" alt="Figure 1: channel depth in Control and Deep Channel, and their difference">
+
+*Figure 1. Channel depth `rivhgt` (m) in Control (left) and Deep Channel (centre), on one colour scale, and Deep Channel minus Control (right, m). Blank cells have no river.*
+
+In CaMa-Flood, every land cell contains one river channel, which drains that cell's small catchment. The left and centre maps colour each whole cell by the depth of its channel, so they show channel depth, not land.
+
+- **Left map (Control).** Most channels are at the 1 m minimum (Section 2), the lowest colour on the scale, so most of the land is dark purple. The lines are chains of cells along the larger rivers, whose channels are deeper.
+- **Centre map (Deep Channel).** The 1 m channels are now 4 m deep, so most of the land turns blue-green. The large rivers look almost the same as in the left map because the colour scale stops at 8.8 m: every channel deeper than that is drawn in the same yellow. There are 66 such channels in Control and 179 in Deep Channel.
+- **Right map (Deep Channel − Control).** The whole map is one solid red, the +3 m colour on the colour bar, because every channel, from the 1 m streams to the Mekong main stem, is exactly 3 m deeper.
+
+Blank cells are sea or outside the map, so they have no channel.
+
+**Check the result — the deepest channels**
+
+In Figure 1 above:
+
+- Where in the basin are the deepest channels?
+- Why are the channels deepest in those places?
+
+<details>
+<summary>Check your answer</summary>
+
+On the main channels of the largest rivers, deepest near the Mekong mouth: the map tools give the deepest channels to the rivers with the largest long-term mean discharge (Section 2.1).
+
+</details>
+
+<br>
+
+**Check the result — small and large rivers**
+
+In Figure 1 above:
+
+- A 1 m channel becomes 4 m deep. How much more water can it hold before it spills onto the floodplain?
+- The deepest channel goes from 10.85 m to 13.85 m. Why does the extra 3 m matter less there?
+
+<details>
+<summary>Check your answer</summary>
+
+The channel's width and length stay the same, so the water it holds before it spills grows with its depth. The 4 m channel holds four times as much water as before. The 13.85 m channel holds only about 28% more, because 3 m is small next to the 10.85 m it already had. 77% of the river cells are small rivers at 1 m, so the change matters most for them.
+
+</details>
+
+### Learning Check
+
+- [ ] On Figure 1, I can explain why every land cell is coloured, not only the large rivers.
+- [ ] I can explain why the same 3 m deepening matters more for a small river than for the Mekong main stem, using the water each channel holds before it spills.
+
+## 9. Analyse the four model outputs (Figure 2)
+
+**What does each of the four outputs measure in the river?**
+
+Each run wrote four outputs. Discharge is the day's average; the other three are the state at the end of the day:
+
+- **Discharge (`outflw`)**, in m³/s.
+- **Channel water depth (`rivdph`)**: how deep the water is above the channel bed, in m.
+- **Water-surface elevation (`sfcelv`)**: the height of the water surface above sea level, in m (see the sketch in Section 2).
+- **Flooded fraction (`fldfrc`)**: the share of each catchment under water, from 0 to 1.
 
 Figure 2 shows how differently the four outputs describe the same day:
 
@@ -714,36 +709,18 @@ They are two different discharges: the map tools make a rough average first, to 
 
 **Does a deeper channel always mean a higher water surface?**
 
-In the model, `sfcelv = elevtn − rivhgt + rivdph`. In Deep Channel the bed is 3 m lower, so the water surface is higher only if the water is more than 3 m deeper.
+The water surface sits at the channel bed plus the depth of water above it (`sfcelv = elevtn − rivhgt + rivdph`). In Deep Channel the bed is 3 m lower, so its water must be 3 m deeper just to reach the same height as in Control:
 
-The three sites' cells, chosen in Section 9.1, are listed in `analysis/provisional_sites.csv`:
+- If Deep Channel's water depth is more than 3 m greater than Control's, its water surface is higher.
+- If it is less than 3 m greater, its water surface is lower.
 
-| Site | Model cell (column, row) | Distance from the place |
+The three sites' cells, chosen in Section 7, are listed in `analysis/provisional_sites.csv`:
+
+| Site | Model cell (column, row) | Distance from the city to the cell centre |
 | --- | --- | --- |
 | Vientiane | (51, 69) | 6.1 km |
 | Phnom Penh | (60, 94) | 9.4 km |
 | Can Tho | (64, 100) | 11.3 km |
-
-Draw Figure 3:
-
-```bash
-python - <<'EOF'
-import runpy
-v01 = runpy.run_path("v01-plot_results.py")
-v01["plot_timeseries"]()
-EOF
-```
-
-<details>
-<summary>Expected output</summary>
-
-```text
-[SUCCESS] Wrote .../tutorial/tutorial03-rivhgt_modification_v1/figure/f03-river_timeseries.png
-```
-
-</details>
-
-<br>
 
 Figure 3 follows the two runs through the year at the three sites:
 
@@ -772,6 +749,8 @@ Deeper, but lower: the water in the deeper channel is about 2–3 m deeper, whic
 This command prints both runs at the three sites on the flood day, from `analysis/provisional_timeseries.csv`:
 
 ```bash
+cd "${cmf_root}"
+cd tutorial/tutorial03-rivhgt_modification_v1
 python - <<'EOF'
 import pandas as pd
 t = pd.read_csv("analysis/provisional_timeseries.csv")
@@ -833,27 +812,6 @@ The flood day is the day of Control's highest water level at this cell. A neighb
 
 Flooded fraction is a share of each catchment, so the same fraction can mean very different areas in a small and a large catchment. Multiplying it by the catchment area (`ctmare`, in m²) gives the flooded area, which can be added up. A catchment counts towards the region if its cell centre is inside it (210 cells).
 
-Draw Figure 4:
-
-```bash
-python - <<'EOF'
-import runpy
-v01 = runpy.run_path("v01-plot_results.py")
-v01["plot_flooded_area"](v01["load_event"]())
-EOF
-```
-
-<details>
-<summary>Expected output</summary>
-
-```text
-[SUCCESS] Wrote .../tutorial/tutorial03-rivhgt_modification_v1/figure/f04-flood_fraction_and_cell_area.png
-```
-
-</details>
-
-<br>
-
 Figure 4 goes from fraction, to area, to the region's total:
 
 <img src="figure/f04-flood_fraction_and_cell_area.png" width="750" alt="Figure 4: flooded fraction, flooded area per catchment, and the region's total flooded area through 2000">
@@ -883,6 +841,8 @@ From January to June both are close to zero; they differ most in November and De
 This command prints the region's flooded area on the flood day, and how many days Deep Channel's is smaller:
 
 ```bash
+cd "${cmf_root}"
+cd tutorial/tutorial03-rivhgt_modification_v1
 python - <<'EOF'
 import pandas as pd
 a = pd.read_csv("analysis/provisional_flooded_area.csv")
@@ -941,27 +901,6 @@ The total adds up only the catchments counted inside the region: another rectang
 
 Each map in Figure 5 is Deep Channel minus Control, cell by cell, on the flood day. Red means Deep Channel is larger and blue that it is smaller. The colours stop at a cap, given on each colour bar, so all differences beyond it show in the end colour.
 
-Draw Figure 5:
-
-```bash
-python - <<'EOF'
-import runpy
-v01 = runpy.run_path("v01-plot_results.py")
-v01["plot_sensitivity"](v01["load_event"]())
-EOF
-```
-
-<details>
-<summary>Expected output</summary>
-
-```text
-[SUCCESS] Wrote .../tutorial/tutorial03-rivhgt_modification_v1/figure/f05-event_sensitivity.png
-```
-
-</details>
-
-<br>
-
 Figure 5 shows where across the basin the deeper channels change the river:
 
 <img src="figure/f05-event_sensitivity.png" width="750" alt="Figure 5: Deep Channel minus Control on the flood day for discharge, water depth, water-surface elevation, and flooded fraction">
@@ -980,7 +919,7 @@ In Figure 5 above:
 <details>
 <summary>Check your answer</summary>
 
-Water-surface elevation, almost all blue: the bed is 3 m lower everywhere, and the water rarely gets more than 3 m deeper, so the surface ends up lower almost everywhere.
+Water-surface elevation, almost all blue: the bed is 3 m lower everywhere, and Deep Channel's water depth is rarely more than 3 m greater than Control's, so the surface ends up lower almost everywhere.
 
 </details>
 
@@ -991,6 +930,8 @@ Water-surface elevation, almost all blue: the bed is 3 m lower everywhere, and t
 This command counts the river cells where Deep Channel's discharge is higher and lower on the flood day, and prints the range and the colour cap:
 
 ```bash
+cd "${cmf_root}"
+cd tutorial/tutorial03-rivhgt_modification_v1
 python - <<'EOF'
 import numpy as np
 from netCDF4 import Dataset
@@ -1071,67 +1012,6 @@ Because the experiment changes the channel depth everywhere at once, not one pro
 
 The model's cells are about 25 km wide, so the model gives one flood depth per catchment. Downscaling (finer detail from terrain) spreads that water over a one-minute (about 2 km) terrain map, so it lies in low ground and not on high ground. Its input is the floodplain depth, `max(rivdph − rivhgt, 0)`, which is zero while the river stays in its channel.
 
-### 13.1 Downscale the flood day
-
-`s04-downscale_event.sh` does this for both runs on the flood day. The first time, it also builds the downscaling program:
-
-```bash
-bash s04-downscale_event.sh
-```
-
-<details>
-<summary>Expected output</summary>
-
-```text
-[STEP] Building existing downscaler with gfortran
-...
-Warning: Possible change of value in conversion from REAL(8) to REAL(4) at (1) [-Wconversion]
-[SUCCESS] Derived flddph=max(rivdph-rivhgt,0) for 2000-09-22 00:00:00
-[CHECK] time index=264; shape=(120, 80); valid=3453; missing=6147; range=0..18.0938 m
-...
-[STEP] Downscaling control in requested extent 102-108E, 9-15N
-...
-[CHECK] cells=129600; assigned=95543; min=0 m; max=17.5362 m; bytes=518400
-[SUCCESS] control downscaling output: .../tutorial/tutorial03-rivhgt_modification_v1/out/downscaling/control/flddph_1min_provisional.bin
-[SUCCESS] Derived flddph=max(rivdph-rivhgt,0) for 2000-09-22 00:00:00
-[CHECK] time index=264; shape=(120, 80); valid=3453; missing=6147; range=0..16.0039 m
-...
-[CHECK] cells=129600; assigned=95543; min=0 m; max=16.0039 m; bytes=518400
-[SUCCESS] deep_channel downscaling output: .../tutorial/tutorial03-rivhgt_modification_v1/out/downscaling/deep_channel/flddph_1min_provisional.bin
-[WARNING] Reference-point, event, and regional-area choices remain provisional pending researcher review.
-```
-
-</details>
-
-<br>
-
-The four `Warning` lines come from building the program and do not stop it. For each run, the first `[CHECK]` line describes the floodplain depth on the model grid, and the second the one-minute result.
-
-**Troubleshooting:** [Downscaling asks for the flood day first](Tutorial03_Appendices/troubleshooting.md#downscaling-asks-for-the-flood-day-first) · [Downscaler cannot be built](Tutorial03_Appendices/troubleshooting.md#downscaler-cannot-be-built)
-
-### 13.2 Make Figure 6
-
-Draw the one-minute flood depth for both runs:
-
-```bash
-python - <<'EOF'
-import runpy
-v01 = runpy.run_path("v01-plot_results.py")
-v01["plot_downscaling"](v01["load_event"]())
-EOF
-```
-
-<details>
-<summary>Expected output</summary>
-
-```text
-[SUCCESS] Wrote .../tutorial/tutorial03-rivhgt_modification_v1/figure/f06-one_minute_inundation.png
-```
-
-</details>
-
-<br>
-
 Figure 6 zooms in on the lower Mekong and the delta:
 
 <img src="figure/f06-one_minute_inundation.png" width="750" alt="Figure 6: one-minute flood depth on the flood day in Control and Deep Channel">
@@ -1153,7 +1033,7 @@ Broadly yes, at this colour scale: the flooding lies in the same low ground.
 
 **Check the numbers — the deepest pixel**
 
-From the second `[CHECK]` line of each run in Section 13.1, how deep is the deepest pixel in each run?
+For each run, the first `[CHECK]` line printed in Section 7, Step 2 describes the floodplain depth on the model grid, and the second the one-minute result. From the second `[CHECK]` line of each run, how deep is the deepest pixel in each run?
 
 <details>
 <summary>Check your answer</summary>

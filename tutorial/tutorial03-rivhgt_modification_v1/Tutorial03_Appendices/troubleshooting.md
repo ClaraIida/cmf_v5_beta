@@ -83,7 +83,7 @@ From [Section 6](<../Tutorial_03_Manual (modified).md#6-run-control-and-deep-cha
 
 ## Downscaling asks for the flood day first
 
-From [Section 13.1](<../Tutorial_03_Manual (modified).md#131-downscale-the-flood-day>).
+From [Section 7, Step 2](<../Tutorial_03_Manual (modified).md#7-make-the-six-figures>).
 
 **Symptom:** `bash s04-downscale_event.sh` stops straight away with:
 
@@ -93,11 +93,11 @@ From [Section 13.1](<../Tutorial_03_Manual (modified).md#131-downscale-the-flood
 
 **Likely cause:** The flood day has not been chosen yet, because `a01-analyze_outputs.py` has not run.
 
-**Fix:** Run `python a01-analyze_outputs.py` ([Section 9.1](<../Tutorial_03_Manual (modified).md#91-check-the-runs-and-choose-the-flood-day>)), then run `s04-downscale_event.sh` again.
+**Fix:** Run `python a01-analyze_outputs.py` ([Section 7, Step 1](<../Tutorial_03_Manual (modified).md#7-make-the-six-figures>)), then run `s04-downscale_event.sh` again.
 
 ## Downscaler cannot be built
 
-From [Section 13.1](<../Tutorial_03_Manual (modified).md#131-downscale-the-flood-day>).
+From [Section 7, Step 2](<../Tutorial_03_Manual (modified).md#7-make-the-six-figures>).
 
 **Symptom:** `bash s04-downscale_event.sh` stops after `[STEP] Building existing downscaler with gfortran`, with a message that `gfortran` is not found.
 
@@ -107,7 +107,7 @@ From [Section 13.1](<../Tutorial_03_Manual (modified).md#131-downscale-the-flood
 
 ## Maps in different colours from the references
 
-From [Section 7](<../Tutorial_03_Manual (modified).md#7-scripts-for-analysing-the-two-runs>).
+From [Section 7](<../Tutorial_03_Manual (modified).md#7-make-the-six-figures>).
 
 **Symptom:** Your maps in Figures 1, 2, 4, and 6 run from purple to yellow, while the [reference figures](reference_figures.md) use rainbow colours. No message is printed.
 
