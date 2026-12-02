@@ -6,3 +6,4 @@ map_modify/rivhgt_deep.nc
 analysis/*.nc
 analysis/*.csv
 figure/*.png
+run-deep-channel.sh
