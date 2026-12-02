@@ -10,40 +10,40 @@ What each figure shows is explained in the Part B section linked under it.
 
 <img src="../sample_figure/f01a-upstream_area.png" width="450" alt="Reference Figure 1a: upstream drainage area on the 0.25-degree grid">
 
-*Reference figure from the maintainer's run. Read in [Part B Section 2](../Tutorial_02_Manual_Part_B.md#2-read-the-drainage-area-and-river-network-figures-1a1b).*
+*Reference figure from the maintainer's run. Read in [Part B Section 2](../Tutorial_02_Manual_Part_B.md#2-read-the-drainage-area-and-river-network).*
 
 ## Figure 1b: river network on the grid
 
 <img src="../sample_figure/f01b-grid_network.png" width="450" alt="Reference Figure 1b: grid network from nextxy">
 
-*Reference figure from the maintainer's run. Read in [Part B Section 2](../Tutorial_02_Manual_Part_B.md#2-read-the-drainage-area-and-river-network-figures-1a1b).*
+*Reference figure from the maintainer's run. Read in [Part B Section 2](../Tutorial_02_Manual_Part_B.md#2-read-the-drainage-area-and-river-network).*
 
 ## Figure 1c: outlets, main channels and bifurcations
 
 <img src="../sample_figure/f01c-outlet_bifurcation.png" width="450" alt="Reference Figure 1c: outlets, main channels, and bifurcations">
 
-*Reference figure from the maintainer's run. Read in [Part B Section 3](../Tutorial_02_Manual_Part_B.md#3-read-the-outlets-bifurcations-and-catchments-figures-1c1d).*
+*Reference figure from the maintainer's run. Read in [Part B Section 3](../Tutorial_02_Manual_Part_B.md#3-read-the-outlets-bifurcations-and-catchments).*
 
 ## Figure 1d: catchments in the delta
 
 <img src="../sample_figure/f01d-delta_catchments.png" width="450" alt="Reference Figure 1d: delta catchments from 1-minute pixels">
 
-*Reference figure from the maintainer's run. Read in [Part B Section 3](../Tutorial_02_Manual_Part_B.md#3-read-the-outlets-bifurcations-and-catchments-figures-1c1d).*
+*Reference figure from the maintainer's run. Read in [Part B Section 3](../Tutorial_02_Manual_Part_B.md#3-read-the-outlets-bifurcations-and-catchments).*
 
 ## Figure 2: spin-up year against later years
 
 <img src="../sample_figure/f02-spinup_comparison.png" width="750" alt="Reference Figure 2: Default discharge in 2000–2003 on a seasonal axis">
 
-*Reference figure from the maintainer's run. Read in [Part B Section 4](../Tutorial_02_Manual_Part_B.md#4-compare-the-spin-up-year-figure-2).*
+*Reference figure from the maintainer's run. Read in [Part B Section 4](../Tutorial_02_Manual_Part_B.md#4-compare-the-spin-up-year).*
 
 ## Figure 3: discharge at six sites
 
 <img src="../sample_figure/f03-discharge_comparison.png" width="750" alt="Reference Figure 3: four-experiment discharge at six sites">
 
-*Reference figure from the maintainer's run. Read in [Part B Section 6](../Tutorial_02_Manual_Part_B.md#6-compare-discharge-at-six-sites-figure-3).*
+*Reference figure from the maintainer's run. Read in [Part B Section 6](../Tutorial_02_Manual_Part_B.md#6-compare-discharge-at-six-sites).*
 
 ## Figure 4: 2001 maximum discharge
 
 <img src="../sample_figure/f04-annual_max_discharge.png" width="100%" alt="Reference Figure 4: 2001 annual maximum discharge and differences">
 
-*Reference figure from the maintainer's run. Read in [Part B Section 7](../Tutorial_02_Manual_Part_B.md#7-compare-annual-maximum-discharge-figure-4).*
+*Reference figure from the maintainer's run. Read in [Part B Section 7](../Tutorial_02_Manual_Part_B.md#7-compare-annual-maximum-discharge).*

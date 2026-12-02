@@ -4,12 +4,12 @@ In this tutorial you run CaMa-Flood v5 over the Mekong basin for four years (200
 
 By the end of Tutorial02 you will be able to:
 
-- Create the three experiments yourself (No Bifurcation, Kinematic Wave, No Floodplain) by copying the Default script and changing a few settings;
-- Find where each run reads its river map and runoff, and where it writes its results;
-- Run all four experiments for 2000–2003;
-- Compare them in figures: daily discharge at six sites, and each experiment's largest daily discharge in 2001 across the basin, with the differences between neighboring experiments;
-- Read the river-network maps to see how the model links grid cells into rivers;
-- Say what the figures show about the model, and what they cannot show about the real rivers.
+- Create the three experiments (No Bifurcation, Kinematic Wave, No Floodplain) from the Default script by changing a few settings.
+- Find where each run reads its river map and runoff, and where it writes its results.
+- Run all four experiments for 2000–2003.
+- Read the river-network maps to see how the model links grid cells into rivers.
+- Compare the experiments: daily discharge at six sites, and the largest daily discharge in 2001 across the basin.
+- Explain what the results show about the model, and what they can't tell you about the real rivers.
 
 Tutorial02 has two parts, each with its own section numbers:
 
@@ -25,12 +25,12 @@ Tutorial02 has two parts, each with its own section numbers:
   - [9. Run the three new experiments](#9-run-the-three-new-experiments)
 - **Part B: Draw and read the figures** ([`Tutorial_02_Manual_Part_B.md`](Tutorial_02_Manual_Part_B.md)); start it once your experiments have finished
   - [1. Figure Scripts and Setup](Tutorial_02_Manual_Part_B.md#1-figure-scripts-and-setup)
-  - [2. Read the drainage area and river network (Figures 1a–1b)](Tutorial_02_Manual_Part_B.md#2-read-the-drainage-area-and-river-network-figures-1a1b)
-  - [3. Read the outlets, bifurcations and catchments (Figures 1c–1d)](Tutorial_02_Manual_Part_B.md#3-read-the-outlets-bifurcations-and-catchments-figures-1c1d)
-  - [4. Compare the spin-up year (Figure 2)](Tutorial_02_Manual_Part_B.md#4-compare-the-spin-up-year-figure-2)
+  - [2. Read the drainage area and river network](Tutorial_02_Manual_Part_B.md#2-read-the-drainage-area-and-river-network)
+  - [3. Read the outlets, bifurcations and catchments](Tutorial_02_Manual_Part_B.md#3-read-the-outlets-bifurcations-and-catchments)
+  - [4. Compare the spin-up year](Tutorial_02_Manual_Part_B.md#4-compare-the-spin-up-year)
   - [5. Extract discharge at one site](Tutorial_02_Manual_Part_B.md#5-extract-discharge-at-one-site)
-  - [6. Compare discharge at six sites (Figure 3)](Tutorial_02_Manual_Part_B.md#6-compare-discharge-at-six-sites-figure-3)
-  - [7. Compare annual maximum discharge (Figure 4)](Tutorial_02_Manual_Part_B.md#7-compare-annual-maximum-discharge-figure-4)
+  - [6. Compare discharge at six sites](Tutorial_02_Manual_Part_B.md#6-compare-discharge-at-six-sites)
+  - [7. Compare annual maximum discharge](Tutorial_02_Manual_Part_B.md#7-compare-annual-maximum-discharge)
   - [8. Summary and open questions](Tutorial_02_Manual_Part_B.md#8-summary-and-open-questions)
 
 ## Appendices
@@ -51,6 +51,8 @@ All results are **simulated**. No observed discharge is used; the comparisons sh
 In expected output, `...` marks lines left out, or parts that differ on your computer, such as your repository path, user name, and dates and times.
 
 ## 1. Introduction and Terminal Set-up
+
+**What does Tutorial02 build on, and what will it compare?**
 
 Tutorial02 builds on [Tutorial01](../tutorial01-get_started/manual_tutorial01-get_started.md); use the same checkout. Open a terminal at the repository root and set `cmf_root`:
 
@@ -750,7 +752,8 @@ The Kinematic Wave experiment differs from No Bifurcation in both `LKINE` and `L
 
 ### Learning Check
 
-- [ ] I can list the four user settings that differ between `mek_kine.sh` and `mek_default.sh`, and say why `LPTHOUT` must be `.FALSE.`.
+- [ ] I can explain why `LPTHOUT` must be `.FALSE.` when `LKINE` is `.TRUE.`.
+- [ ] I can explain why `mek_kine.sh` takes fixed 10-minute steps, using the `LADPSTP` line.
 
 ## 8. Create the No Floodplain experiment
 

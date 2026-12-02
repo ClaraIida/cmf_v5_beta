@@ -4,10 +4,10 @@ This is the second part of Tutorial02. [Part A](Tutorial_02_Manual_Part_A.md) ra
 
 In Part B you will:
 
-- Read the river-network maps to see how the model links grid cells into rivers: where each cell's water flows next, where it splits into side channels (bifurcations), and which land drains into each cell;
-- Compare the spin-up year (2000, when the model's rivers are still filling up) with the three years that follow;
-- Take the daily discharge at one site out of the model output, then compare the four experiments' hydrographs (discharge through time) at six sites;
-- Compare each experiment's largest daily discharge in 2001 across the basin, with the differences between neighboring experiments;
+- Read the river-network maps to see where each cell's water flows next, where it splits into side channels (bifurcations), and which land drains into each cell.
+- Compare the spin-up year (2000, when the model's rivers are still filling up) with the three years that follow.
+- Take one site's daily discharge out of the model output, then compare the four experiments' hydrographs (discharge through time) at six sites.
+- Compare each experiment's largest daily discharge in 2001 across the basin.
 - Sum up what each comparison shows about the model, and which questions stay open.
 
 ## Appendices
@@ -31,13 +31,16 @@ All results are **simulated**. No observed discharge is used; the comparisons sh
 
 **How do you make the figures that Part B reads?**
 
-You need all four experiments run ([Part A Section 9](Tutorial_02_Manual_Part_A.md#9-run-the-three-new-experiments)). In a new terminal, go to the repository root and restore your setup:
+You need all four experiments run ([Part A Section 9](Tutorial_02_Manual_Part_A.md#9-run-the-three-new-experiments)). Open a terminal at the repository root, set `cmf_root`, switch on the Python environment, and go to the Tutorial02 folder:
 
 ```bash
+pwd
 cmf_root="$(pwd)"
 source .venv/bin/activate
 cd tutorial/tutorial02-mekong_netcdf_4exp
 ```
+
+`cmf_root` exists only in this terminal. In a new terminal, go to the repository root and set it again.
 
 Then make all seven figures with one command. It runs the four figure scripts in turn, each under its own `[STEP n/4]` heading:
 
@@ -80,7 +83,7 @@ The counts under `[STEP 1/4]` describe the river network the model routes water 
 
 The figures are saved in `figure/` in the Tutorial02 folder and appear in the sections below once you have run `v00`. Compare yours with the [Reference figures](Tutorial02_Appendices/reference_figures.md); [Figure files and scripts](Tutorial02_Appendices/figure_scripts.md) lists which script makes each.
 
-## 2. Read the drainage area and river network (Figures 1a–1b)
+## 2. Read the drainage area and river network
 
 **How does a regular grid store where rivers are and where water goes next?**
 
@@ -144,7 +147,7 @@ In 128 of the 3,150 downstream links, about 4%, the water passes to a cell that 
 - [ ] On Figure 1b, I can point to one nonlocal link and say why `nextxy` allows it.
 - [ ] Apart from nonlocal links, I can give one reason the river network in Figure 1b can look broken.
 
-## 3. Read the outlets, bifurcations and catchments (Figures 1c–1d)
+## 3. Read the outlets, bifurcations and catchments
 
 **Where is a unit catchment's outlet, and how do high-resolution pixels build a coarse catchment?**
 
@@ -225,7 +228,7 @@ Not quite. For 143 of 6,507 outlets, the 1-minute pixel at the outlet's position
 - [ ] I can state the `width_1` rule that separates channel from overland bifurcations.
 - [ ] On Figure 1d, I can explain why one coarse catchment has an irregular shape, using `catmxy`, and say where its outlet comes from.
 
-## 4. Compare the spin-up year (Figure 2)
+## 4. Compare the spin-up year
 
 **How does the cold-start year differ from the following years?**
 
@@ -233,33 +236,28 @@ Figure 2 compares the spin-up year with the three years after it, in Default:
 
 <img src="figure/f02-spinup_comparison.png" width="750" alt="Figure 2: Default discharge in 2000–2003 on a seasonal axis">
 
-*Figure 2. Daily discharge (m³/s) in Default (`mek_default`) at six sites, one curve per year from 2000 to 2003 on a common January–December axis (29 February 2000 is left out of the plot only); the thick line is 2000, the spin-up year. Below the dashed zero line, water flows against the direction stored in the model.*
+*Figure 2. Daily discharge (m³/s) in Default (`mek_default`) at six sites, one panel each, from upstream to the delta: Vientiane, Ubon Ratchathani (Mun), Stung Treng, Prek Kdam (Tonle Sap), My Thuan (Tien), and Can Tho (Hau/Bassac). Each year from 2000 to 2003 is one line on a common January–December axis: the thick dark blue line is 2000, the spin-up year, and the thin lines are 2001 (teal), 2002 (yellow), and 2003 (red). 29 February 2000 is left out of the plot only. Below the dashed zero line, water flows against the direction stored in the model. Each panel has its own vertical scale.*
 
-**Check the result — reverse flow at Prek Kdam**
+Every year follows the same seasonal pattern: low flow from January to May, a rise from June, the largest flows from August to October, and a fall in November and December. The spin-up year differs most at the start. On 1 January 2000, discharge is zero at every site, because the model started with no water in its rivers. In 2001–2003 the rivers are still carrying the end of the previous year's flood: about 6,300 m³/s to 7,700 m³/s at Can Tho, and 2,700 m³/s to 4,000 m³/s at Prek Kdam, where Tonle Sap lake is still draining. By May, the 2000 flows are close to the later years' at most sites, so the start mainly affects the first dry season.
 
-In Figure 2 above, in which months does discharge at Prek Kdam fall below zero?
+At Prek Kdam, discharge goes below zero from about June to September in every year. When the Mekong's water level rises in the wet season, water flows up the Tonle Sap river into the lake; from October, as the Mekong's level drops, the lake drains back into it.
 
-<details>
-<summary>Check your answer</summary>
-
-From about June to September or early October, in every year: the curves dip below the dashed zero line, so the water flows against the direction stored in the model.
-
-</details>
-
-<br>
+In the wet season, 2000 differs from the later years mainly at Ubon Ratchathani, where its flood starts about two months earlier and is larger. A start from empty rivers can only make the first flows smaller, so this difference comes from the runoff of 2000, not from the start.
 
 **Check the numbers — flood peaks at Stung Treng**
 
 At Stung Treng, the 2000 and 2002 flood peaks in Figure 2 look the same height. Which is higher? `v02-spinup_comparison.py` saved the discharge behind Figure 2 in `out/analysis/v02_spinup_station_discharge.nc`. This command prints Stung Treng's largest daily discharge (m³/s) in each year:
 
 ```bash
+cd "${cmf_root}"
+cd tutorial/tutorial02-mekong_netcdf_4exp
 python - <<'EOF'
 from netCDF4 import Dataset
 with Dataset("out/analysis/v02_spinup_station_discharge.nc") as f:
     years = f.variables["year"][:]
     q = f.variables["outflw"][:, 2, :]     # site 2, counting from 0: Stung Treng
 for year, flow in zip(years, q):
-    print(int(year), round(float(flow.max())))
+    print(f"{int(year)}: {round(float(flow.max()))} m³/s")
 EOF
 ```
 
@@ -267,10 +265,10 @@ EOF
 <summary>Check your answer</summary>
 
 ```text
-2000 65101
-2001 61770
-2002 65402
-2003 50987
+2000: 65101 m³/s
+2001: 61770 m³/s
+2002: 65402 m³/s
+2003: 50987 m³/s
 ```
 
 2002, by about 300 m³/s, less than 1%. At Stung Treng the spin-up year's peak does not stand out from the later years.
@@ -316,7 +314,7 @@ row, col = 92, 59                      # Prek Kdam, 0-based (from the CSV)
 for proj in ("mek_default", "mek_kine"):
     with Dataset(f"out/{proj}/o_outflw2001.nc") as f:
         q = f.variables["outflw"][:, row, col]
-    print(proj, "records:", len(q), " first 5 days:", q[:5].round(1))
+    print(proj, "records:", len(q), " first 5 days:", ", ".join(f"{x:.1f} m³/s" for x in q[:5]))
     print(proj, "days with negative discharge:", int((q < 0).sum()))
 EOF
 ```
@@ -325,9 +323,9 @@ EOF
 <summary>Expected output</summary>
 
 ```text
-mek_default records: 365  first 5 days: [4003.2 3919.2 3849.  3789.6 3746.9]
+mek_default records: 365  first 5 days: 4003.2 m³/s, 3919.2 m³/s, 3849.0 m³/s, 3789.6 m³/s, 3746.9 m³/s
 mek_default days with negative discharge: 105
-mek_kine records: 365  first 5 days: [544.9 519.9 496.8 475.6 461.3]
+mek_kine records: 365  first 5 days: 544.9 m³/s, 519.9 m³/s, 496.8 m³/s, 475.6 m³/s, 461.3 m³/s
 mek_kine days with negative discharge: 0
 ```
 
@@ -362,7 +360,7 @@ mek_default maximum daily discharge in 2001: 61770 m³/s
 mek_nobif maximum daily discharge in 2001: 61374 m³/s
 ```
 
-The two peaks are almost the same, less than 1% apart: Stung Treng is on the mainstream, upstream of the delta, where most of the side channels are. You can check them against the Stung Treng panel of Figure 3, in Section 6.
+The two peaks are almost the same, less than 1% apart: Stung Treng is on the mainstream, upstream of the delta, and most of the side channels are in the delta. You can check them against the Stung Treng panel of Figure 3, in Section 6.
 
 </details>
 
@@ -384,7 +382,7 @@ The cell is about 28 km across and its center is not at the site's coordinates, 
 - [ ] I can explain why the CSV gives each site two sets of cell numbers, and use the right ones to print Prek Kdam's 2001 discharge.
 - [ ] I can say which of my two extracted experiments shows negative discharge, using my own printed counts.
 
-## 6. Compare discharge at six sites (Figure 3)
+## 6. Compare discharge at six sites
 
 **How do the four experiments differ at a tributary, the Tonle Sap, and the two delta branches?**
 
@@ -394,7 +392,7 @@ Figure 3 compares the four experiments at each of the six sites:
 
 <img src="figure/f03-discharge_comparison.png" width="750" alt="Figure 3: four-experiment discharge at six sites">
 
-*Figure 3. Daily discharge (m³/s) from 1 May 2001 to 31 March 2002 for the four experiments at six model cells; the thick line is Default, and each panel has its own y-axis.*
+*Figure 3. Daily discharge (m³/s) from 1 May 2001 to 31 March 2002 at six model cells, one panel each: Vientiane and Ubon Ratchathani (Mun) in the top row, Stung Treng and Prek Kdam (Tonle Sap) in the middle row, and My Thuan (Tien) and Can Tho (Hau/Bassac) in the bottom row. The thick dark blue line is Default, orange is No Bifurcation, green is Kinematic Wave, and pink is No Floodplain. Below the dashed zero line, water flows against the direction stored in the model. Each panel has its own vertical scale.*
 
 The table gives each site's river and what to look for in its panel:
 
@@ -409,37 +407,29 @@ The table gives each site's river and what to look for in its panel:
 
 Each site is represented by one 0.25° model cell, not the gauge point itself. For Prek Kdam, the gauge is at 104.804°E, 11.821°N, but the cell center is at 104.875°E, 11.875°N.
 
-Default and No Bifurcation use Local Inertial routing, which can simulate reverse flow ([Part A Section 4](Tutorial_02_Manual_Part_A.md#4-read-the-default-experiment)); in Figure 3 it appears as negative discharge. Kinematic Wave is not expected to represent it the same way.
+Upstream, at Vientiane, Ubon Ratchathani, and Stung Treng, Default (`mek_default`), No Bifurcation (`mek_nobif`), and Kinematic Wave (`mek_kine`) are almost the same, so bifurcation and the routing method matter little there. No Floodplain (`mek_nofld`) stands out with sharp spikes: without floodplains, high water cannot spread out and be stored beside the river, so each flood peak passes higher and faster (about 32,000 m³/s at Vientiane, against 22,000 m³/s in Default), and the discharge drops sooner after the wet season.
 
-**Check the result — spikes at Vientiane**
+At Prek Kdam, Default and No Bifurcation go below zero from June to September: their Local Inertial routing ([Part A Section 4](Tutorial_02_Manual_Part_A.md#4-read-the-default-experiment)) lets water flow up the Tonle Sap river into the lake when the Mekong's water level rises, and the lake drains back from October. Kinematic Wave and No Floodplain send water one way only, downhill along the stored direction, so the water that cannot go into the lake goes on to the delta instead. That is why Kinematic Wave carries much more water past Can Tho in the flood season.
 
-In Figure 3 above, which experiment has the sharpest spikes at Vientiane?
+In the delta, My Thuan's cell drains only about 1,900 km² of its own, so it gets most of its water through bifurcation paths: only Default, with bifurcation on, carries much water there. Without bifurcation, that water stays on the main path through Can Tho, so No Bifurcation's flood peak at Can Tho is about twice Default's.
 
-<details>
-<summary>Check your answer</summary>
+**Think about it — more water into the lake**
 
-No Floodplain. Without floodplain storage, high water stays in the river channel ([Part A Section 8](Tutorial_02_Manual_Part_A.md#8-create-the-no-floodplain-experiment)), so its peaks rise and fall faster than in the other experiments.
-
-</details>
-
-<br>
-
-**Open question — the two delta branches**
-
-When bifurcation is turned off, discharge changes in opposite directions at the two delta sites: Default carries more water than No Bifurcation at My Thuan, and less at Can Tho. Why do you think turning off bifurcation changes them in opposite directions?
+In Figure 3 above, at Prek Kdam, No Bifurcation goes further below zero than Default. Why would closing the delta's side channels send more water into Tonle Sap lake?
 
 <details>
 <summary>Think about it, then open</summary>
 
-Bifurcation paths move water between the delta's branches: in Figure 1d, channel bifurcations bring water into My Thuan's cell, and paths start at Can Tho's cell and carry water away. With bifurcation off, each cell sends all its water to one downstream cell, so My Thuan loses the water it received and Can Tho keeps the water it passed on. Which split of water between the branches is right is still an open question.
+With the side channels closed, the delta cannot spread the flood over its branches, so the water backs up and its level near Phnom Penh rises higher. More of the Mekong's flood is then pushed up the Tonle Sap river into the lake: in 2001 the flow into the lake reaches about 15,000 m³/s in No Bifurcation, against 12,000 m³/s in Default.
 
 </details>
 
 ### Learning Check
 
-- [ ] On Figure 3, I can describe how Ubon Ratchathani (Mun) compares with Stung Treng, and how Default and No Bifurcation differ at My Thuan and Can Tho.
+- [ ] On Figure 3, I can describe how Ubon Ratchathani (Mun) compares with Stung Treng.
+- [ ] On Figure 3, I can explain how bifurcation moves water between My Thuan and Can Tho, using Default and No Bifurcation.
 
-## 7. Compare annual maximum discharge (Figure 4)
+## 7. Compare annual maximum discharge
 
 **Where across the basin does each configuration change alter the largest flows?**
 
@@ -447,31 +437,23 @@ Figure 4 maps each experiment's largest discharge in 2001, and the differences b
 
 <img src="figure/f04-annual_max_discharge.png" width="100%" alt="Figure 4: 2001 annual maximum discharge and differences">
 
-*Figure 4. Largest daily discharge in 2001, ignoring direction (m³/s, logarithmic color scale; gray is exactly zero), one column per experiment (Default, No Bifurcation, Kinematic Wave, No Floodplain): row 1 on the model grid, row 2 on the river network (dashed lines are Default's bifurcations), and row 3 the difference between neighboring experiments, left minus right, on main channels only.*
+*Figure 4. Largest daily discharge in 2001, ignoring direction (m³/s, logarithmic color scale; light gray is exactly zero and dark gray is below 1 m³/s), one column per experiment (Default, No Bifurcation, Kinematic Wave, No Floodplain): row 1 on the model grid, row 2 on the river network (dashed lines are Default's bifurcations), and row 3 the difference between neighboring experiments, left minus right, on main channels only.*
 
-Only Default shows bifurcation lines in row 2, because only Default has bifurcation on. The middle map of row 3 is labeled "impact of local inertial equation", but No Bifurcation and Kinematic Wave also differ in `LADPSTP`, so it is not a pure routing-equation comparison. Each cell's maximum is found separately, so maxima need not occur on the same day.
+In rows 1 and 2, the four experiments look much alike. The largest flows are set mostly by how much water each river collects from its catchment, which is the same in all four, so they follow the Mekong main stem and grow downstream. The settings change the largest flows mainly in the lower Mekong and the delta, which row 3 shows.
 
-**Check the result — sign of the row 3 differences**
+Turning bifurcation on (row 3, left: Default (`mek_default`) − No Bifurcation (`mek_nobif`)) lowers the largest flows on the delta's main path and on the Tonle Sap river, and raises them on the side branches, because the side channels take part of the flood. Between No Bifurcation and Kinematic Wave (`mek_kine`) (row 3, centre), the largest flows on the Tonle Sap river are larger with Local Inertial routing, which lets the Mekong's flood flow up into the lake; Kinematic Wave sends that water on downstream instead, so its largest flows are bigger on the Mekong below Phnom Penh and in the delta. This map is labeled "impact of local inertial equation", but the two experiments also differ in `LADPSTP`, so it is not a pure comparison of the routing equations.
 
-In Figure 4 above, look at the right-hand map of row 3 (Kinematic Wave − No Floodplain):
+Without floodplains (row 3, right: Kinematic Wave − No Floodplain (`mek_nofld`)), the largest flows are bigger almost everywhere: there is nowhere beside the river to store the flood, so the whole flood passes along the channel and the peaks are higher.
 
-- Are most links blue or red?
-- What does that sign mean?
-
-<details>
-<summary>Check your answer</summary>
-
-Mostly blue, so Kinematic Wave − No Floodplain is negative: No Floodplain's largest flows are bigger. That fits [Part A Section 8](Tutorial_02_Manual_Part_A.md#8-create-the-no-floodplain-experiment): without floodplain storage, high water stays in the channel.
-
-</details>
-
-<br>
+Each cell's largest flow is found separately, so the maxima need not be on the same day. White is sea.
 
 **Check the numbers — largest bifurcation change**
 
 Where does switching bifurcation off change the largest flow the most? Find the river channel with the largest Default − No Bifurcation change inside the row 3 map area, then find that spot on the left-hand map of row 3.
 
 ```bash
+cd "${cmf_root}"
+cd tutorial/tutorial02-mekong_netcdf_4exp
 python - <<'EOF'
 import numpy as np
 from netCDF4 import Dataset
@@ -505,6 +487,8 @@ That is a delta channel, drawn dark blue on the left-hand map of row 3. Negative
 - [ ] I can explain why Figures 2–4 compare model configurations rather than validate the model against real rivers.
 
 ## 8. Summary and open questions
+
+**What did each comparison isolate, and what remains unresolved?**
 
 The table sums up what each comparison between neighboring experiments changed, and what that comparison can isolate:
 
