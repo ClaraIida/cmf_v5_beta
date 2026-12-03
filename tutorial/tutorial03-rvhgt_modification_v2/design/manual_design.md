@@ -21,7 +21,7 @@ captions); this Guide01-only baseline does not apply them.
 **Scientific authority:** [`../tutorial_design.md`](../tutorial_design.md). This
 document defines how to teach the workflow and must not override it.
 
-**Learner manual:** `../manual_tutorial03-rivhgt_modification.md`, one file, as
+**Learner manual:** `../tutorial03-rivhgt_(v2).md`, one file, as
 in the Guide01 worked example.
 
 ## Purpose and audience

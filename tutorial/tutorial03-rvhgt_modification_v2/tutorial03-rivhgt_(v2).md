@@ -95,7 +95,7 @@ terminal.
 
 ```bash
 cd "${cmf_root}"
-cd tutorial/tutorial03-rivhgt_modification
+cd tutorial/tutorial03-rvhgt_modification_v2
 pwd
 ls -lhF
 ```
@@ -103,13 +103,13 @@ ls -lhF
 Excerpt of the output:
 
 ```text
-/home/clara/v5-tutorial-clara/tutorial/tutorial03-rivhgt_modification
+/home/clara/v5-tutorial-clara/tutorial/tutorial03-rvhgt_modification_v2
 total 136K
 -rw-r--r-- 1 clara clara  12K Nov 16 10:25 a01-analyze_outputs.py
 -rwxr-xr-x 1 clara clara 5.2K Nov 16 10:25 a02-prepare_downscale_input.py*
 drwxr-xr-x 2 clara clara 4.0K Nov 26 15:44 analysis/
 drwxr-xr-x 2 clara clara 4.0K Nov 26 15:45 figure/
--rw-r--r-- 1 clara clara  33K Nov 26 15:39 manual_tutorial03-rivhgt_modification.md
+-rw-r--r-- 1 clara clara  33K Nov 26 15:39 tutorial03-rivhgt_(v2).md
 drwxr-xr-x 2 clara clara 4.0K Nov 26 15:43 map_modify/
 -rwxr-xr-x 1 clara clara 4.1K Nov 24 11:23 run-experiment.sh*
 -rwxr-xr-x 1 clara clara 5.9K Nov 26 15:46 s01-prepare_map.py*
@@ -309,7 +309,7 @@ Open the script in a text editor:
 
 ```bash
 cd "${cmf_root}"
-cd tutorial/tutorial03-rivhgt_modification
+cd tutorial/tutorial03-rvhgt_modification_v2
 nano s01-prepare_map.py
 ```
 
@@ -322,7 +322,7 @@ python s01-prepare_map.py
 ```
 
 ```text
-[SUCCESS] Wrote /home/clara/v5-tutorial-clara/tutorial/tutorial03-rivhgt_modification/map_modify/rivhgt_deep.nc
+[SUCCESS] Wrote /home/clara/v5-tutorial-clara/tutorial/tutorial03-rvhgt_modification_v2/map_modify/rivhgt_deep.nc
 [SUCCESS] Shape=(120, 80); valid=6566; missing=3034
 [CHECK] Source SHA-256: be3f737dff56f3f18d07f880a44c7561827ff7bd4ffad9463fb6e7dea424bb5e
 [CHECK] Output SHA-256: 629d61b7c6a4a30782a24d0bde4742a9fe141327fddb2f47209e21a50198d408
@@ -345,7 +345,7 @@ ValueError: Edit RIVHGT_INCREMENT_M to 3.0 before creating the approved +3 m map
 If the map already exists, the script refuses to replace it:
 
 ```text
-FileExistsError: Output already exists (use --force to replace): /home/clara/v5-tutorial-clara/tutorial/tutorial03-rivhgt_modification/map_modify/rivhgt_deep.nc
+FileExistsError: Output already exists (use --force to replace): /home/clara/v5-tutorial-clara/tutorial/tutorial03-rvhgt_modification_v2/map_modify/rivhgt_deep.nc
 ```
 
 Add `--force` (`python s01-prepare_map.py --force`) only to regenerate it
@@ -411,7 +411,7 @@ Copy the Control script and edit the copy:
 
 ```bash
 cd "${cmf_root}"
-cd tutorial/tutorial03-rivhgt_modification
+cd tutorial/tutorial03-rvhgt_modification_v2
 cp run-experiment.sh run-deep-channel.sh
 nano run-deep-channel.sh
 ```
@@ -455,9 +455,9 @@ sh run-deep-channel.sh
 
 ```text
 [STEP] Running control with CRIVHGT=/home/clara/v5-tutorial-clara/map/mekong_15min/netcdf/rivhgt.nc
-[SUCCESS] control completed in 18s; outputs are under /home/clara/v5-tutorial-clara/tutorial/tutorial03-rivhgt_modification/out/control
-[STEP] Running deep_channel with CRIVHGT=/home/clara/v5-tutorial-clara/tutorial/tutorial03-rivhgt_modification/map_modify/rivhgt_deep.nc
-[SUCCESS] deep_channel completed in 19s; outputs are under /home/clara/v5-tutorial-clara/tutorial/tutorial03-rivhgt_modification/out/deep_channel
+[SUCCESS] control completed in 18s; outputs are under /home/clara/v5-tutorial-clara/tutorial/tutorial03-rvhgt_modification_v2/out/control
+[STEP] Running deep_channel with CRIVHGT=/home/clara/v5-tutorial-clara/tutorial/tutorial03-rvhgt_modification_v2/map_modify/rivhgt_deep.nc
+[SUCCESS] deep_channel completed in 19s; outputs are under /home/clara/v5-tutorial-clara/tutorial/tutorial03-rvhgt_modification_v2/out/deep_channel
 ```
 
 The `[STEP]` line shows which river-depth file each run reads. `[SUCCESS]`
@@ -467,7 +467,7 @@ and are not empty. Each run took under 20 seconds here.
 The scripts refuse to overwrite a case that has already run:
 
 ```text
-[ERROR] Outputs already exist in /home/clara/v5-tutorial-clara/tutorial/tutorial03-rivhgt_modification/out/control (use --force to replace this experiment's known outputs).
+[ERROR] Outputs already exist in /home/clara/v5-tutorial-clara/tutorial/tutorial03-rvhgt_modification_v2/out/control (use --force to replace this experiment's known outputs).
 ```
 
 To rerun one case deliberately, add `--force` to its script, for example
@@ -491,15 +491,15 @@ diff out/control/input_cmf_2000.nam out/deep_channel/input_cmf_2000.nam
 42c42
 < CRIVHGT = "/home/clara/v5-tutorial-clara/map/mekong_15min/netcdf/rivhgt.nc"
 ---
-> CRIVHGT = "/home/clara/v5-tutorial-clara/tutorial/tutorial03-rivhgt_modification/map_modify/rivhgt_deep.nc"
+> CRIVHGT = "/home/clara/v5-tutorial-clara/tutorial/tutorial03-rvhgt_modification_v2/map_modify/rivhgt_deep.nc"
 48c48
-< CRESTDIR = "/home/clara/v5-tutorial-clara/tutorial/tutorial03-rivhgt_modification/out/control/"
+< CRESTDIR = "/home/clara/v5-tutorial-clara/tutorial/tutorial03-rvhgt_modification_v2/out/control/"
 ---
-> CRESTDIR = "/home/clara/v5-tutorial-clara/tutorial/tutorial03-rivhgt_modification/out/deep_channel/"
+> CRESTDIR = "/home/clara/v5-tutorial-clara/tutorial/tutorial03-rvhgt_modification_v2/out/deep_channel/"
 68c68
-< COUTDIR = "/home/clara/v5-tutorial-clara/tutorial/tutorial03-rivhgt_modification/out/control/"
+< COUTDIR = "/home/clara/v5-tutorial-clara/tutorial/tutorial03-rvhgt_modification_v2/out/control/"
 ---
-> COUTDIR = "/home/clara/v5-tutorial-clara/tutorial/tutorial03-rivhgt_modification/out/deep_channel/"
+> COUTDIR = "/home/clara/v5-tutorial-clara/tutorial/tutorial03-rvhgt_modification_v2/out/deep_channel/"
 ```
 
 Only three lines differ: `CRIVHGT`, the river-depth map, and the two folders
@@ -517,7 +517,7 @@ ls -lhF out/control
 ```
 
 ```text
-/home/clara/v5-tutorial-clara/tutorial/tutorial03-rivhgt_modification
+/home/clara/v5-tutorial-clara/tutorial/tutorial03-rvhgt_modification_v2
 total 110M
 -rwxr-xr-x 1 clara clara 634K Nov 26 15:43 MAIN_cmf*
 -rw-r--r-- 1 clara clara    0 Nov 26 15:43 console_2000.log
@@ -566,7 +566,7 @@ Inspect the dimensions, units, and first and last times of all eight files:
 
 ```bash
 cd "${cmf_root}"
-cd tutorial/tutorial03-rivhgt_modification
+cd tutorial/tutorial03-rvhgt_modification_v2
 python - <<'PY'
 import xarray as xr
 for case in ("control", "deep_channel"):
@@ -639,7 +639,7 @@ the relation explains the bookkeeping, not the cause.
 
 ```bash
 cd "${cmf_root}"
-cd tutorial/tutorial03-rivhgt_modification
+cd tutorial/tutorial03-rvhgt_modification_v2
 python a01-analyze_outputs.py --validate-only
 ```
 
@@ -805,7 +805,7 @@ Mekong one-minute map layers, and `gfortran`. Run it from the tutorial folder:
 
 ```bash
 cd "${cmf_root}"
-cd tutorial/tutorial03-rivhgt_modification
+cd tutorial/tutorial03-rvhgt_modification_v2
 sh s04-downscale_event.sh
 ```
 
@@ -858,12 +858,12 @@ python v01-plot_results.py
 ```
 
 ```text
-[SUCCESS] Wrote /home/clara/v5-tutorial-clara/tutorial/tutorial03-rivhgt_modification/figure/f01-rivhgt_map_change.png
-[SUCCESS] Wrote /home/clara/v5-tutorial-clara/tutorial/tutorial03-rivhgt_modification/figure/f02-model_fields.png
-[SUCCESS] Wrote /home/clara/v5-tutorial-clara/tutorial/tutorial03-rivhgt_modification/figure/f03-river_timeseries.png
-[SUCCESS] Wrote /home/clara/v5-tutorial-clara/tutorial/tutorial03-rivhgt_modification/figure/f04-flood_fraction_and_cell_area.png
-[SUCCESS] Wrote /home/clara/v5-tutorial-clara/tutorial/tutorial03-rivhgt_modification/figure/f05-event_sensitivity.png
-[SUCCESS] Wrote /home/clara/v5-tutorial-clara/tutorial/tutorial03-rivhgt_modification/figure/f06-one_minute_inundation.png
+[SUCCESS] Wrote /home/clara/v5-tutorial-clara/tutorial/tutorial03-rvhgt_modification_v2/figure/f01-rivhgt_map_change.png
+[SUCCESS] Wrote /home/clara/v5-tutorial-clara/tutorial/tutorial03-rvhgt_modification_v2/figure/f02-model_fields.png
+[SUCCESS] Wrote /home/clara/v5-tutorial-clara/tutorial/tutorial03-rvhgt_modification_v2/figure/f03-river_timeseries.png
+[SUCCESS] Wrote /home/clara/v5-tutorial-clara/tutorial/tutorial03-rvhgt_modification_v2/figure/f04-flood_fraction_and_cell_area.png
+[SUCCESS] Wrote /home/clara/v5-tutorial-clara/tutorial/tutorial03-rvhgt_modification_v2/figure/f05-event_sensitivity.png
+[SUCCESS] Wrote /home/clara/v5-tutorial-clara/tutorial/tutorial03-rvhgt_modification_v2/figure/f06-one_minute_inundation.png
 ```
 
 The plotting script reads saved results; it does not rerun the model or the
@@ -937,7 +937,7 @@ activated:
 
 ```bash
 cd "${cmf_root}"
-cd tutorial/tutorial03-rivhgt_modification
+cd tutorial/tutorial03-rvhgt_modification_v2
 python s01-prepare_map.py
 sh s02-run_control.sh
 sh run-deep-channel.sh

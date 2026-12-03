@@ -1,6 +1,6 @@
 # Tutorial03 Manual Generation Log
 
-Developer record for `../manual_tutorial03-rivhgt_modification.md`. Not part of
+Developer record for `../tutorial03-rivhgt_(v2).md`. Not part of
 the learner package.
 
 ## 2026-11-26 — AI-generated baseline manual and evidence run
@@ -24,7 +24,7 @@ researcher will revise this baseline separately and compare the two.
 `.gitkeep`; `out/` did not exist; `s01-prepare_map.py` had
 `RIVHGT_INCREMENT_M = 0.0`; no `run-deep-channel.sh`.
 
-**Commands run** (from `tutorial/tutorial03-rivhgt_modification/`, `.venv`
+**Commands run** (from `tutorial/tutorial03-rvhgt_modification_v2/`, `.venv`
 activated). Raw outputs are in `evidence_2026-11-26/` (file numbers in
 brackets).
 

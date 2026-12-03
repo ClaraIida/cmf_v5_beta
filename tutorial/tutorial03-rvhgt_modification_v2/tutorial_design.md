@@ -89,7 +89,7 @@ asked to estimate it or to predict the sign of the response.
 
 The only intended experiment change is the static channel-depth parameter. The
 shared map is a read-only source. The modified parameter is generated inside
-this tutorial at `tutorial/tutorial03-rivhgt_modification/map_modify/rivhgt_deep.nc`.
+this tutorial at `tutorial/tutorial03-rvhgt_modification_v2/map_modify/rivhgt_deep.nc`.
 Control reads `map/mekong_15min/netcdf/rivhgt.nc`; Deep Channel points
 `CRIVHGT` directly to the tutorial-local file. No variant or symlink is written
 into `map/mekong_15min/`.
@@ -201,9 +201,9 @@ selected `rivdph` record and the static `rivhgt` map.
 ## 4. File organization
 
 ```text
-tutorial/tutorial03-rivhgt_modification/
+tutorial/tutorial03-rvhgt_modification_v2/
 ├── tutorial_design.md
-├── manual_tutorial03-rivhgt_modification.md   learner manual (one file)
+├── tutorial03-rivhgt_(v2).md   learner manual (one file)
 ├── s01-prepare_map.py              starter; learner changes increment to 3.0
 ├── run-experiment.sh               working Control GOSH; learners copy it
 ├── s02-run_control.sh              runs run-experiment.sh (Control)
