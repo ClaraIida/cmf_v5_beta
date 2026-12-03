@@ -38,8 +38,8 @@ By the end, learners should be able to:
    `CRIVHGT`, and confirm from the written namelists that nothing else differs.
 5. Distinguish discharge (daily mean) from channel water depth, water-surface
    elevation, and flooded fraction (end-of-day snapshots).
-6. Use `sfcelv = elevtn − rivhgt + rivdph` to explain how water in a deeper
-   channel can be deeper while its surface is lower.
+6. Explain why the water does not get 3 m deeper when the channel does,
+   using `sfcelv = elevtn − rivhgt + rivdph`.
 7. Turn flooded fraction into flooded area with the catchment area `ctmare`,
    and explain why a regional total depends on the region and its edge rule.
 8. Read Deep Channel − Control difference maps whose sign varies across the

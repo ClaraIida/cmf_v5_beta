@@ -33,8 +33,6 @@ changed experiment, follow Part 4 first.
 
 ## Part 1 — Writing rules
 
-*Same text in every tutorial's manual design. Change all of them together.*
-
 ### Who reads the manual
 
 - Learners know basic hydrology: discharge, hydrographs, floodplains, how a
@@ -51,9 +49,15 @@ changed experiment, follow Part 4 first.
   be the same"); restatements; explanations given before the learner acts.
 - Say each thing once, where the learner uses it. Later sections link back.
 - No lead-in that repeats a table, caption, or the answer just above.
-- Length: sentences about 30 words or fewer, one idea each. Notes after an
-  output: at most two sentences. Idea paragraphs and open-question answers: at
-  most three sentences.
+- Length: sentences about 20 words or fewer, one idea each. Notes after an
+  output: one sentence, two at most. Idea paragraphs, answers, and
+  open-question answers: two sentences, three at most. A figure discussion:
+  one paragraph of three to four sentences, two paragraphs only for the
+  figure a tutorial is about.
+- Write it, then cut it again: drop words that add nothing ("in order to",
+  "also", "now", "just", "on the computer used…"), merge sentences that share a
+  subject, and prefer a short word to a long one. Captions keep every element
+  they must name, in as few words as possible.
 
 ### Words
 
@@ -153,6 +157,13 @@ One short paragraph, no table:
   the figure shows, with the run's numbers, and the hydrological reason in
   plain words. Do not describe the figure again (the caption does). Remove any
   exercise the discussion answers.
+- **Only what the run shows.** State a finding the figure or a printed value
+  shows; give a cause only when the results show it, and otherwise give the
+  finding alone. No rough rules ("where the floodplain water is deeper than
+  3 m, the river still overtops") and no claims that cannot be checked from the
+  run ("storage cannot make up this much"). No sentence that contradicts
+  itself ("the surface cannot drop… so it is a little lower"). Check every
+  number and every "because" against the run before writing it.
 - **Panel-by-panel reading** only where the figure itself is hard to read
   (for example, a map of a parameter, not of a result): one lead sentence, then
   one bullet per panel in figure order with a bold label ("**Left map
@@ -202,6 +213,10 @@ One short paragraph, no table:
   saying what is still open.
 - Questions never ask learners to predict a result, judge accuracy, or compare
   with real rivers.
+- No question or check frames an expected result as a surprise, or suggests
+  the opposite of it ("Does a deeper channel always mean a higher water
+  surface?"). Learners know hydrology: ask about the part that needs the
+  model ("Why does the water not get 3 m deeper when the channel does?").
 
 ### Learning Checks
 
@@ -236,8 +251,7 @@ One short paragraph, no table:
 
 ## Part 2 — Building blocks
 
-*Same text in every tutorial's manual design.* Angle brackets mark what to
-fill in.
+Angle brackets mark what to fill in.
 
 **Opening of a manual file**
 
@@ -403,6 +417,8 @@ Back to the [top](#<title-anchor>).
 
 ### Audience
 
+**Length.** The whole manual follows the shared style's length rules (2026-12-02, Clara: "everything needs to be a bit more concise"): one-paragraph figure discussions, one-sentence notes, two-sentence answers. Run values and every element a caption must name stay; extra words go.
+
 Learners who have finished Tutorial01 and Tutorial02. They can set `cmf_root`,
 switch on the Python environment, read a GOSH script, copy it with a new
 `PROJ`, compare files with `diff`, and read a NetCDF file with a short Python
@@ -454,7 +470,7 @@ in the manual:
 | 3. Make a tutorial-owned copy of the map, shared map unchanged, and check it | §3.2, §8 |
 | 4. Point a copied experiment at it through `RIVHGT`/`CRIVHGT`; confirm from the namelists | §4, §5, §6 |
 | 5. Discharge (daily mean) vs the three end-of-day outputs | §9 |
-| 6. `sfcelv = elevtn − rivhgt + rivdph`: deeper water, lower surface | §10 |
+| 6. Why the water does not get 3 m deeper when the channel does (`sfcelv = elevtn − rivhgt + rivdph`) | §10 |
 | 7. Fraction → area with `ctmare`; why a total depends on the area and its edge rule | §11 |
 | 8. Difference maps whose sign varies across the basin | §12 |
 | 9. What downscaling adds, and what it does not establish | §13 |
@@ -571,10 +587,14 @@ make it, and its values.
 
 **Question:** "What does the river-depth map tell the model about each channel?"
 
-**Idea** (two sentences, then the diagram): the model puts each river's
-channel bed at the bank-top height minus the channel depth
-(`elevtn − rivhgt`); `rivhgt` is stored in the map, read once at the start,
-never changed. Then the cross-section sketch.
+**Idea**, use as written, then the cross-section sketch. Define the channel
+depth as bank top − bed first, then derive the bed from it (Clara,
+2026-12-02: the definition reads more clearly than the rearranged formula):
+"The channel depth (`rivhgt`, "river height") is the height from the bed to
+the bank top: bank top − bed = `rivhgt`. So the model puts the bed at
+`elevtn − rivhgt`, where `elevtn` is the bank-top height. The channel depth is
+stored in the map and never changes during a run. The sketch shows one channel
+in each experiment:"
 
 **2.1 How the map tools set the depth:** one sentence naming
 `map/tools/script_params/s01-channel_params.sh`, then the excerpt (the
@@ -599,8 +619,7 @@ larger rivers are deeper, up to 10.85 m near the Mekong mouth.
 
 **Open question — the 1 m minimum:** "Why do you think the map tools set a
 minimum channel depth of 1 m?" → Without a minimum, the smallest streams would
-get channels only 0.1 m deep at 1 m³/s and spill onto their floodplains at
-almost any flow. The 1 m is a default of the map tools, not a measured depth,
+get very shallow channels (0.1 m at 1 m³/s). The 1 m is a default of the map tools, not a measured depth,
 so how early small rivers flood in the model partly reflects this choice.
 Which minimum suits the Mekong's small rivers is still an open question.
 
@@ -623,8 +642,12 @@ with no river; depth 1.00 m / 1.00 m / 10.85 m; 5,031 cells at 1.0 m (from
 
 **Question:** "What is the one change between Control and Deep Channel?"
 
-**Idea:** "Every river channel is 3 m deeper in Deep Channel and nothing else
-changes, so every difference between the runs comes from the deeper channels."
+**Idea**, use as written. The first sentence is the fundamental concept of the
+tutorial, in Clara's words (2026-12-02); keep it this simple everywhere:
+"Deepening a channel increases how much water it can carry and lowers the
+water surface. In Deep Channel every river channel is 3 m deeper and nothing
+else changes, so every difference between the runs comes from the deeper
+channels."
 
 **3.1 Add 3 m, or change the formula?** One paragraph: the 3 m can be added to
 the finished map or in the formula (`HO=3.0`), and the 1 m minimum makes them
@@ -829,27 +852,21 @@ No Learning Check.
   Section 3. One shared colour scale stopping at about 8.8 m, so deeper
   channels are in its top colour. Right: Deep Channel minus Control (m), from
   −3 m to +3 m. Blank cells are sea or outside the map, so they have no river.
-- **Panel-by-panel reading** (this figure keeps it; Clara's wording). Lead: "In
-  CaMa-Flood, every land cell contains one river channel, which drains that
-  cell's small catchment. The left and centre maps colour each whole cell by
-  the depth of its channel, so they show channel depth, not land." Bullets:
-  - **Left map (Control).** Most channels are at the 1 m minimum (Section 2),
-    the lowest colour, so most of the land is dark purple; the lines are chains
-    of cells along the larger, deeper rivers.
-  - **Centre map (Deep Channel).** The 1 m channels are now 4 m deep, so most
-    of the land turns blue-green; the large rivers look almost the same because
-    the scale stops at 8.8 m: every deeper channel is the same yellow, 66 in
-    Control and 179 in Deep Channel.
-  - **Right map (Deep Channel − Control).** One solid red, the +3 m colour,
-    because every channel, from the 1 m streams to the main stem, is exactly
-    3 m deeper.
+- **Panel-by-panel reading,** kept short, because this figure only confirms the
+  change from Section 3 and is not the focus of the tutorial (Clara,
+  2026-12-02). Use as written:
+  - "In CaMa-Flood, every land cell has one river channel, so the left and
+    centre maps colour each whole cell by its channel's depth."
+  - "**Left map (Control).** Most channels are at the 1 m minimum (Section 2),
+    so most of the land is the lowest colour."
+  - "**Centre map (Deep Channel).** Those channels are now 4 m deep, so the land
+    turns blue-green. The large rivers look unchanged because the colour scale
+    stops at 8.8 m."
+  - "**Right map (Deep Channel − Control).** One solid red, at +3 m: every
+    channel is 3 m deeper."
 
-  Then: "Blank cells are sea or outside the map, so they have no channel."
-- **Check the result — the deepest channels:** "In Figure 1 above:" bullets
-  "Where in the basin are the deepest channels?", "Why are the channels deepest
-  in those places?" → On the main channels of the largest rivers, deepest near
-  the Mekong mouth; the map tools give the deepest channels to the rivers with
-  the largest long-term mean discharge (Section 2.1).
+  Nothing else: blank cells are in the caption, and where the deepest channels
+  are is already in §2.
 - **Check the result — small and large rivers:** bullets "A 1 m channel becomes
   4 m deep. How much more water can it hold before it spills onto the
   floodplain?", "The deepest channel goes from 10.85 m to 13.85 m. Why does the
@@ -858,8 +875,8 @@ No Learning Check.
   as much; the 13.85 m channel about 28% more, because 3 m is small next to
   10.85 m. 77% of river cells are at 1 m, so the change matters most for them.
 
-**From the run:** 66 and 179 channels above the 8.8 m scale top; 10.85 m and
-13.85 m deepest channel.
+**From the run:** colour-scale top about 8.8 m; deepest channel 10.85 m and
+13.85 m.
 
 **Learning Check**
 - [ ] "On Figure 1, I can explain why every land cell is coloured, not only the
@@ -887,11 +904,10 @@ No Learning Check.
   day); bottom right flooded fraction (0 to 1). Each map has its own colour
   scale from its 1st to 99th percentile; flooded fraction 0 to 1. Blank cells
   have no output in this run.
-- **Discussion** (two paragraphs): the four outputs pick out different parts of
+- **Discussion** (one paragraph): the four outputs pick out different parts of
   the river system. Discharge grows downstream because each cell carries the
   water from everything upstream (about 11,000 m³/s at Vientiane, 55,000 m³/s
-  at Phnom Penh); the water is deepest along the large rivers, because more
-  water needs a deeper flow to pass. The water-surface elevation mostly shows
+  at Phnom Penh); the water is deepest along these large rivers. The water-surface elevation mostly shows
   the land's height, because it is measured from sea level (about 5,000 m on
   the high plateau in the north-west to near 0 m at the coast). Flooding is
   concentrated around Tonle Sap lake and in the delta, where the land is low
@@ -922,15 +938,10 @@ No Learning Check.
 **Role:** the key relation of the experiment, then the three sites through the
 year.
 
-**Question:** "Does a deeper channel always mean a higher water surface?"
+**Question:** "Why does the water not get 3 m deeper when the channel does?" (Clara, 2026-12-02: this is the puzzle of the tutorial. Everyone expects the surface to drop; what needs explaining is that the water depth rises by less than the 3 m added, barely at all upstream. The old question, "Does a deeper channel always mean a higher water surface?", planted the wrong idea.)
 
-- **Explanation** (one paragraph, the explanation rule): "Two depths are easy
-  to mix up: the channel depth, which you changed, and the water depth, which
-  the model calculates." The water surface sits at the channel bed plus the
-  water depth (`sfcelv = elevtn − rivhgt + rivdph`). In Deep Channel the bed is
-  3 m lower, so the water depth has to go up by 3 m just to make up for the
-  lower bed and reach Control's water surface; more than 3 m → higher, less →
-  lower. Do not give the result here.
+- **Explanation**, use as written; it starts from the §3 concept and adds
+  nothing harder (Clara, 2026-12-02: "do not add confusing wording"): "A deeper channel lowers the water surface, but not as much as it lowers the bed. The surface is the channel bed plus the water depth (`sfcelv = elevtn − rivhgt + rivdph`): the bed drops 3 m, but the water gets a little deeper, so the surface drops by less than 3 m."
 - The three sites' cells, from `analysis/provisional_sites.csv`, as a table:
   Site | Model cell (column, row) | Distance from the city to the cell centre.
 - "Figure 3 follows the two runs through the year at the three sites:"
@@ -939,22 +950,22 @@ year.
   (bottom). Left column discharge (m³/s); centre channel water depth (m); right
   water-surface elevation above sea level (m). Blue lines Control, orange Deep
   Channel. Each panel has its own vertical scale.
-- **Discussion** (two paragraphs): at Vientiane, discharge and water depth are
+- **Discussion** (one paragraph): at Vientiane, discharge and water depth are
   almost the same in both runs and the water surface is about 3 m lower all
   year: the river has the same slope and carries the same water, so it flows at
-  the same depth and the whole surface drops with the bed. Near the sea, the
-  river has to end at sea level, the same in both runs, so the surface cannot
-  drop with the bed and the deeper channel fills instead: averaged over 2000,
-  the water is 2.4 m deeper at Phnom Penh and 2.7 m deeper at Can Tho, both
-  less than 3 m, so the surface is still a little lower. Discharge changes most
+  the same depth and the whole surface drops with the bed. Nearer the sea,
+  the water downstream holds the surface up, so the deeper channel fills
+  instead: averaged over 2000, the water is 2.4 m deeper at Phnom Penh and
+  2.7 m deeper at Can Tho, and the surface drops by only 0.3 m to 0.6 m
+  (−0.57 m and −0.26 m). Discharge changes most
   at Can Tho, where more water flows in Deep Channel; Section 12 looks at where
   it comes from.
 - **Check the numbers — the three sites on the flood day:** command printing
   water depth, water surface, and discharge for both runs at the three sites,
   each with units, from `analysis/provisional_timeseries.csv` (flood-day row
   `time_coordinate_interval_end == "2000-09-22T00:00:00"`). Question: "On the
-  flood day, how much deeper is the water at Phnom Penh, and how much lower is
-  its surface? Does that fit the 3 m rule at the start of this section?" →
+  flood day at Phnom Penh:" bullets "How much deeper is the water, and how much
+  lower is its surface?", "Does that fit the explanation above?" →
   Output, then: "2.38 m deeper and 0.62 m lower, which fits: the water depth
   went up by less than 3 m, and 2.38 m − 3 m = −0.62 m." At Vientiane,
   discharge and water depth both go down on this day, so the three sites do
@@ -971,9 +982,11 @@ year.
 54900/57347 m³/s; Can Tho 13.12/15.72 m, 2.98/2.58 m, 20106/26653 m³/s.
 
 **Learning Check**
-- [ ] "I can use `sfcelv = elevtn − rivhgt + rivdph` to explain how the water in
-  the deeper channel can be deeper while its surface is lower." → The water
-  must deepen by more than 3 m for the surface to rise.
+- [ ] "I can explain why the water does not get 3 m deeper when the channel
+  does, using `sfcelv = elevtn − rivhgt + rivdph` and Figure 3." → Upstream
+  the river carries the same water down the same slope, so it flows at the same
+  depth and the surface drops with the bed; near the sea the surface is held up,
+  so the channel fills, but by less than 3 m (2.4 m to 2.7 m).
 - [ ] "I can explain why the three sites are labelled provisional, and what
   that means for analysing Figure 3." → Picked by a simple rule; the flood day
   depends on the choice.
@@ -985,37 +998,28 @@ analysis area, and compare it through the year.
 
 **Question:** "How do you add up flooding over the delta study area?"
 
-- **Explanation** (one paragraph): "Two flood numbers are easy to mix up:
+Kept short: this section is a step towards comparing the flooding, not the
+focus of the tutorial (Clara, 2026-12-02).
+
+- **Explanation**, use as written: "Two flood numbers are easy to mix up:
   flooded fraction, the share of one catchment under water, and flooded area,
-  in km²." Catchments differ in size, so the same fraction can mean very
-  different areas; fraction × catchment area (`ctmare`, in m²) gives the
-  flooded area, and areas can be added up. A catchment counts towards the delta
-  study area (Section 7) if its cell centre is inside the rectangle; 210 do.
+  in km². Catchments differ in size, so only areas can be added up: the
+  fraction times the catchment area (`ctmare`) gives the flooded area, summed
+  over the 210 catchments whose cell centres lie in the delta study area
+  (Section 7)."
 - "Figure 4 goes from fraction, to area, to the total over the delta study area:"
-- **Caption:** flooding in Control (left) and Deep Channel (right). Top row:
-  flooded fraction on 21 September 2000 (0 to 1), one colour scale. Middle row:
-  flooded area of each catchment on the same day (km²), fraction × catchment
-  area; slightly different colour scales. The dashed box on the four maps is
-  the delta study area. Bottom: total flooded area in the delta study area for
-  each day of 2000 (km²); blue Control, orange Deep Channel. Blank cells have
-  no output in this run.
-- **Discussion** (two paragraphs): deeper channels reduce flooding in the delta
-  study area on almost every day, but only partly. Each channel holds more water
-  before it spills, so smaller floods stay in the channel: on the flood day,
-  21 September, 170 catchments in the delta study area are flooded in Control
-  but only 129 in Deep Channel. But the flood is much bigger than the extra
-  room: where the floodplain water in Control is more than about 3 m deep, the
-  river still overtops its banks. Before June there is almost no flooding in
-  either run; the runs differ most in November and December, after the peak: as
-  the water level drops, the larger channels hold more of the remaining water,
-  so the floodplains in Deep Channel empty sooner.
-- **Check the numbers — the delta on the flood day:** command printing the
-  flooded area in the delta study area on the flood day (both runs, km²) and
-  the dates when Deep Channel's is not smaller, from
-  `analysis/provisional_flooded_area.csv`. → Output; "3,766 km² less flooding
-  in Deep Channel on the flood day"; on all other days Deep Channel floods less
-  too, except a few days in January and February, when there is almost no
-  flooding, and 4–6 June, at the start of the flood season.
+- **Caption**, use as written: "*Figure 4. Flooding in Control (left) and Deep
+  Channel (right). Top row: flooded fraction on the flood day, 21 September
+  2000 (0 to 1). Middle row: flooded area of each catchment on that day (km²),
+  with slightly different colour scales. The dashed box is the delta study
+  area. Bottom: total flooded area in the delta study area for each day of 2000
+  (km²); blue is Control and orange is Deep Channel. Blank cells have no output
+  in this run.*"
+- **Discussion**, one paragraph, use as written: "Deeper channels reduce flooding in the delta study area on almost every day, but only partly: smaller floods now stay in the channel, while larger ones still overflow (on the flood day, 129 catchments are flooded instead of 170). The difference is largest in November and December, after the peak, when Deep Channel's floodplains empty sooner." (Clara, 2026-12-02: the earlier "where Control's floodplain water is deeper than about 3 m, the river still overtops" was a rough rule the run does not support: 129 catchments stay flooded, not the 71 it predicts.)
+- **Check the numbers — the delta on the flood day:** "This command prints the
+  flooded area in the delta study area on the flood day:" command printing both
+  runs' flooded area with units, from `analysis/provisional_flooded_area.csv`.
+  → Output; "3,766 km² less flooding in Deep Channel on the flood day."
 - **Open question — the edges of the delta study area:** "Why does the
   difference in flooded area depend on where the edges of the delta study area
   are drawn?" → Point first: "The 3,766 km² is the difference for the delta
@@ -1027,9 +1031,7 @@ analysis area, and compare it through the year.
 
 **From the run:** 210 catchments; 170 and 129 flooded catchments on the flood
 day (`fldfrc` > 0 at timestamp 2000-09-22 00:00; a catchment is flooded when
-its water depth is greater than its channel depth); 38149 km² and 34383 km²;
-dates not smaller: 2000-01-01, 01-03, 01-06, 01-07, 01-28, 01-29, 01-30,
-02-02, 06-04, 06-05, 06-06.
+its water depth is greater than its channel depth); 38149 km² and 34383 km².
 
 **Learning Check**
 - [ ] "I can explain why flooded fraction must be multiplied by `ctmare` before
@@ -1053,7 +1055,7 @@ dates not smaller: 2000-01-01, 01-03, 01-06, 01-07, 01-28, 01-29, 01-30,
   and stopping at the value on its colour bar, the 98th percentile of the size
   of the differences, so larger differences are in the end colour. Blank cells
   have no output in this run.
-- **Discussion** (two paragraphs): the same 3 m change affects the river
+- **Discussion** (one paragraph): the same 3 m change affects the river
   differently across the basin. The water surface is lower almost everywhere,
   in 3,394 of the 3,453 cells, because the water depth almost never goes up by
   enough to make up for the lower bed. The water depth goes up most in the flat
@@ -1075,10 +1077,9 @@ dates not smaller: 2000-01-01, 01-03, 01-06, 01-07, 01-28, 01-29, 01-30,
   in both runs, with units and percentage change. Question: "Over the year,
   about a quarter more water passes Can Tho in Deep Channel. Where can that
   extra water come from, if no extra runoff was added?" → Not from new water:
-  at Vientiane, upstream of the branches, the yearly flow is the same, and
-  floodplain storage cannot make up a difference this large over a year; so in
-  Control this water reaches the sea by another delta branch, and deeper
-  channels change how the delta shares its water. Which branch carries less is
+  both runs get the same runoff, so in Control this water must reach the sea
+  another way, by another branch of the delta; deeper channels change how the
+  delta shares its water. Which branch carries less is
   not shown by these three sites and is still open.
 - **Open question — the cause of the pattern:** "Why can Figure 5 show where
   discharge changes, but not why it changes there?" → The experiment changes
@@ -1119,14 +1120,11 @@ Vientiane 5055/5055 m³/s (+0%), Phnom Penh 17544/17889 m³/s (+2%), Can Tho
   one-minute (about 2 km) terrain map of the lower Mekong, Tonle Sap lake, and
   the delta: Control (left), Deep Channel (right), one colour scale. 0 m means
   dry. Light grey pixels are not assigned to any catchment; most are sea.
-- **Discussion** (two paragraphs): spread over the terrain, the flood follows
+- **Discussion** (one paragraph): spread over the terrain, the flood follows
   the low ground in both runs: deepest in and around Tonle Sap lake and along
   the Mekong above Phnom Penh, shallower over much of the delta. The two maps
-  look much alike because the flood is far bigger than the 3 m of extra
-  channel: the river still overtops in the same places and the water spreads
-  into the same low ground. The differences are mostly in depth: shallower
-  above Phnom Penh in Deep Channel, where more water stays in the deeper
-  channels.
+  look alike: mostly the same land floods in both runs. The difference is
+  mostly in depth, with shallower flooding above Phnom Penh in Deep Channel.
 - **Check the numbers — the deepest pixel:** for each run, the first `[CHECK]`
   line printed in Section 7, Step 2 describes the floodplain depth on the model
   grid, and the second the one-minute result. "From the second `[CHECK]` line
