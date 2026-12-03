@@ -34,8 +34,6 @@ changed experiments, follow Part 4 first.
 
 ## Part 1 — Writing rules
 
-*Same text in every tutorial's manual design. Change all of them together.*
-
 ### Who reads the manual
 
 - Learners know basic hydrology: discharge, hydrographs, floodplains, how a
@@ -52,9 +50,15 @@ changed experiments, follow Part 4 first.
   be the same"); restatements; explanations given before the learner acts.
 - Say each thing once, where the learner uses it. Later sections link back.
 - No lead-in that repeats a table, caption, or the answer just above.
-- Length: sentences about 30 words or fewer, one idea each. Notes after an
-  output: at most two sentences. Idea paragraphs and open-question answers: at
-  most three sentences.
+- Length: sentences about 20 words or fewer, one idea each. Notes after an
+  output: one sentence, two at most. Idea paragraphs, answers, and
+  open-question answers: two sentences, three at most. A figure discussion:
+  one paragraph of three to four sentences, two paragraphs only for the
+  figure a tutorial is about.
+- Write it, then cut it again: drop words that add nothing ("in order to",
+  "also", "now", "just", "on the computer used…"), merge sentences that share a
+  subject, and prefer a short word to a long one. Captions keep every element
+  they must name, in as few words as possible.
 
 ### Words
 
@@ -154,6 +158,13 @@ One short paragraph, no table:
   the figure shows, with the run's numbers, and the hydrological reason in
   plain words. Do not describe the figure again (the caption does). Remove any
   exercise the discussion answers.
+- **Only what the run shows.** State a finding the figure or a printed value
+  shows; give a cause only when the results show it, and otherwise give the
+  finding alone. No rough rules ("where the floodplain water is deeper than
+  3 m, the river still overtops") and no claims that cannot be checked from the
+  run ("storage cannot make up this much"). No sentence that contradicts
+  itself ("the surface cannot drop… so it is a little lower"). Check every
+  number and every "because" against the run before writing it.
 - **Panel-by-panel reading** only where the figure itself is hard to read
   (for example, a map of a parameter, not of a result): one lead sentence, then
   one bullet per panel in figure order with a bold label ("**Left map
@@ -203,6 +214,10 @@ One short paragraph, no table:
   saying what is still open.
 - Questions never ask learners to predict a result, judge accuracy, or compare
   with real rivers.
+- No question or check frames an expected result as a surprise, or suggests
+  the opposite of it ("Does a deeper channel always mean a higher water
+  surface?"). Learners know hydrology: ask about the part that needs the
+  model ("Why does the water not get 3 m deeper when the channel does?").
 
 ### Learning Checks
 
@@ -237,8 +252,7 @@ One short paragraph, no table:
 
 ## Part 2 — Building blocks
 
-*Same text in every tutorial's manual design.* Angle brackets mark what to
-fill in.
+Angle brackets mark what to fill in.
 
 **Opening of a manual file**
 
@@ -403,6 +417,8 @@ Back to the [top](#<title-anchor>).
 ## Part 3 — Tutorial02
 
 ### Audience
+
+**Length.** Both parts follow the shared style's length rules (2026-12-02, Clara: "everything needs to be a bit more concise"): one-sentence notes, two-sentence answers, one-paragraph figure discussions (two for Figure 3, the six-site comparison). Every run value and every element a caption must name stay.
 
 Learners who have finished Tutorial01. They can obtain the repository, find
 its root, set `cmf_root`, run `s01-setup_fortran.sh` and build with
@@ -937,7 +953,7 @@ No Learning Check.
   2000, teal 2001, yellow 2002, red 2003; negative discharge is water flowing
   against the direction stored in the model; each panel has its own vertical
   scale.
-- **Discussion** (three paragraphs): every year follows the same seasonal
+- **Discussion** (one paragraph): every year follows the same seasonal
   pattern (low flow January–May, a rise from June, the largest flows
   August–October, a fall in November and December). The spin-up year differs
   most at the start: on 1 January 2000 discharge is zero at every site, because
@@ -1009,7 +1025,7 @@ No Learning Check.
 - **Caption:** the six panels by rows; thick dark blue Default, orange No
   Bifurcation, green Kinematic Wave, pink No Floodplain; each panel has its own
   vertical scale.
-- **Discussion** (three paragraphs): upstream (Vientiane, Ubon Ratchathani,
+- **Discussion** (two paragraphs: upstream; then Prek Kdam and the delta): upstream (Vientiane, Ubon Ratchathani,
   Stung Treng), Default, No Bifurcation, and Kinematic Wave are almost the same,
   so bifurcation and routing matter little there; No Floodplain stands out with
   sharp spikes, because high water cannot spread out and be stored beside the
@@ -1054,7 +1070,7 @@ No Learning Check.
   one column per experiment; row 1 on the model grid, row 2 on the river
   network (dashed lines are Default's bifurcations), row 3 the difference
   between neighbouring experiments, left minus right, on main channels only.
-- **Discussion** (three paragraphs, then one line): rows 1 and 2 look much
+- **Discussion** (one paragraph, ending with the line on maxima): rows 1 and 2 look much
   alike: the largest flows are set mostly by how much water each river
   collects, the same in all four, so they follow the main stem and grow
   downstream; the settings change them mainly in the lower Mekong and the delta.
@@ -1096,10 +1112,7 @@ No Learning Check.
   Floodplain, `LFPLAIN`, floodplain storage within Kinematic Wave). Then:
   Default vs Kinematic Wave and Default vs No Floodplain change several settings
   at once.
-- One paragraph recalling Part A: copying a working script, changing `PROJ`
-  and the switches, checking dependent settings further down (`CVARSOUT`), and
-  separate folders.
-- The open questions, as a list: whether `DT=600` is stable and accurate for
+- "Open questions:" one bullet each, as a question with its section: whether `DT=600` is stable and accurate for
   every configuration; why 143 outlets fall in pixels of another catchment;
   whether one cold-start year is enough spin-up; which cell best represents
   each site; which split of water between the delta branches is right.
