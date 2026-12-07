@@ -15,4 +15,5 @@
 
 - Never copy shared data (`map/`, `inp/`) here; scripts read it from its shared location.
 - Each `input/<type>/` subfolder gets its own README.md: copy this one and edit it in the same change that adds the folder.
-- Files the learner creates are listed by name in `../.gitignore`.
+- A script writes here only a file that is the learner's task.
+- Files the learner creates are listed in `../.gitignore` by their path, starting with `/` (for example `/input/map/<file>`).

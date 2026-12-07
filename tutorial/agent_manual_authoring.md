@@ -1,68 +1,9 @@
 # Agent Instructions: Authoring Tutorial Manuals
 
-These evolving instructions implement the framework principles in the [tutorial README](README.md); the human-facing process is in [How to develop tutorials](how_to_develop_tutorials.md). They apply to learner-facing manuals under `tutorial/`. Each tutorial's `tutorial_design.md` and `design/manual_design.md` own its scientific and educational intent; manuals are derived from those specifications and verified evidence. Follow the root [`AGENTS.md`](../AGENTS.md) for repository development rules.
+These rules are now part of the [Tutorial Development Guide](tutorial_development_guide.md). Follow them there:
 
-## Ground the manual in evidence
+- [Section 5 "Writing style"](tutorial_development_guide.md#5-writing-style): how every learner manual is written.
+- [Facts in the manual](tutorial_development_guide.md#facts-in-the-manual) in Section 6: evidence, commands, output, and links.
+- [Phase 4 — Write the manual](tutorial_development_guide.md#phase-4--write-the-manual): the steps, with [Template C](templates/tutorialNN_manual.md).
 
-- Inspect current scripts, source interfaces, configuration, metadata, bundled data, and generated outputs.
-- Execute documented commands when feasible. Record the tested revision and environment when they affect reproducibility; do not present development-branch validation as release-package validation.
-- Never invent terminal output, file listings, figures, or results. Distinguish verified behavior, design intent, interpretation, and unresolved information.
-- Operational execution and file checks do not establish scientific validity.
-- Keep representative stdout/stderr excerpts separate from application log files, and say which source is authoritative. Abbreviate long output explicitly.
-- After asking a beginner to inspect a directory, show a concise expected-output excerpt taken from a checked repository. Include enough actual entries to identify the directory's role; mark omitted lines and explain that environment-dependent fields may differ. Never make up filenames, permissions, sizes, or timestamps.
-- In beginner tutorials, prefer directory-listing commands that visually distinguish file types when this helps learners navigate the repository. For this project, use `ls -lF` or `ls -lhF` as appropriate; explain only the relevant markers, and ensure the shown output comes from the exact command. Do not impose this convention on unrelated technical scripts where another format is more appropriate.
-- For interactive setup procedures, capture real output and describe the exact prompt, available response, resulting action, and what to do when a required check fails. Do not invent prompts from source inspection alone.
-
-## Make instructions easy to follow
-
-- Explain why each major step is needed, what to run, what should appear, and how the reader can interpret the result.
-- Use copyable fenced command blocks without shell prompt characters such as `$`. Label commands and observed output separately.
-- Keep detailed manual-generation provenance (tested revision, environment, commands, results, limitations, and evidence sources) in a developer record under the tutorial `design/` directory, not in the learner-facing manual.
-- At the start of each major command-oriented section in a beginner manual, establish the repository root with `cd "${cmf_root}"`, then enter a relevant subdirectory with a relative `cd` (for example, `cd src_main`). Show `pwd` before `ls` when inspecting a directory. Repeat navigation only at a new section or after the working directory has changed; do not repeat it before every command within one section.
-- Establish `cmf_root` once immediately after the reader confirms the repository root with `pwd`: `cmf_root="$(pwd)"`. Explain that it is a shell variable available in that same terminal session; it is not automatically available in a new terminal. Use `${cmf_root}` consistently for repository-root notation and commands.
-- For Tutorial01 and future beginner tutorials in this project, use `cd "${cmf_root}"`, `cd src_main`, then `make all`; verify that `MAIN_cmf` exists or has been updated. A GOSH workflow normally launches the executable; do not tell beginners to invoke `MAIN_cmf` directly without its required namelist and working-directory context.
-- Explain important filenames, settings, units, time conventions, and input/output relationships without reproducing whole specifications.
-- Introduce technical ideas in the order a beginner encounters them: locate and list the real data first, explain its role, then show the configuration that selects it. Use short actual excerpts rather than large metadata dumps.
-- Prefer simple commands that teach the intended task. For example, use `cat` to demonstrate that a shell script is readable text, then recommend an available text editor; do not teach regular expressions when the goal is to inspect configuration.
-- Explain interactive responses and next steps where users must make a choice. Keep executable-specific or environment-specific output excerpts concise and label omitted lines.
-- Keep project naming and output isolation clear. Explain how the configured project name selects its output directory and how separate names preserve experiments; place project-specific names and examples in that tutorial's design.
-- End every major instructional section in a beginner manual with a short `### Learning Check` subsection. Use one to three concise Markdown checklist items derived from the tutorial learning outcomes and Manual Design Specification. Match the checks' depth to the tutorial's explicitly stated scope; do not make them more advanced than its learning outcomes. An introductory tutorial may assess file navigation, configuration lookup, and successful execution only. Do not impose that restricted depth on later tutorials, whose stated objectives may require deeper conceptual or scientific checks. Check observable actions and conceptual relationships when appropriate; make each item answerable from that section, avoid repeating commands or introducing untaught ideas, and omit checks from introductions, appendices, and developer-only notes. If suitable checks cannot be derived, improve the specification instead of inventing quiz questions.
-- Show before/after evidence when it helps explain a state change, such as executable creation or output generation.
-- Inspect the current v5 map-tool layout before describing optional preprocessing. Do not direct users to obsolete paths such as legacy `src_param/`. Do not require map generation when a bundled sample is part of the tutorial.
-
-## Teach progressively and maintain consistency
-
-- Follow the manual design. Explain foundational concepts when first introduced; later tutorials may refer back to earlier material.
-- Say each thing once, where the learner uses it, and link to it everywhere else instead of restating it. A later part of a manual does not repeat an earlier part's tables, explanations, or notes; it links back (for example, a figure part does not repeat the run part's experiment table, and explains the expected-output conventions only in the first part). Keep setup sections to setup: what the learner needs from earlier steps and the commands that restore it. Move look-up material that learners return to from several places, such as file and script tables or troubleshooting, into one Markdown file per topic in the tutorial's appendices folder (for example `Tutorial02_Appendices/`), list those files at the start of each part, and leave a one-line link where the material was. Do not use collapsed "More detail" blocks: remove detail learners do not need, and move look-up detail to an appendix page. Anything a Learning Check needs stays in the manual. Exceptions: navigation (the outline and the appendix list may appear in each part), the commands and file excerpts a learner types for each copy of a repeated task (explain the task once and refer back), and statements the tutorial design requires to be repeated, such as a caveat that results are simulated.
-- Keep one glossary for all tutorials, [`glossary.md`](glossary.md), and link to it from each manual instead of writing a tutorial's own. Add a new term there with one plain sentence, in alphabetical order, and check that an existing definition still fits before reusing it. Keep definitions general; values that belong to one tutorial (its years, time step, grid size, or figure numbers) stay in that tutorial's manual.
-- Teach the required learner operations rather than replacing them with completed outputs. Show the provided starting file, the setting or code the learner must change, how the result is used later, and an observable completion check. Keep a complete reference solution in `design/`, outside the distributed learner package.
-- Use the activity registry [`tutorial_requirements.csv`](tutorial_requirements.csv) to check that each manual activity supports an explicit tutorial learning outcome. The Manual Design must explain the activity before manual prose is finalized.
-- When Manual Design or learner instructions change, review the corresponding tutorial row in `tutorial_requirements.csv`, including the `manual_design_check`, `package_check`, and `remaining_issues` fields. Use evidence from the learner starting files; do not assume a future package has been assembled.
-- Keep the main text to what the learner needs at that step: the action (commands, edits, exercises), one or two sentences on why it matters or what the result means, and anything a Learning Check or a later step relies on. Everything else leaves the main text. Look-up material the learner may want later (complete script or settings listings, tables of files, settings, scripts, or variables, troubleshooting) goes on an appendix page, named briefly in the section with a one-line link; figure descriptions go in the caption; detail that no step, figure, or check uses is removed.
-- Describe each figure in its caption (what is plotted, units, color scale, symbols, period, and place); keep the sentence before it to why it is shown, and do not repeat the description in the text after it.
-- Reference approved expected-result images from the tutorial's reference-figure folder, and keep learner-generated results in its learner-figure folder; do not rely on pre-generated files there. New tutorials use the layout in [`tutorial_development_guide.md`](tutorial_development_guide.md): `appendices/reference_figures/` and `out/figures/`. Existing tutorials keep `sample_figure/` and `figure/` until they are converted.
-- Verify every command, path, filename, setting, data format, unit, and output description against the current repository and evidence.
-- Do not add scientific conclusions or objectives absent from the approved design.
-- Check links and Markdown structure. Preview rendered output when a suitable renderer is available and a visual check is useful.
-- When intended teaching content changes, update the manual design first, then revise the manual from verified evidence.
-- Before distribution, inspect the actual package contents. Exclude all `design/` directories, completed reference scripts, generated model outputs, and finished modified inputs; retain starting materials, instructions, and the reference figures (`appendices/reference_figures/` in new tutorials, `sample_figure/` in existing ones). If no tutorial package assembler exists, validate an allowlisted temporary snapshot and report that the official package check is still partial.
-
-## Writing rules
-
-These apply to every learner manual. The [Tutorial Development Guide](tutorial_development_guide.md) (Phase 4 and Template C) shows where each applies; the manual design sections named below are those of its Template B.
-
-- **Keep only what is needed.** Keep a sentence only if learners need it to act, to read a result, or because it is new about CaMa-Flood. Do not define what the manual design's "Learners" section says learners already know.
-- **Hydrology first.** Say what the water or the river does, then name the variable or file. Use plain words in explanations, and full names of variables, lines, and files in steps.
-- **The core concept as written.** Use the core concept from the manual design's "How learners think" section word for word; do not add to it or rephrase it.
-- **One action per step.** After a script runs, say what it did, read from its output.
-- **Working folder in every section.** Apply the `cmf_root` navigation rules above in every manual, not only beginner ones: set `cmf_root` once in Section 1, and start every section that runs a command with `cd "${cmf_root}"`, then `cd` into its folder.
-- **No editor commands.** Write "Open `<file>` in your text editor. On line `<n>`, change `<old>` to `<new>`." and then "Save the file, then run the script from `<folder>`:". Do not name an editor or its keys.
-- **Units and dates.** Put a unit after every number, in text, tables, and printed output. Give dates, not day counts.
-- **One name for each thing,** from the manual design's "Names used throughout", in text, captions, and checks.
-- **Titles and questions.** A section title names what the section holds. Each section opens with its question in bold. A question with several parts is a bullet list of complete questions, each ending in "?".
-- **Relations that are easy to confuse** (two quantities, two files) are explained in one short plain paragraph, not a table.
-- **Figure discussions.** Captions follow the caption rule above. After the figure comes one paragraph that discusses what the run shows hydrologically, built only from the figure's findings in the manual design; it does not describe the panels again. Only the figure the tutorial is about may have two paragraphs. Drop a Learning Check that this discussion already answers.
-- **No comparison with reality** unless the tutorial uses observations; say once, at the start, what the tutorial design says the results cannot show.
-- **Length.** Sentences of about 20 words or fewer, one idea each. A note after an output is one or two sentences.
-
-These guidelines remain under development and should be refined only when experience shows that a rule generalizes beyond one tutorial.
+This file is kept only so that older links still work. Repository-wide rules are in the root [`AGENTS.md`](../AGENTS.md).

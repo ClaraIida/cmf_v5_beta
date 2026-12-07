@@ -2,18 +2,22 @@
 
 This guide is for researchers, students, and contributors developing tutorials with conversational AI and coding agents. The framework's principles are summarized in the [tutorial README](README.md). Human contributors define and review scientific and educational intent; agents help investigate, implement, execute, gather evidence, and prepare manuals.
 
+To build a new tutorial, follow the [Tutorial Development Guide](tutorial_development_guide.md): it turns the workflow below into phases with prompts, and gives the folder layout, the writing style, and the [templates](templates/). This file explains the principles behind it.
+
 ## Documentation architecture
 
 | Document | Scope | Main responsibility |
 | --- | --- | --- |
 | [`tutorial/README.md`](README.md) | Shared | Framework principles, overview, and tutorial index. |
 | This guide | Shared | Human-facing development, review, and improvement workflow. |
+| [`tutorial_development_guide.md`](tutorial_development_guide.md) | Shared | Step-by-step route for a new tutorial: layout, naming, writing style, phases, and prompts. |
+| [`templates/`](templates/) | Shared | The only copy of each template, and the empty tutorial folder. |
 | [`agent_tutorial_development.md`](agent_tutorial_development.md) | Shared | AI instructions for implementing, executing, and verifying tutorials. |
 | [`agent_manual_authoring.md`](agent_manual_authoring.md) | Shared | AI instructions for researching and generating learner manuals. |
-| `<tutorial>/tutorial_design.md` | Tutorial-specific | Experiment, scientific and technical requirements, inputs, expected outputs, acceptance checks, and learning outcomes. |
-| `<tutorial>/design/manual_design.md` | Tutorial-specific | Audience, prior knowledge, educational sequence, useful examples, and section Learning Checks. |
-| `<tutorial>/manual_*.md` | Tutorial-specific | Learner-facing instructions for performing the experiment and checking the intended learning outcomes. |
-| `<tutorial>/design/manual_generation_log.md` | Tutorial-specific, when applicable | Developer-only evidence about the tested revision, environment, commands, results, and limitations. |
+| `<tutorial>/design/tutorialNN_tutorial_design.md` (older: `tutorial_design.md`) | Tutorial-specific | Experiment, scientific and technical requirements, inputs, expected outputs, acceptance checks, and learning outcomes. |
+| `<tutorial>/design/tutorialNN_manual_design.md` (older: `design/manual_design.md`) | Tutorial-specific | Audience, prior knowledge, educational sequence, useful examples, and section Learning Checks. |
+| `<tutorial>/tutorialNN_manual.md` (older: `manual_*.md`) | Tutorial-specific | One manual per tutorial. Learner-facing instructions for performing the experiment and checking the intended learning outcomes. |
+| `<tutorial>/design/records/` (older: `design/manual_generation_log.md`) | Tutorial-specific | Developer-only evidence about the tested revision, environment, commands, results, and limitations. |
 | `tutorial_requirements.csv` | Shared | Evidence-based, one-row-per-tutorial registry of learner activities and design, manual, and package checks. |
 
 Keep experiment-specific scientific and educational decisions in each tutorial's specifications. Shared guides describe reusable procedures and quality expectations, not the details of an individual experiment. Generated manuals explain the workflow to learners; they are not independent scientific authorities.
@@ -67,9 +71,9 @@ Use this sequence as a practical guide. In real projects it is iterative: source
 
 ### Learner activities and distribution checks
 
-Every tutorial must make the learner do meaningful work that develops a reusable CaMa-Flood skill. For each required activity, specify the starting material, the essential artifact intentionally absent at the start, what the learner creates or changes, the transferable skill, and an observable completion criterion. Summarize all of a tutorial's activities in one row of [`tutorial_requirements.csv`](tutorial_requirements.csv). Its educational-design columns describe the intended learning objective, operation, materials, absent and generated artifacts, skill, and expected result; its R1–R8 columns assess the shared requirements; and its three document/package check columns summarize evidence and remaining issues. Use `PASS`, `PARTIAL`, `FAIL`, or `NOT_REVIEWED` for each compliance status. Notes must distinguish explicit design from gaps and cite the relevant files.
+Every tutorial must make the learner do meaningful work that develops a reusable CaMa-Flood skill. For each required activity, specify the starting material, the essential artifact intentionally absent at the start, what the learner creates or changes, the transferable skill, and an observable completion criterion. Summarize all of a tutorial's activities in one row of [`tutorial_requirements.csv`](tutorial_requirements.csv). Its educational-design columns describe the intended learning objective, operation, materials, absent and generated artifacts, skill, and expected result; its R1–R9 columns assess the shared requirements; and its three document/package check columns summarize evidence and remaining issues. Use `PASS`, `PARTIAL`, `FAIL`, or `NOT_REVIEWED` for each compliance status. Notes must distinguish explicit design from gaps and cite the relevant files.
 
-Keep complete working solutions and developer reset/evidence materials under the tutorial's `design/` directory. `design/` stays in GitHub for maintainers but is excluded from the learner package. Put approved reference images in `sample_figure/`; reserve `figure/` for files learners generate and keep it free of pre-generated results in the package. Do not package completed modified datasets, alternative experiment scripts, or generated model outputs that would bypass the intended activity.
+Keep complete working solutions and developer reset/evidence materials under the tutorial's `design/` directory. `design/` stays in GitHub for maintainers but is excluded from the learner package. Put approved reference images in `appendices/reference_figures/` (`sample_figure/` in older tutorials); reserve `out/figures/` (`figure/` in older tutorials) for files learners generate and keep it free of pre-generated results in the package. Do not package completed modified datasets, alternative experiment scripts, or generated model outputs that would bypass the intended activity.
 
 Use three review gates:
 

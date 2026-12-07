@@ -5,10 +5,11 @@ approval, branch, data, research, and publication requirements. Use the
 [development rules index](../docs/development_rules_index.md) to find guidance
 for work that spans components.
 
-For tutorial implementation, read
-[`agent_tutorial_development.md`](agent_tutorial_development.md) and the target
-tutorial's design specification. For learner-facing manuals, also read
-[`agent_manual_authoring.md`](agent_manual_authoring.md). The human workflow is
+For any tutorial work, read
+[`tutorial_development_guide.md`](tutorial_development_guide.md) and the target
+tutorial's designs. The guide now holds the rules that were in
+`agent_tutorial_development.md` and `agent_manual_authoring.md`; those files
+only point to it. The older human workflow is
 [`how_to_develop_tutorials.md`](how_to_develop_tutorials.md).
 
 For tutorial figures, consult the Visualization Gallery and catalog for
@@ -28,13 +29,24 @@ tutorial is in. Do not break these rules:
   that folder.
 - Learner scripts sit at the top of the tutorial folder with `s01_`, `a01_`, or
   `v01_` prefixes. Solutions and the reset script go in `design/reference/`.
-- Scripts read shared data from `map/` and `inp/` without changing it, read
-  tutorial inputs from `input/`, and write only to `out/`. The one exception
-  is a tutorial that teaches a maintained map tool which writes into `map/`
-  (for example, an input matrix for a new runoff dataset). Its design must
-  name the new files, and existing files in `map/` are never changed.
-- Files and scripts the learner creates are listed by name in the tutorial's
-  `.gitignore`.
+- Scripts read shared data from `map/` and `inp/`, read tutorial inputs from
+  `input/`, and write to `out/` by default. Writing outside the tutorial
+  folder is allowed only where the tutorial design names the files and gives
+  the reason. See "Where scripts write" in Section 2 of the guide. Agents
+  never edit `map/`, `inp/`, or `src_main/` themselves.
+- Files and scripts the learner creates are listed in the tutorial's
+  `.gitignore` by their path, starting with `/`, so that answers with the same
+  name in `design/reference/` stay in Git.
+- A tutorial has one manual, `tutorialNN_manual.md`. A tutorial too long for
+  one manual becomes two tutorials, each with its own row in
+  `tutorial_requirements.csv`.
+- Agents follow Section 4 "Working with the agent" of the guide in every
+  phase: one step at a time, stop at every researcher step, run and verify the
+  workflow from a clean start with its output saved as evidence, and never
+  change `tutorial_requirements.csv`.
+- Manuals follow Section 5 "Writing style" of the guide. Scripts, runs, and
+  the facts in a manual follow Section 6 "Scripts, runs, and evidence".
+  Templates are only in `templates/`; copy them from there.
 - Records go in `design/records/` as `tutorialNN_<number>_<kind>_<topic>.md`,
   are never rewritten, and are listed in `design/records/README.md`.
 - Nothing about a specific tutorial is ever written into the guide.

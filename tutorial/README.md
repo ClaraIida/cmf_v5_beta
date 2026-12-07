@@ -100,7 +100,7 @@ fully validated Tutorial03 package.
 | This `README.md` | Framework principles, overview, and tutorial index. |
 | [`tutorial_development_guide.md`](tutorial_development_guide.md) | Step-by-step route for developing a new tutorial: folder layout, naming rules, phases, prompts, and templates. |
 | [`how_to_develop_tutorials.md`](how_to_develop_tutorials.md) | Human-facing development and review workflow. |
-| [`agent_tutorial_development.md`](agent_tutorial_development.md), [`agent_manual_authoring.md`](agent_manual_authoring.md) | Reusable AI instructions for executable tutorials and learner manuals. |
+| [`agent_tutorial_development.md`](agent_tutorial_development.md), [`agent_manual_authoring.md`](agent_manual_authoring.md) | Merged into the Tutorial Development Guide (Sections 4–6); kept only as pointers so that older links still work. |
 | [`glossary.md`](glossary.md) | Plain-language glossary of terms shared by all tutorial manuals. |
 | `<tutorial>/tutorial_design.md`, `<tutorial>/design/manual_design.md` | Tutorial-specific experiment and educational design, including required learner actions and completion criteria. |
 | `<tutorial>/manual_*.md` | Learner-facing guide to performing the experiment and checking its learning goals. |
@@ -112,7 +112,7 @@ The registry columns group as follows:
 | --- | --- |
 | `tutorial_id`, `tutorial_directory`, `tutorial_title`, `development_status` | Identify the tutorial and summarize its current maturity. |
 | `learning_objective`, `required_learner_action`, `provided_starting_material`, `intentionally_missing_artifact`, `learner_generated_artifact`, `transferable_skill`, `expected_result` | Describe the intended educational design: what learners do, what is present or absent, what they create, and what they should be able to reuse and observe. |
-| `R1_learning_objective` through `R8_learner_reproduction` | Assess each shared educational requirement using evidence from the current files and workflow. |
+| `R1_learning_objective` through `R9_visualization_data_saved` | Assess each shared educational requirement using evidence from the current files and workflow. |
 | `tutorial_design_check`, `manual_design_check`, `package_check`, `remaining_issues` | Summarize whether each specification explains the required work and whether the available learner materials support it; list gaps explicitly. |
 
 Compliance values are `PASS`, `PARTIAL`, `FAIL`, or `NOT_REVIEWED`. Use `NOT_REVIEWED` when the relevant evidence has not been inspected; do not mark a package check `PASS` because a package is only planned. The educational-design fields record intended outcomes, while compliance cells record the evidence-supported current state.

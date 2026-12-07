@@ -3,6 +3,7 @@
 out/**
 !out/README.md
 
-# Files the learner creates: list each one by name.
-# input/<type>/<file_the_learner_creates>
-# <script_the_learner_creates>.sh
+# Files the learner creates: list each one by its path, starting with / so that
+# an answer with the same name in design/reference/ is still tracked.
+# /input/<type>/<file_the_learner_creates>
+# /<script_the_learner_creates>.sh

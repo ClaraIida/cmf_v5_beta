@@ -13,5 +13,5 @@
 
 ## Rules for this folder
 
-- Records are `tutorialNN_<number>_<kind>_<topic>.md`; `<kind>` is `chat`, `prompt`, `report`, `decision`, or `evidence`.
+- Records are `tutorialNN_<number>_<kind>_<topic>.md`; `<number>` is the next free number in the index above, and `<kind>` is `chat`, `prompt`, `report`, `decision`, or `evidence`.
 - A record is never rewritten; add a new one, and add one line for it to the index above.

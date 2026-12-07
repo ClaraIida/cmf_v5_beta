@@ -24,7 +24,7 @@ These are in `appendices/`.
 
 Technical terms are explained in the [shared glossary](../glossary.md).
 
-<One or two sentences from Section 6 of the tutorial design: what these results can and cannot show.>
+All results are **simulated**. <One sentence from Section 6 of the tutorial design: what these results can and cannot show.>
 
 In expected output, `...` marks lines left out or parts that differ on your computer, such as paths, user names, and times.
 
@@ -38,7 +38,9 @@ At the repository root, set `cmf_root`:
 ```bash
 pwd
 cmf_root="$(pwd)"
+source .venv/bin/activate
 ```
+<!-- Keep the last line only if the tutorial runs Python scripts. -->
 
 `cmf_root` exists only in this terminal; set it again in a new one.
 
@@ -54,9 +56,26 @@ cmf_root="$(pwd)"
 
 <Only the idea learners need for this step, hydrology first; one short paragraph.>
 
+<One sentence: what the diagram shows and why it is needed.>
+
+<img src="appendices/reference_figures/tutorialNN_diagram<number>_<topic>.svg" width="600" alt="<what the diagram shows>">
+
+<!-- Only where Section 5 of the manual design plans a diagram for this section. -->
+
 **Step 1 — <verb> <object>**
 
-Open `<file>` in your text editor. On line <n>, change `<old>` to `<new>`.
+Open `<file>`, in the TutorialNN folder, in your text editor. On line <n>, change `<old>` to `<new>`.
+
+<!-- Two or more edits: replace the sentence above with a Required: list in script order.
+
+**Required:**
+
+1. Line <n>, <what it is>:
+
+   ```sh
+   <new line>
+   ```
+-->
 
 **Step 2 — run the script**
 
@@ -79,9 +98,7 @@ cd tutorial/tutorialNN_<name_of_activity>
 
 <br>
 
-**Step 3 — read the output**
-
-<What the script did, read from its output, with units.>
+<One or two sentences: what the script did, read from its output, with units.>
 
 **Troubleshooting:** [<problem>](appendices/tutorialNN_troubleshooting.md#<anchor>)
 
@@ -95,13 +112,11 @@ cd tutorial/tutorialNN_<name_of_activity>
 
 <One sentence: why this figure is shown.>
 
-<img src="appendices/reference_figures/tutorialNN_fig<number>_<topic>.png" width="750" alt="Figure <n>: <what it shows>">
+<img src="out/figures/<file>.png" width="750" alt="Figure <n>: <what it shows>">
 
-*Figure <n>. <Every panel, units, colour scale and line colours, period, and place.>*
+*Figure <n>. <Every panel and where it is, variable and units, how the colour scale is set, every line colour and symbol, the date or period, the place in words, which experiment is which, what blank cells are.>*
 
-Your own figure is `out/figures/<file>`; compare it with Figure <n>.
-
-<One paragraph discussing what the run shows hydrologically, built only from this figure's findings.>
+<One paragraph discussing what the run shows hydrologically, as a research paper discusses its figures, built only from this figure's findings. Two paragraphs only for the figure the tutorial is about.>
 
 **Check the numbers — <topic>**
 
@@ -144,10 +159,27 @@ cd tutorial/tutorialNN_<name_of_activity>
 
 - [ ] I can <explain why …, using Figure <n> and <file or value>>.
 
+<!-- Exercise kinds, each a bold label on its own line: Check the result — topic;
+     Find …; Check the numbers — topic; Think about it — topic; Open question — topic.
+     All use the same shape as above; an open question uses "Think about it, then
+     open" as the summary line. Leave out the <br> line when a heading follows. -->
+
 ## <last>. Summary and open questions
 
-- <One line per thing learners did, starting with a verb.>
+**<The summary question?>**
+
+| Output | What <the change> did | Figure |
+| --- | --- | --- |
+| <output> | <what happened to the water, with units> | <n> |
+
+<One sentence answering the opening question.>
 
 Open questions:
 
 - <A complete question?> (Section <n>)
+
+<One sentence of limits, from Section 6 of the tutorial design.>
+
+Further reading: <reference>: <what it explains>.
+
+Back to the [top](#<title-anchor>).

@@ -16,7 +16,7 @@ results.
 
 ## 2. How learners think
 
-<!-- Copied word for word from design/records/tutorialNN_06_chat_how_learners_think.md.
+<!-- Copied word for word from design/records/tutorialNN_<number>_chat_how_learners_think.md.
      Only the researcher changes this section. -->
 
 <researcher's block>
@@ -30,9 +30,11 @@ results.
 ## 4. Section plan
 
 <!-- One block per section, in the order learners do the work.
-     Titles name what the section holds (not "Before you start" or "If …").
-     Every section except the introduction and summary has at least one Learning
-     Check; a section with more than one activity or figure has at least two. -->
+     Write titles, questions, and Learning Checks by Section 5 "Writing style" of
+     the guide. Titles name what the section holds (not "Before you start" or "If …").
+     One to three Learning Checks per section; at least two in a section with a
+     figure or with two or more exercises; none in the introduction, the
+     figure-making section, or the summary. -->
 
 ### Section <n>: <title naming the content>
 

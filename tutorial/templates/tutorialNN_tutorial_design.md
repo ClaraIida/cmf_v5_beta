@@ -67,7 +67,7 @@ What the change does in the model: <code location and relation, marked Verified/
 
 ### 3.1 Map
 
-<path, grid, extent, variables used; which files are shared and read-only>
+<path, grid, extent, variables used; which files are shared and read-only, and any shared file the tutorial changes (named in Section 5)>
 
 ### 3.2 Forcing
 
@@ -101,9 +101,9 @@ What the change does in the model: <code location and relation, marked Verified/
 Names fixed for this tutorial:
 
 - Folder: `tutorial/tutorialNN_<name_of_activity>/`
-- Manual: `tutorialNN_manual.md` <or `tutorialNN_manual_part_a.md`, `_part_b.md`, with the split point>
+- Manual: `tutorialNN_manual.md` (one manual; a longer tutorial becomes two tutorials)
 - Scripts: <`s01_…`, `a01_…`, `v01_…`, in run order>
-- Inputs: provided `input/<type>/<file>`; learner-created `input/<type>/<file>` (listed in `.gitignore`)
+- Inputs: provided `input/<type>/<file>`; learner-created `input/<type>/<file>` (listed in `.gitignore` as `/input/<type>/<file>`)
 - Experiments (`PROJ`, also the `out/<runname>/` folder): <names>
 - Derived data: `out/analysis/`; learner figures: `out/figures/`
 
@@ -140,4 +140,4 @@ Follows the learner-package table in the Tutorial Development Guide. Tutorial-sp
 | --- | --- |
 | <file> | <file> |
 
-External changes outside the tutorial folder, if any, and how they are reversed: <none / details>.
+Files written outside `out/` (see the guide's "Where scripts write"): <none / each file, with why: the learner's task in `input/<type>/`; a new file a maintained map tool adds to `map/`; or another outside change, with its reason, how the tutorial's files are told apart, how shared data and other tutorials are protected, and how to reproduce and undo it>.

@@ -35,4 +35,5 @@ This glossary is shared by all tutorials under `tutorial/`. Each term is given i
 | Spin-up | The first part of a run, while the model's rivers fill up from an artificial start |
 | Time step | How far the model moves the water forward in one calculation (`DT`, in seconds); an adaptive time step is shortened when the water moves fast |
 | Upstream area (`uparea`) | The area of all the land upstream of a cell; it adds up as rivers join |
+| Water depth (`rivdph`) | How deep the water stands in a cell's river channel, from the bed up to the water surface; it changes every day, unlike the channel depth |
 | Water-surface elevation (`sfcelv`) | The height of the water surface above sea level; not the same as the water's depth |
