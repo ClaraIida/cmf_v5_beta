@@ -1,0 +1,5 @@
+# Channel cross-sections use H=max(HMIN,HC*Q**HP+HO) and W=max(WMIN,WC*Q**WP+WO), in m.
+HC=0.1    # Depth coefficient [m/(m3/s)^HP].
+HP=0.50   # Depth power-law exponent (dimensionless).
+HO=0.00   # Depth offset [m].
+HMIN=1.0  # Minimum channel depth [m].

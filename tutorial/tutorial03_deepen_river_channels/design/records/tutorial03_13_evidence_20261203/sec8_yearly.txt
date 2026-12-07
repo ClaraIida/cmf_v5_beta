@@ -1,0 +1,4 @@
+Vientiane: water depth +0.09 m, water surface -2.91 m (yearly mean change)
+Phnom Penh: water depth +2.43 m, water surface -0.57 m (yearly mean change)
+Can Tho: water depth +2.74 m, water surface -0.26 m (yearly mean change)
+Phnom Penh, flood day: water depth 19.95 m -> 22.33 m, water surface 12.50 m -> 11.88 m

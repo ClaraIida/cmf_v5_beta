@@ -1,0 +1,9 @@
+# Everything scripts write goes in out/; keep only its README.
+!out/
+out/**
+!out/README.md
+
+# Files the learner creates: list each one by name, starting with / so a
+# solution with the same name in design/reference/ is still tracked.
+/input/map/rivhgt_deep.nc
+/s03_run_deep_channel.sh

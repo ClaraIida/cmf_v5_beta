@@ -1,0 +1,1 @@
+ValueError: Edit RIVHGT_INCREMENT_M to 3.0 before creating the approved +3 m map.

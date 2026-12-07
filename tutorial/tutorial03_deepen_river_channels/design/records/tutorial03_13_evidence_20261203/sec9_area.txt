@@ -1,0 +1,2 @@
+Flood day: Control 38149 km2, Deep Channel 34383 km2
+Monthly mean change (km2): Jan -2, Feb -14, Mar -12, Apr -13, May -29, Jun -824, Jul -3761, Aug -4379, Sep -4139, Oct -5636, Nov -8192, Dec -7090

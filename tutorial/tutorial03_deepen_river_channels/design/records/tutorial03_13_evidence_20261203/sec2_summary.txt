@@ -1,0 +1,3 @@
+River cells: 6566
+Channel depth: min 1.00 m, median 1.00 m, max 10.85 m
+Cells at the 1 m minimum: 77%

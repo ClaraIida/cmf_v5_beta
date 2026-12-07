@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <title>Channel cross-section in Control and Deep Channel</title>
+  <rect width="760" height="360" fill="#ffffff"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+  </defs>
+
+  <!-- Control -->
+  <text x="190" y="28" text-anchor="middle" font-size="15" font-weight="bold">Control</text>
+  <path d="M30,250 L330,250" stroke="#ccc" stroke-dasharray="4 4"/>
+  <rect x="110" y="180" width="140" height="70" fill="#9ecae1" opacity="0.85"/>
+  <path d="M30,120 L110,120 L110,250 L250,250 L250,120 L350,120" fill="none" stroke="#6b4f2a" stroke-width="3" stroke-linejoin="round"/>
+  <line x1="104" y1="180" x2="256" y2="180" stroke="#08519c" stroke-width="2.5"/>
+  <line x1="80" y1="122" x2="80" y2="248" stroke="#333" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="74" y="190" text-anchor="end">channel</text>
+  <text x="74" y="206" text-anchor="end">depth</text>
+  <text x="74" y="222" text-anchor="end" font-style="italic">rivhgt</text>
+  <line x1="270" y1="182" x2="270" y2="248" stroke="#08519c" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="278" y="208">water depth</text>
+  <text x="278" y="224" font-style="italic">rivdph</text>
+  <text x="180" y="173" text-anchor="middle" fill="#08519c">water surface (sfcelv)</text>
+  <text x="40" y="112">bank top (elevtn)</text>
+  <text x="180" y="268" text-anchor="middle">bed = elevtn − rivhgt</text>
+
+  <!-- Deep Channel -->
+  <text x="570" y="28" text-anchor="middle" font-size="15" font-weight="bold">Deep Channel</text>
+  <path d="M410,250 L730,250" stroke="#ccc" stroke-dasharray="4 4"/>
+  <rect x="490" y="200" width="140" height="110" fill="#9ecae1" opacity="0.85"/>
+  <path d="M410,120 L490,120 L490,310 L630,310 L630,120 L730,120" fill="none" stroke="#6b4f2a" stroke-width="3" stroke-linejoin="round"/>
+  <line x1="484" y1="200" x2="636" y2="200" stroke="#08519c" stroke-width="2.5"/>
+  <line x1="484" y1="180" x2="636" y2="180" stroke="#08519c" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="560" y="173" text-anchor="middle" fill="#08519c">Control's water surface</text>
+  <line x1="660" y1="252" x2="660" y2="308" stroke="#c0392b" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="668" y="276" fill="#c0392b">bed 3 m</text>
+  <text x="668" y="292" fill="#c0392b">lower</text>
+  <line x1="460" y1="202" x2="460" y2="308" stroke="#08519c" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="452" y="250" text-anchor="end">water</text>
+  <text x="452" y="266" text-anchor="end">depth</text>
+  <text x="452" y="282" text-anchor="end">greater</text>
+  <text x="560" y="328" text-anchor="middle">bed = elevtn − (rivhgt + 3 m)</text>
+
+  <text x="380" y="352" text-anchor="middle" font-size="12" fill="#444">Surface change = water-depth change − 3 m. Here the water is 2 m deeper, so the surface is 1 m lower. Not to scale.</text>
+</svg>
