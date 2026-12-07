@@ -1,0 +1,8 @@
+# Everything scripts write goes in out/; keep only its README.
+!out/
+out/**
+!out/README.md
+
+# Files the learner creates: list each one by name.
+# input/<type>/<file_the_learner_creates>
+# <script_the_learner_creates>.sh

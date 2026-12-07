@@ -53,9 +53,13 @@ one tutorial per row.
 The [development and distribution design](../docs/development_and_distribution_design.md) separates the GitHub developer environment, Package Additional Data and generated user package. The learner-file selections below are an educational package profile, not instructions to remove developer references or research history from Git. V5 package assembly is still planned.
 
 Keep complete runnable reference solutions and developer records in each
-tutorial's `design/` directory. Keep figures used as examples under
-`sample_figure/`; reserve `figure/` for learner-generated figures and leave it
-without generated images in a learner package. A learner package excludes
+tutorial's `design/` directory. Keep approved reference figures in one folder
+and learner-generated figures in another, and leave the learner folder without
+generated images in a learner package. New tutorials use the layout in the
+[Tutorial Development Guide](tutorial_development_guide.md):
+`appendices/reference_figures/` for reference figures and `out/figures/` for
+learner figures. Existing tutorials keep `sample_figure/` and `figure/` until
+they are converted. A learner package excludes
 `design/`, completed solutions, build products, modified inputs, model outputs,
 and other completed learner artifacts. It includes starting materials,
 required shared inputs, manuals, the shared `tutorial/glossary.md`, approved reference figures, and an empty
@@ -76,20 +80,25 @@ repository ZIP as the package.
 
 ## Contributor learning resource
 
-The numbered tutorials teach people how to use CaMa-Flood. [Guide01 —
-Developing Tutorials with Chat AI and Agent AI](guide01_how_to_develop_tutorial/README.md)
-documents the contributor workflow and keeps its numbered development
-history. The actual river-depth sensitivity tutorial is
-[Guide01 Workflow Example](guide01_workflow_example/tutorial_design.md), at
-the same directory level as Tutorial01 and Tutorial02. It demonstrates the
-development process but is not, by itself, a separately maintained or fully
-validated Tutorial03 package.
+The numbered tutorials teach people how to use CaMa-Flood. To develop a new
+tutorial, follow the [Tutorial Development Guide](tutorial_development_guide.md):
+it gives the tutorial folder layout, naming rules, the development phases with
+a Chat AI and an agent, and templates for each file.
+
+[Guide01 — Developing Tutorials with Chat AI and Agent AI](guide01_how_to_develop_tutorial/README.md)
+is the earlier worked example of this process. It keeps its numbered
+development history, and its river-depth sensitivity tutorial is in
+[Guide01 Workflow Example](guide01_workflow_example/tutorial_design.md). Read it
+to see how one tutorial was developed; follow the Tutorial Development Guide
+for new work. The Guide01 example is not, by itself, a separately maintained or
+fully validated Tutorial03 package.
 
 ## Documentation Structure and Contributing
 
 | Documents | Responsibility |
 | --- | --- |
 | This `README.md` | Framework principles, overview, and tutorial index. |
+| [`tutorial_development_guide.md`](tutorial_development_guide.md) | Step-by-step route for developing a new tutorial: folder layout, naming rules, phases, prompts, and templates. |
 | [`how_to_develop_tutorials.md`](how_to_develop_tutorials.md) | Human-facing development and review workflow. |
 | [`agent_tutorial_development.md`](agent_tutorial_development.md), [`agent_manual_authoring.md`](agent_manual_authoring.md) | Reusable AI instructions for executable tutorials and learner manuals. |
 | [`glossary.md`](glossary.md) | Plain-language glossary of terms shared by all tutorial manuals. |
@@ -111,9 +120,9 @@ Compliance values are `PASS`, `PARTIAL`, `FAIL`, or `NOT_REVIEWED`. Use `NOT_REV
 Review the registry when a tutorial is proposed, when Tutorial Design or Manual Design is completed or revised, when implementation or learner-package contents change, and before a tutorial is marked ready to distribute. The registry is a lightweight design review tool, not a replacement for each tutorial's specification and not an automated updater target.
 | [`tutorial_requirements.csv`](tutorial_requirements.csv) | One-row-per-tutorial audit of educational design and specification/package requirements. |
 | `<tutorial>/design/` | Developer-only reference solutions, reset tools, evidence, and design history; excluded from learner packages. |
-| `<tutorial>/sample_figure/`, `<tutorial>/figure/` | Packaged reference figures and learner-generated figures, respectively. |
+| `<tutorial>/appendices/reference_figures/`, `<tutorial>/out/figures/` | Packaged reference figures and learner-generated figures, respectively, in new tutorials. Existing tutorials use `sample_figure/` and `figure/` until they are converted. |
 
-Start with [How to develop tutorials](how_to_develop_tutorials.md) to contribute. Tutorial01 is a beginner example; Tutorial02 demonstrates a more advanced scientific comparison. Keep their specific scientific and educational decisions in their own specifications.
+To contribute a new tutorial, follow the [Tutorial Development Guide](tutorial_development_guide.md); [How to develop tutorials](how_to_develop_tutorials.md) explains the principles behind it. Tutorial01 is a beginner example; Tutorial02 demonstrates a more advanced scientific comparison. Keep their specific scientific and educational decisions in their own specifications.
 
 ## Tutorial02 visualization setup
 

@@ -1,0 +1,143 @@
+# TutorialNN: <Title — what learners do, as a verb phrase>
+
+**Status:** <draft | checked against repository | approved for implementation>, <YYYY-MM-DD>, <who approved>
+<!-- One line only. History goes in design/records/. This file lives at design/tutorialNN_tutorial_design.md. -->
+
+<One paragraph: what learners do, what is run, and what is compared. Say whether
+this is a model sensitivity experiment, a workflow demonstration, or an
+evaluation against observations.>
+
+## 0. Starting state and prerequisites
+
+What must exist before a learner starts. Name files and environments, not
+earlier tutorials; link an earlier tutorial only as one way to get them.
+
+| Requirement | How to check it | Where it comes from |
+| --- | --- | --- |
+| <model executable built with <options>> | <command and expected result> | <link> |
+| <Python environment with <packages>> | <command> | <link> |
+| <shared input data> | <path> | <repository / package additional data> |
+
+## 1. Purpose and learning outcomes
+
+By the end, learners should be able to:
+
+1. <Observable outcome: "create…", "explain why… using…", "compare…">
+2. <…>
+<!-- Aim for 3–6. Each must be supported by an activity in 1.1 and checkable. -->
+
+| Outcome | Learner activity (1.1) | How the learner checks it |
+| --- | --- | --- |
+| 1 | <activity> | <observable check: a file, a diff, a value, a figure feature, an answer they can compare> |
+
+### 1.1 Required learner activities
+
+| | Activity 1 | Activity 2 |
+| --- | --- | --- |
+| Starting material (present at start) | <file and its starting state> | |
+| Intentionally absent artifact | <file the learner must create> | |
+| What the learner does | <edit / copy / write / choose> | |
+| Transferable skill | <what they can reuse in their own work> | |
+| Completion check | <what they observe that shows it worked> | |
+
+Complete reference solutions are kept in `design/reference/` and excluded from the learner package.
+
+### 1.2 Questions the tutorial examines
+
+Expectations to test, written as questions. They are not required results.
+
+- <Does … when …?>
+
+## 2. Experiment design
+
+| Setting | <Experiment A (`PROJ`)> | <Experiment B (`PROJ`)> |
+| --- | --- | --- |
+| <the setting that differs> | <value / file> | <value / file> |
+| <physics / numerics> | <values> | Same |
+| Period and start | <dates; cold start or Restart> | Same |
+| Forcing | <file> | Same |
+| Output | <variables, frequency, format> | Same |
+| Script and output folder | <provided script>, `<out/…>` | <learner-created script>, `<out/…>` |
+
+Reused configuration: <name the existing script or workflow; list only what differs from it>.
+
+What the change does in the model: <code location and relation, marked Verified/Proposed>.
+
+## 3. Domain and input data
+
+### 3.1 Map
+
+<path, grid, extent, variables used; which files are shared and read-only>
+
+### 3.2 Forcing
+
+<path, variable, units, period>
+
+### 3.3 Period and initial state
+
+<dates, spin-up or cold start, Restart handling>
+
+## 4. Outputs and analysis methods
+
+### 4.1 Model output
+
+| Variable | Meaning | Units | Interval mean or snapshot | Time-coordinate convention |
+| --- | --- | --- | --- | --- |
+
+### 4.2 Derived data
+
+<each calculation, its inputs, and where it is saved, so figures can be redrawn without recomputing>
+
+### 4.3 Figures
+
+| Figure | Question it answers | Data it reads | Script |
+| --- | --- | --- | --- |
+
+## 5. Workflow, files, and deliverables
+
+| Step | Script | Reads | Writes | Learner edits? |
+| --- | --- | --- | --- | --- |
+
+Names fixed for this tutorial:
+
+- Folder: `tutorial/tutorialNN_<name_of_activity>/`
+- Manual: `tutorialNN_manual.md` <or `tutorialNN_manual_part_a.md`, `_part_b.md`, with the split point>
+- Scripts: <`s01_…`, `a01_…`, `v01_…`, in run order>
+- Inputs: provided `input/<type>/<file>`; learner-created `input/<type>/<file>` (listed in `.gitignore`)
+- Experiments (`PROJ`, also the `out/<runname>/` folder): <names>
+- Derived data: `out/analysis/`; learner figures: `out/figures/`
+
+## 6. Scope and limits
+
+What these results can and cannot show. For example: one region and period,
+cold start, no observations, provisional sites or regions.
+
+- <limit>
+
+## Appendix A. Verification and open decisions
+
+### A.1 Verification table
+
+| Statement | Evidence (file, function, setting, or run) | Status |
+| --- | --- | --- |
+| <technical statement> | <source> | Verified / Proposed / Researcher decision needed / Blocked |
+
+### A.2 Open decisions
+
+| # | Decision | Options and trade-offs | Blocks implementation? | Evidence that will settle it | Decided (date, choice) |
+| --- | --- | --- | --- | --- | --- |
+
+### A.3 Execution evidence
+
+Link the run report and evidence records instead of copying their numbers here:
+<`records/tutorialNN_<number>_report_<topic>.md`>, <`records/tutorialNN_<number>_evidence_<YYYYMMDD>/`>.
+
+## Appendix B. Learner package
+
+Follows the learner-package table in the Tutorial Development Guide. Tutorial-specific entries:
+
+| Included (provided files in `input/`) | Excluded (learner-created files in `input/`) |
+| --- | --- |
+| <file> | <file> |
+
+External changes outside the tutorial folder, if any, and how they are reversed: <none / details>.
