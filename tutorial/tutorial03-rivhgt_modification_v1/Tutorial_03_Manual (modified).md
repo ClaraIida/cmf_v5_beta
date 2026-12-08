@@ -77,7 +77,7 @@ Section 14 answers this.
 
 The channel depth (`rivhgt`, "river height") is the height from the bed to the bank top: bank top − bed = `rivhgt`. So the model puts the bed at `elevtn − rivhgt`, where `elevtn` is the bank-top height. The channel depth is stored in the map and never changes during a run. The sketch shows one channel in each experiment:
 
-<img src="explanation_figure/channel_cross_section.svg" width="640" alt="Sketch of a river channel in Control and Deep Channel: the bank top, the channel bed, the water depth, and the water surface; in Deep Channel the bed is 3 m lower">
+<img src="sample_figure/channel_cross_section.svg" width="640" alt="Sketch of a river channel in Control and Deep Channel: the bank top, the channel bed, the water depth, and the water surface; in Deep Channel the bed is 3 m lower">
 
 ### 2.1 How the map tools set the depth
 

@@ -139,14 +139,15 @@ Section 5 of the tutorial design names every file written outside `out/`. Nothin
 
 ### The learner's files
 
-A file the learner creates, or that a script makes from the learner's edit, is the learner's answer: it is not in Git or in the learner package. List each one in `.gitignore` by its path from the tutorial folder, starting with `/`:
+A file the learner creates, or that a script makes from the learner's edit, is the learner's answer: it is not in Git or in the learner package. Its complete solution in `design/reference/` is an answer too, and is not in Git either: it stays on the developer's computer. List each in `.gitignore` by its path from the tutorial folder, starting with `/`:
 
 ```text
 /input/map/<file_the_learner_creates>
 /<script_the_learner_creates>.sh
+/design/reference/<solution_file>
 ```
 
-The `/` matters. Without it, Git ignores every file with that name in the tutorial, including the answer copy in `design/reference/`, which must stay in Git.
+The reset script and the README in `design/reference/` stay in Git. Keep a backup of the solution files outside the repository, because Git does not hold them.
 
 ### What goes in `out/`
 
@@ -1321,7 +1322,7 @@ Ask the agent to check the row as in [1.5](#15-check-the-registry-row), now agai
 
 - [ ] Learner scripts are at the top level with step prefixes; solutions and `tutorialNN_reset.sh` are in `design/reference/`.
 - [ ] Each edit-required script stops with a clear message until the edit is made.
-- [ ] Every learner-created file is listed in `.gitignore` by its path, starting with `/`, and its answer copy in `design/reference/` is still tracked.
+- [ ] Every learner-created file and every solution file in `design/reference/` is listed in `.gitignore` by its path, starting with `/`; only the reset script and the README of `design/reference/` are tracked.
 - [ ] The agent ran the whole workflow from a clean start, and its logs are in an evidence folder with a README.
 - [ ] Every output in Section 5 of the tutorial design exists, and every figure's data is saved in `out/analysis/`.
 - [ ] Nothing was written outside the places Section 5 lists.
@@ -1768,7 +1769,7 @@ Record that the tutorial is ready to share, the date, the package check result, 
 | Problem | What to do |
 | --- | --- |
 | A learner-created file is tracked in Git | Add it to `.gitignore` by its path, starting with `/`, and remove it from Git, keeping your local copy |
-| An answer in `design/reference/` is not in Git | A `.gitignore` line without a leading `/` matches it too; add the `/` |
+| A solution file in `design/reference/` is tracked in Git | List it in `.gitignore` by its path, starting with `/`, and remove it from Git with `git rm --cached`, keeping your local copy |
 | The manual uses a file that only exists in `design/` | Provide a starting version outside `design/`, or change the manual |
 | The copy works only because of something on your computer | Add it to Section 0 of the tutorial design and the manual's set-up section |
 | A package check is marked `PASS` | Set it to `PARTIAL` until a tutorial package assembler exists |

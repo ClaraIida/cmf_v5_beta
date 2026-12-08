@@ -170,7 +170,7 @@ One short paragraph, no table:
   (Control).**"), then one line that applies to all. Explain what confuses
   someone who expects rivers drawn as lines: every land cell has a river
   channel, colours stop at the end of the scale, what blank cells are.
-- **Teaching diagrams.** A hand-made SVG in `explanation_figure/`, named by
+- **Teaching diagrams.** A hand-made SVG in `sample_figure/`, named by
   its topic, shows one idea in the same symbols as the figure it explains, with
   a sentence before it. It shows no model results.
 - **Recalling an earlier figure** is better than drawing a new one when
@@ -517,7 +517,7 @@ depth.
 
 ### Diagrams and recalled figures
 
-- `explanation_figure/channel_cross_section.svg`: one channel in Control and
+- `sample_figure/channel_cross_section.svg`: one channel in Control and
   one in Deep Channel, labelling the bank top (`elevtn`), the bed
   (`elevtn − rivhgt`), the water depth (`rivdph`), and the water surface
   (`sfcelv`); the bed is 3 m lower in Deep Channel. Shown in §2; §9 links back.

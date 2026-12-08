@@ -34,9 +34,9 @@ tutorial is in. Do not break these rules:
   folder is allowed only where the tutorial design names the files and gives
   the reason. See "Where scripts write" in Section 2 of the guide. Agents
   never edit `map/`, `inp/`, or `src_main/` themselves.
-- Files and scripts the learner creates are listed in the tutorial's
-  `.gitignore` by their path, starting with `/`, so that answers with the same
-  name in `design/reference/` stay in Git.
+- Files and scripts the learner creates, and their solutions in
+  `design/reference/`, are listed in the tutorial's `.gitignore` by their path,
+  starting with `/`: answers are never in Git. The reset script stays in Git.
 - A tutorial has one manual, `tutorialNN_manual.md`. A tutorial too long for
   one manual becomes two tutorials, each with its own row in
   `tutorial_requirements.csv`.

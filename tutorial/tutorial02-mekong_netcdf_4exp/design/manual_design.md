@@ -171,7 +171,7 @@ One short paragraph, no table:
   (Control).**"), then one line that applies to all. Explain what confuses
   someone who expects rivers drawn as lines: every land cell has a river
   channel, colours stop at the end of the scale, what blank cells are.
-- **Teaching diagrams.** A hand-made SVG in `explanation_figure/`, named by
+- **Teaching diagrams.** A hand-made SVG in `sample_figure/`, named by
   its topic, shows one idea in the same symbols as the figure it explains, with
   a sentence before it. It shows no model results.
 - **Recalling an earlier figure** is better than drawing a new one when
@@ -557,9 +557,9 @@ glossary.
 
 ### Diagrams and figures
 
-- `explanation_figure/downstream_links.svg`: cells, centres, downstream and
+- `sample_figure/downstream_links.svg`: cells, centres, downstream and
   nonlocal links, in Figure 1b's symbols (B §2).
-- `explanation_figure/outlets_bifurcations.svg`: catchments, outlets, main
+- `sample_figure/outlets_bifurcations.svg`: catchments, outlets, main
   channel, channel and overland bifurcations, in Figure 1c's symbols (B §3).
 
 | Figure | File in `figure/` | Script | Section | `width` |

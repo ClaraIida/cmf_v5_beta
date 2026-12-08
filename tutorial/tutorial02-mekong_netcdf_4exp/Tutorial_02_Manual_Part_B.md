@@ -107,7 +107,7 @@ For each cell, `nextxy` records the cell its water flows into next: a **downstre
 
 The diagram below shows these links on a few cells:
 
-<img src="explanation_figure/downstream_links.svg" width="560" alt="Diagram: model cells with their centers, blue downstream links to neighboring cells, all draining toward the main river along the bottom row, and one straight orange nonlocal link that jumps two rows down, passing between the cells it skips">
+<img src="sample_figure/downstream_links.svg" width="560" alt="Diagram: model cells with their centers, blue downstream links to neighboring cells, all draining toward the main river along the bottom row, and one straight orange nonlocal link that jumps two rows down, passing between the cells it skips">
 
 So a river traced through the grid can look broken: a link may jump past neighboring cells, and the real channel may run between cell centers. The map files behind Figure 1 are in [Map files](Tutorial02_Appendices/map_files.md#map-files-behind-figure-1).
 
@@ -155,7 +155,7 @@ Each grid cell represents a **unit catchment**, an area that drains to one **out
 
 The diagram below shows the parts of Figure 1c in a simplified form:
 
-<img src="explanation_figure/outlets_bifurcations.svg" width="600" alt="Diagram: irregular catchments over square cells, pink outlet squares, blue main-channel arrows between outlets, a red channel bifurcation, and a green overland bifurcation">
+<img src="sample_figure/outlets_bifurcations.svg" width="600" alt="Diagram: irregular catchments over square cells, pink outlet squares, blue main-channel arrows between outlets, a red channel bifurcation, and a green overland bifurcation">
 
 Figure 1c shows the same features on the model's river network in the lower Mekong:
 
