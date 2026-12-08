@@ -1,0 +1,10 @@
+Sums of |values| per analysis variable with 8 threads; compare with record 22, 14_rerun_reproduces.log (4 threads):
+three_points.nc outflw 24281754.151455 2000-09-21
+three_points.nc rivdph 23344.982303 2000-09-21
+three_points.nc sfcelv 118337.734498 2000-09-21
+flooded_area.nc flooded_area 9824314.622168 2000-09-21
+flood_day_differences.nc delta_outflw 427861.320328 2000-09-21
+flood_day_differences.nc delta_rivdph 2565.300006 2000-09-21
+flood_day_differences.nc delta_sfcelv 8307.478925 2000-09-21
+flood_day_differences.nc delta_fldfrc 33.728569 2000-09-21
+IDENTICAL to the 4-thread analysis

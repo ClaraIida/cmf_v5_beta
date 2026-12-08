@@ -1,0 +1,27 @@
+# command:
+cd "${cmf_root}"
+cd tutorial/tutorial03_river_depth_sensitivity
+python - <<'PY'
+import xarray as xr
+p = xr.open_dataset("out/analysis/three_points.nc").sel(day="2000-09-21")
+for point in p.point.values:
+    c = p.sel(experiment="control", point=point)
+    d = p.sel(experiment="deep_channel", point=point)
+    print(f"{point}:")
+    print(f"  Water depth:   Control {float(c.rivdph):.2f} m, Deep Channel {float(d.rivdph):.2f} m")
+    print(f"  Water surface: Control {float(c.sfcelv):.2f} m, Deep Channel {float(d.sfcelv):.2f} m")
+    print(f"  Discharge:     Control {float(c.outflw):.0f} m3/s, Deep Channel {float(d.outflw):.0f} m3/s")
+PY
+# output:
+Vientiane:
+  Water depth:   Control 9.85 m, Deep Channel 8.65 m
+  Water surface: Control 161.71 m, Deep Channel 157.51 m
+  Discharge:     Control 11410 m3/s, Deep Channel 9079 m3/s
+Phnom Penh:
+  Water depth:   Control 19.95 m, Deep Channel 22.33 m
+  Water surface: Control 12.50 m, Deep Channel 11.88 m
+  Discharge:     Control 54900 m3/s, Deep Channel 57347 m3/s
+Can Tho:
+  Water depth:   Control 13.12 m, Deep Channel 15.72 m
+  Water surface: Control 2.98 m, Deep Channel 2.58 m
+  Discharge:     Control 20106 m3/s, Deep Channel 26653 m3/s

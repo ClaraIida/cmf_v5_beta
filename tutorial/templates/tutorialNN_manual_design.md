@@ -13,6 +13,8 @@ results.
 - **Who they are:** <e.g. "researchers and students with basic hydrology">
 - **They can already:** <skills and files from Section 0 of the tutorial design>
 - **New to them:** <what this tutorial teaches about CaMa-Flood>
+- **Opening question:** <one or two questions about the central result, asked at the end of Section 1 and answered in the summary>
+- **Research to cite (optional):** <a reference the researcher has checked, and the claim it supports; or none>
 
 ## 2. How learners think
 
@@ -31,20 +33,25 @@ results.
 
 <!-- One block per section, in the order learners do the work.
      Write titles, questions, and Learning Checks by Section 5 "Writing style" of
-     the guide. Titles name what the section holds (not "Before you start" or "If …").
+     the guide. Decide each section's kind first, then title it by its kind
+     ("Titles and layout" in Section 5 of the guide). A file, map, or setting is
+     explained in an earlier section than the one where learners change it.
      One to three Learning Checks per section; at least two in a section with a
      figure or with two or more exercises; none in the introduction, the
      figure-making section, or the summary. -->
 
-### Section <n>: <title naming the content>
+### Section <n>: <title — the learner's action, the idea it explains, or what its figure shows>
 
+- **Kind:** <do / explain / read a figure>
 - **Question:** <the one question this section answers, as learners would ask it>
 - **Learners do:** <commands to run and files to edit, in order, one action per step>
 - **Activity (if any):** <activity from tutorial design 1.1> — starting file `<path>`; edit: <exact change>; completion check: <what learners see>
 - **Ideas explained:** <each idea, where learners first use it; hydrology first, then the variable or file>
 - **Diagram (if any):** <diagram number from Section 5>
 - **Figure (if any):** <figure from tutorial design 4.3> — question it answers: <question>
-- **Findings (researcher, written in Phase 3):** <empty until the runs exist>
+- **Exercises:** <kind — question; the command it uses, if any (run in Step 3.3); where the answer comes from>. At least one per section except the introduction; more only where each adds something (guide Section 5, "Exercises").
+- **Places shown (if any):** <named points or areas, and the map that shows them>
+- **Findings (researcher, written in Phase 3):** <empty until the runs exist; each: the number or feature, and the reason where the model's relations, the run, or basic hydrology support it>
 - **Learning Checks:**
   - <Ask learners to explain why, or to decide something, using a named file, figure, or printed value. A multi-part check is a bullet list of complete questions, each ending in "?".>
 

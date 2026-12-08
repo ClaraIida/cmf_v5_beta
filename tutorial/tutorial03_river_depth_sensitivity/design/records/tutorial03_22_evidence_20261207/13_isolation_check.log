@@ -1,0 +1,15 @@
+$ bash s03_run_deep_channel.sh   (outputs exist, no --force)
+[ERROR] Outputs already exist in /home/clara/v5-tutorial-clara/tutorial/tutorial03_river_depth_sensitivity/out/deep_channel (use --force to replace this experiment's outputs).
+exit status: 1
+$ bash s03_run_deep_channel.sh --force
+
+[STEP 1/1] Running deep_channel with CRIVHGT=/home/clara/v5-tutorial-clara/tutorial/tutorial03_river_depth_sensitivity/input/map/rivhgt_deep.nc
+
+[SUCCESS] deep_channel completed in 88 s; outputs are in /home/clara/v5-tutorial-clara/tutorial/tutorial03_river_depth_sensitivity/out/deep_channel
+exit status: 0
+$ sha256sum -c (Control outputs and the unrelated file, taken before the rerun)
+out/control/o_fldfrc2000.nc: OK
+out/control/o_outflw2000.nc: OK
+out/control/o_rivdph2000.nc: OK
+out/control/o_sfcelv2000.nc: OK
+out/unrelated_check/keep.txt: OK

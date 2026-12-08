@@ -1,6 +1,6 @@
 # `appendices/reference_figures/`
 
-**Purpose:** Every figure the manual shows.
+**Purpose:** Approved answer figures, which the manual mentions once at the start but never shows, and the diagrams the manual shows.
 **Tutorial:** `tutorialNN_<name_of_activity>`
 **In the learner package:** yes
 **Used in:** <manual section(s)>
@@ -13,5 +13,5 @@
 
 ## Rules for this folder
 
-- Answers are `tutorialNN_fig<number>_<topic>`: approved results learners compare with their own `out/figures/`.
+- Answers are `tutorialNN_fig<number>_<topic>`: approved results, for a learner whose own figure in `out/figures/` is missing or looks different. The manual never shows or links them in a section.
 - Diagrams are `tutorialNN_diagram<number>_<topic>`: figures that explain an idea.

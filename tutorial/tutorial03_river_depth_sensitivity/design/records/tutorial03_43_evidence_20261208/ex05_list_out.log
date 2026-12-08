@@ -1,0 +1,9 @@
+# command:
+cd "${cmf_root}"
+cd tutorial/tutorial03_river_depth_sensitivity
+ls -lhF out
+# output:
+total 12K
+-rw-r--r-- 1 clara clara 1.1K Dec  7 16:32 README.md
+drwxr-xr-x 2 clara clara 4.0K Dec  8 11:40 control/
+drwxr-xr-x 2 clara clara 4.0K Dec  8 11:43 deep_channel/

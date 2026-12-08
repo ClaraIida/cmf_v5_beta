@@ -1,0 +1,12 @@
+[SUCCESS] Both experiments read: 366 daily records each for 2000.
+[POINT] Vientiane: model cell 102.625°E, 17.875°N (6.1 km away)
+[POINT] Phnom Penh: model cell 104.875°E, 11.625°N (9.4 km away)
+[POINT] Can Tho: model cell 105.875°E, 10.125°N (11.3 km away)
+[FLOOD DAY] 21 September 2000: the Control water surface at Phnom Penh is highest that day (12.50 m).
+[AREA] Delta study area 104–108°E, 8–13°N: 210 cells
+[SUCCESS] Wrote /home/clara/v5-tutorial-clara/tutorial/tutorial03_river_depth_sensitivity/out/analysis/three_points.nc, flooded_area.nc, and flood_day_differences.nc
+
+real	0m52.708s
+user	0m13.620s
+sys	0m38.993s
+exit status: 0

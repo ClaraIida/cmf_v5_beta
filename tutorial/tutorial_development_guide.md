@@ -73,9 +73,10 @@ tutorial/tutorialNN_<name_of_activity>/
 │   ├── README.md
 │   ├── tutorialNN_troubleshooting.md
 │   ├── tutorialNN_scripts.md              # what each script reads and writes
-│   └── reference_figures/                 # every figure the manual shows
+│   ├── tutorialNN_reference_figures.md    # shows each approved figure with its caption
+│   └── reference_figures/                 # approved answer figures (not shown in the manual) and diagrams
 │       ├── README.md                      # lists which files are answers and which are diagrams
-│       ├── tutorialNN_fig01_<topic>.png   # answers: approved results learners compare with their own
+│       ├── tutorialNN_fig01_<topic>.png   # answers: approved results, not shown in the manual
 │       └── tutorialNN_diagram01_<topic>.svg   # diagrams that explain an idea
 ├── input/                                 # inputs that are not shared repository data
 │   ├── README.md
@@ -153,7 +154,7 @@ The `/` matters. Without it, Git ignores every file with that name in the tutori
 
 - `out/<runname>/` — everything one model run writes: model output, namelists, logs, and restart files. The run script creates it, named after `PROJ`.
 - `out/analysis/` — data the `a01_…` scripts calculate, especially comparisons between runs, saved so figures can be redrawn without recalculating.
-- `out/figures/` — figures the `v01_…` scripts make. Learners compare them with `appendices/reference_figures/`.
+- `out/figures/` — figures the `v01_…` scripts make; the only result figures the manual shows. `appendices/reference_figures/` holds the approved versions, mentioned once at the start of the manual.
 - Other steps get their own folder, for example `out/downscaling/<runname>/`, listed in `out/README.md`.
 - Nothing in `out/` is edited by hand. Deleting `out/` and rerunning the scripts must recreate it.
 - Only `out/README.md` is in Git and in the learner package.
@@ -191,6 +192,12 @@ session (Step 0.4).
 **One step at a time.** The agent works through the guide one step at a time
 and re-reads the step before doing it. It ends every reply with
 "Next: Step <n> — <who acts>", so work can resume in a new session.
+
+**Where the tutorial stands.** The agent shows the researcher which phase the
+tutorial is in: at Step 0.4, when work starts, it shows the seven phases (0 to
+6) with one line each on what happens; at the end of every phase, it updates
+the "Progress" table in `design/README.md` (done, current, or not started, with
+the date and the record that closes the phase) and shows it.
 
 **The researcher's parts.** When a step has a part for the researcher, the
 agent does its own part, then stops. It names the step, what it needs, and the
@@ -258,6 +265,7 @@ This is how every learner manual is written, and how the parts of a manual desig
 - Cut: basic hydrology definitions; how ordinary tools work; code that only shows what the output already shows; reassurance and caveats ("yours should be the same"); restatements; explanations given before the learner acts.
 - Say each thing once, where the learner uses it. Later sections link back. Two exceptions: the commands and file excerpts a learner types for each copy of a repeated task (the task itself is explained once), and statements the tutorial design says to repeat, such as the note that results are simulated.
 - No lead-in that repeats a table, caption, or the answer just above.
+- **No step or exercise that only shows again what the learner has just seen.** Examples to cut: comparing the settings files two scripts write after the scripts themselves were compared; opening a script to find a path it prints when it runs; listing a file that the script's own `[SUCCESS]` line names; a Check the numbers exercise that re-prints numbers the discussion just gave. A step or exercise stays only when it adds something: a calculation, a value or file the text does not give, or the answer to the opening question.
 - Length: sentences of about 20 words or fewer, one idea each. A note after an output: one sentence, two at most. An idea paragraph or an answer: two sentences, three at most. A figure discussion: one paragraph of three to four sentences; two paragraphs only for the figure the tutorial is about.
 - Write it, then cut it again: drop words that add nothing ("in order to", "also", "now", "just"), merge sentences that share a subject, and prefer a short word to a long one. Captions keep every element they must name, in as few words as possible.
 
@@ -271,9 +279,9 @@ This is how every learner manual is written, and how the parts of a manual desig
 - **Units after every number,** in text, tables, arithmetic, and printed output: "<value> km² in one experiment, <value> km² in the other", "<value> m³/s to <value> m³/s", "<value> m − <value> m = <value> m". A unit in a label or header is not enough.
 - **Dates, not day counts.** Where a figure has calendar dates, give dates ("21 September", "4–6 June"), not "355 of 366 days". Every count says what it counts ("170 flooded catchments").
 - **One name per thing,** from the manual design's "Names used throughout". An experiment: its short name first, with the `PROJ` name in brackets at the first mention in each section ("<Short name> (`<proj>`)"), then the short name. An analysis area gets one descriptive name, defined once with its corners and used the same way in text, captions, questions, checks, summary, and appendices. Never "the region".
-- **Source first.** Name the file an excerpt comes from in the sentence before it.
+- **Source first.** Name the file an excerpt comes from in the sentence before it. When the manual explains how the model or a map tool sets a value, show the few lines of the maintained file that set it (for example, a map tool's settings), not only a sentence about it.
 - **No real-world comparisons** unless the tutorial design uses observations. Questions are about the model's choices, never "the real gauge". The manual says near the start that all results are simulated, and what Section 6 of the tutorial design says they cannot show.
-- **Research** is cited in plain words ("research on CaMa-Flood shows…"), with the reference in the summary.
+- **Research** is optional. Cite a paper only when the researcher has checked that it says what the manual credits to it; then cite it in plain words ("research on CaMa-Flood shows…"), with the reference as "Further reading" in the summary. Otherwise the conclusions rest on the run's own numbers, and the manual cites nothing.
 
 ### Explaining two things that are easy to mix up
 
@@ -286,8 +294,8 @@ One short paragraph, no table:
 
 ### Steps and commands
 
-- **The manual starts by setting `cmf_root`** (`pwd`, `cmf_root="$(pwd)"`, and switching on the Python environment where needed), followed by one line: `cmf_root` exists only in this terminal, so set it again in a new one.
-- **Working folder in every section.** The first command block of every section that runs commands starts with `cd "${cmf_root}"`, then a relative `cd` to the folder it needs. Repeat the pair when a command follows one that moved into another folder.
+- **The manual starts by setting `cmf_root`** (`pwd`, `cmf_root="$(pwd)"`) and a second variable for the tutorial folder, `tNN="${cmf_root}/tutorial/tutorialNN_<name_of_activity>"`, and switching on the Python environment where needed, followed by one line: both exist only in this terminal, so set them again in a new one.
+- **Working folder in every command block.** A command block that works in the tutorial folder starts with `cd "${tNN}"`. One that works elsewhere starts with `cd "${cmf_root}"`, then a relative `cd` to the folder it needs.
 - **One action per step,** labelled **Step N — verb phrase**. Say what a script did after it runs, read from its output, not before.
 - **Editing.** "Open `<file>` in your text editor." No editor names, editor commands, or save keys. After the edits: "Save the file." with no reason. Then "Run the script from the TutorialNN folder:".
 - **One edit** is one sentence (line number, old value → new value), then the new line. **Two or more edits** are a numbered **Required:** list in script order, each showing the new line in a code block.
@@ -308,20 +316,32 @@ One short paragraph, no table:
 ### Figures, tables, and diagrams
 
 - **One sentence before** every figure, table, or diagram says what it shows and why it is needed. A heading, caption, or box does not count. Never two figures or diagrams in a row.
-- **The learner's own figures** are shown, from `out/figures/`, as `<img src="out/figures/<file>.png" width="750" alt="…">`. The approved reference figures are in `appendices/reference_figures/`, which the manual's Appendices table links to.
-- **Captions** (italic, starting "*Figure N.*") describe the whole figure: each panel, row, or column and where it is; variable and units; how the colour scale is set (shared, own, capped, percentiles); every line colour and symbol; the date or period; the place in words; which experiment is which; what blank or grey cells are. No map extents in numbers. Check every caption against the image.
+- **The learner's own figures** are shown, from `out/figures/`, as `<img src="out/figures/<file>.png" width="750" alt="…">`. They exist only after the learner runs the plotting command, so a figure appears in the manual only once the learner has made it. After the plotting step, one line tells learners to refresh their Markdown preview so the figures appear.
+- **Reference figures stay out of sight.** The approved answer figures (`tutorialNN_fig…`) in `appendices/reference_figures/` are never shown or linked in a section, an exercise, or a Learning Check. The manual mentions them once, at the start, in the Appendices table, which links to the appendix page `appendices/tutorialNN_reference_figures.md`. That page shows each approved figure with its caption, as the place to look if a figure is missing or looks different. Explanation diagrams (`tutorialNN_diagram…`) are not answers and are shown where they are used.
+- **Captions** (italic, starting "*Figure N.*") open with a short phrase naming the figure, then say only what the figure itself does not show: how the colour scale is set (shared, own, capped, percentiles), what blank or grey cells are, and what an order of rows or panels means (for example, upstream to downstream). Do not repeat what the figure's titles, labels, units, and legend already show. No map extents in numbers. Check every caption against the image.
 - **Discussion after every figure.** Right after the caption, discuss the figure as a research paper discusses its figures: what it shows, with the run's numbers, and the hydrological reason in plain words. Build it only from that figure's findings in the manual design. Do not describe the figure again (the caption does). Remove any exercise or Learning Check the discussion answers.
-- **Only what the run shows.** State a finding the figure or a printed value shows. Give a cause only when the results show it; otherwise give the finding alone. No rough rules of thumb, no claims that cannot be checked from the run, and no sentence that contradicts itself. Check every number and every "because" against the run before writing it.
+- **Explain the hydrology, from what supports it.** State what the figure shows with the run's numbers, then why the water behaves that way in plain words ("discharge grows downstream because each cell carries the water from everything upstream"). Give a "because" only when the model's own relations (for example, water surface = bed + water depth), other outputs of the same run, or basic hydrology the learners know support it; a cause none of these supports becomes an open question. No rough rules of thumb and no sentence that contradicts itself. Check every number and every "because" against the run before writing it.
+- **Numbers that carry meaning.** Where it helps the hydrological reading, turn a change into a ratio or a share ("a 1 m channel made 4 m deep holds four times the water; a 10.85 m channel only about 28 % more").
 - **Panel-by-panel reading** only where the figure itself is hard to read (for example, a map of a model parameter, not of a result): one lead sentence, then one bullet per panel in figure order with a bold label ("**Left map (<experiment>).**"), then one line that applies to all. Explain what confuses someone who expects rivers drawn as lines: every land cell has a river channel, colours stop at the end of the scale, what blank cells are.
-- **Explanation diagrams.** A simple hand-drawn-style SVG, `appendices/reference_figures/tutorialNN_diagram<number>_<topic>.svg`, shows one idea in the same symbols as the figure it explains, with a sentence before it. It shows no model results.
+- **Explanation diagrams.** A simple, plain SVG — straight lines, flat colours, a plain sans-serif font, and no sketch effects or decoration — `appendices/reference_figures/tutorialNN_diagram<number>_<topic>.svg`, shows one idea in the same symbols as the figure it explains, with a sentence before it. It shows no model results.
 - **Recalling an earlier figure** is better than drawing a new one when learners already know it (for example, a location map from an earlier tutorial).
+- **Show where the places are.** When the manual uses named points or analysis areas, show where they are, by recalling an earlier tutorial's location map where one exists, and give each point's model cell and its distance from the named place in a small table.
 - Learners analyse figures; they are not taught to change them.
 
 ### Titles and layout
 
-- Titles say what the section contains, as a verb and its object ("Create the <name> map"). No "If…", "When…", "Before you start", "Getting started", or "Next steps". Titles do not name the figure.
-- Figure sections are about *analysing*: "Analyse the <what>", not "Read Figure 2". Wherever "analyse" is used, say what is analysed.
-- Sections `## N. Title`; subsections `### N.M Title`; `### Learning Check` is not numbered. Under each section heading, the section's question in bold on its own line.
+- **The opening sentence,** right under the manual's title, says in one concise, specific sentence what learners make or change, what is run, and how the results are compared: "In this tutorial you <make or change something specific>, run <what, for which period>, and compare <what> in <how many figures or which outputs>." Name the real thing (the map, the region, the year), not a general topic.
+- **The opening question.** Section 1 ends with one or two questions about the tutorial's central result, to keep in mind while working ("Which output changes the most…?"), and says which section answers them; the summary answers them from the figures. It is a question to carry, not a prediction to make.
+- **Section titles** tell the learner what the section is for. Decide each section's kind first (Template B, Section 4), then title it by its kind:
+  - **Do** — learners act. Title it with the action, as a verb phrase with the specific detail: "Copy and edit the run script", "Run both experiments".
+  - **Explain** — the section teaches an idea. Title it with the idea, not the task: "Turn daily values into a yearly mean", not "Calculate the yearly mean".
+  - **Read a figure** — title it with what the figure shows about the water, without naming the figure: "Follow the water surface along the river", not "Analyse Figure 3". Do not start every figure title with the same verb.
+- A title uses only words the learner already knows. A new term, such as a method name, appears first in the text, where it is explained.
+- One section does one job. Running several scripts that teach nothing new is one section, not one per script.
+- Keep headings few and short: two to five words. Figures that share a topic (the same day, the same variables, or the same learning outcome) share one read-a-figure section; each figure keeps its own sentence before it and its discussion after it. A do section covers one task from its preparation to its result: preparing an experiment's script and running it are one section, not two. Two sections never answer near-identical questions.
+- A file, map, or setting that needs more than a short paragraph is explained in an earlier section than the one where learners change it, ideally the one just before ([Data before settings](#steps-and-commands) covers a short explanation inside a step).
+- No "If…", "When…", "Before you start", "Getting started", or "Next steps". Titles do not name the figure.
+- Sections `## N. Title`; subsections `### N.M Title`; `### Learning Check` is not numbered. Under the heading of an explain section, a figure section, and the summary, the section's question in bold on its own line; a do section has none, because its title already says what learners do.
 - Bullets start with a capital letter.
 - **"By the end" bullets:** one short sentence each, starting with a verb, one thing per bullet, ending with a full stop, no semicolons, in the order learners do them.
 
@@ -333,9 +353,13 @@ One short paragraph, no table:
   - **Check the numbers — topic**: testing a figure against printed values;
   - **Think about it — topic**: a reasoning question that has an answer;
   - **Open question — topic**: a question the tutorial cannot settle.
+- **Each exercise adds something** the text and captions do not already say; an exercise whose answer a caption gives is cut.
+- **How many:** every section that runs commands or explains an idea, and every figure section, has at least one exercise, except the introduction. Add a second only when it adds something different, such as reasoning after a numbers check; never add an exercise to reach a count.
+- **Model-choice questions:** where a section explains a map or a setting, ask about the choice behind it, such as a minimum value or another way to make the same change, and what it means for the results. These teach the model better than recall does.
+- **Exercise commands are evidence too.** Every command in an exercise (Find, Check the numbers) is planned in the manual design and run in Step 3.3, so its output in the answer comes from a recorded run.
 - **Multi-part questions:** a short lead-in ending in a colon, then one bullet per part, each a complete question ending in "?". No bare "Why?" bullets.
 - **Answers:** in the collapsed box, any output first, then one paragraph that starts with the direct answer ("Two:", "No:") and gives the reason in one or two sentences.
-- **Open questions** ask why: why a model choice was made, why a result depends on it, or why a figure cannot settle it. No yes/no questions with an obvious "not necessarily" answer. The answer gives the reasoning and ends by saying what is still open.
+- **Open questions** ask why: why a model choice was made, why a result depends on it, or why a figure cannot settle it. No yes/no questions with an obvious "not necessarily" answer. The answer gives the reasoning and ends with one plain sentence on what the run cannot settle ("This run does not show which branch carries less."), not "…is still open".
 - Questions never ask learners to predict a result, judge accuracy, or compare with real rivers.
 - No question or check frames an expected result as a surprise, or suggests the opposite of it. Learners know hydrology: ask about the part that needs the model, which is the real puzzle in Section 2 of the manual design.
 
@@ -508,8 +532,9 @@ What I have already done:
 Existing tools to reuse: <tool and folder, or "none">.
 
 Start with Step 0.4: tell me the branch, whether there are unsaved changes,
-and the rules that limit you; list the files in tutorial/templates/. Then
-read the tutorial's row and go to Step 1.1.
+and the rules that limit you; list the files in tutorial/templates/; show me
+the seven phases and where we are. Then read the tutorial's row and go to
+Step 1.1.
 ```
 
 **Check the result — the agent's reply**
@@ -605,6 +630,7 @@ Results and figures I want them to see:
 Questions the tutorial should examine (expectations, not guaranteed results):
 - <e.g. "Does X increase when Y changes?">
 
+Research to cite (optional): <a paper you have checked, and what in it the summary may credit to it>
 Constraints: <run time, data that must stay unchanged, data size, tools to reuse>
 Undecided: <anything you have not decided yet>
 
@@ -915,7 +941,12 @@ Development Guide, and the shared manual-authoring rules.
 
 Before drafting anything:
 1. Propose a section list in the order learners do the work (prepare, run,
-   analyse, one section per figure), with the question each section answers.
+   analyse; figures that share a topic share a section), with the question each
+   section answers.
+   Give each section its kind (do, explain, or read a figure) before its
+   title, and title it by Section 5 "Titles and layout" of the guide. A file,
+   map, or setting is explained in an earlier section than the one where
+   learners change it.
 2. For each learner activity in Section 1.1 of the design, say which section
    teaches its starting file, the edit, and the completion check.
 3. List the ideas learners need and where each is first used. Mark any idea
@@ -1038,7 +1069,10 @@ done this task in CaMa-Flood. List:
 - any Learning Check I could answer by recall alone, without using the named
   file, figure, or value;
 - any question that presents a result I would already expect as a surprise;
-- any section that does not serve a learning outcome.
+- any section that does not serve a learning outcome;
+- the section titles read alone, as a list: whether they tell the tutorial in
+  order, whether each is an action, an idea, or what a figure shows, and any
+  title that uses a word not yet explained.
 ```
 
 **Step 2 — decide and record**
@@ -1070,6 +1104,7 @@ Ask the agent to check the row as in [1.5](#15-check-the-registry-row), now agai
 - [ ] `tutorialNN_manual_design.md` follows Template B and has an approval status line.
 - [ ] Section 2 is the researcher's "How learners think" block, unchanged.
 - [ ] Sections follow the order learners do the work, and each has one question.
+- [ ] Read the section titles alone, as a list. They tell the tutorial in order; each is an action, an idea, or what a figure shows; none uses a word not yet explained.
 - [ ] Every learning outcome is linked to a section and a Learning Check.
 - [ ] Every learner activity is taught with its starting file, its edit, and an observable completion check.
 - [ ] Every Learning Check asks learners to explain or decide something using a named file, figure, or printed value.
@@ -1087,6 +1122,8 @@ Ask the agent to check the row as in [1.5](#15-check-the-registry-row), now agai
 | A section explains an idea long before learners use it | Move the explanation to the section where they act on it |
 | The plan describes what the figures will show | Replace with the question each figure answers; findings come from Phase 3 |
 | Section titles describe reading order ("Before you start", "If …") | Name what the section holds |
+| Titles name only the task ("Compare the flooded area") and lose the idea | Title an explain section with its idea ("Turn fraction into area") |
+| Every figure section starts with the same verb | Title each with what its figure shows about the water |
 | The plan needs two manuals | Split the tutorial into two tutorials in Phase 1, each with its own row in `tutorial_requirements.csv` |
 
 ## Phase 3 — Implementation
@@ -1205,6 +1242,8 @@ with the commands in the implementation report, in order:
    bash s01_<name>.sh 2>&1 | tee <evidence folder>/s01_<name>.log
 3. before each learner edit, run the script once and save the message it stops
    with; then make the edit as the tutorial design says, and go on;
+   after each step, also run every exercise command the manual design plans
+   for it (Find, Check the numbers) and save its output;
 4. keep only logs and small printed summaries in the evidence folder; model
    output stays in out/.
 Use a temporary clone if a step deletes files or could overwrite results worth
@@ -1256,7 +1295,7 @@ place. Do not describe or interpret them.
 
 **Step 3 — write the findings**
 
-In `tutorialNN_manual_design.md`, fill in "Findings" for each figure: two to four short statements, each naming the number or the figure feature that shows it. Write only what this run shows; a statement that needs a run you did not do is not a finding.
+In `tutorialNN_manual_design.md`, fill in "Findings" for each figure: two to four short statements, each naming the number or the figure feature that shows it, and, where the model's relations, other outputs of the run, or basic hydrology support it, the reason in plain words. A reason none of these supports goes to an open question. Write only what this run shows; a statement that needs a run you did not do is not a finding.
 
 **Step 4 — approve the reference figures**
 
@@ -1342,8 +1381,9 @@ Task: draft the explanation diagrams for tutorial/tutorialNN_<name_of_activity>/
 Read first: Section 5 of design/tutorialNN_manual_design.md, the sections that
 use each diagram, and Section 2 ("How learners think").
 
-For each diagram in Section 5, draw a simple hand-drawn-style SVG that shows
-only the idea it explains, labelled in plain words with units. Save it as
+For each diagram in Section 5, draw a simple, plain SVG (straight lines, flat
+colours, a plain sans-serif font, no sketch effects) that shows only the idea
+it explains, labelled in plain words with units. Save it as
 appendices/reference_figures/tutorialNN_diagram<number>_<topic>.svg and list it
 in that folder's README as a diagram. Do not write any manual text.
 Reply with each file and, for each, the idea it shows.
@@ -1373,6 +1413,8 @@ Write:
 - tutorialNN_manual.md from Template C, one section per block in Section 4 of
   the manual design, in that order;
 - appendices/tutorialNN_scripts.md: what each script reads and writes;
+- appendices/tutorialNN_reference_figures.md: each approved figure with its
+  caption;
 - appendices/tutorialNN_troubleshooting.md: only problems in the Phase 3 logs;
 - updated README.md files for every folder you change.
 
@@ -1431,7 +1473,7 @@ List, with the section and sentence:
 
 **Step 2 — fix and record**
 
-Decide which points to accept, and ask the agent to make those changes only. Save the review and your choices as `design/records/tutorialNN_<number>_chat_manual_review.md`.
+Decide which points to accept, and ask the agent to make those changes only, updating the manual design block in the same change. Save the review and your choices as `design/records/tutorialNN_<number>_chat_manual_review.md`.
 
 ### 4.3 Follow the manual from a clean start
 
@@ -1453,7 +1495,7 @@ Write down every place you stopped, guessed, or got a different result, with the
 
 **Step 3 — fix and fill the troubleshooting page**
 
-Ask the agent to fix each problem in the manual. For a problem a learner could also meet (an error message, a missed edit, a file that already exists), ask it to add an entry to `appendices/tutorialNN_troubleshooting.md`: the message or symptom, its cause, and the fix. Add only problems someone actually met.
+Ask the agent to fix each problem in the manual, updating the manual design block in the same change. For a problem a learner could also meet (an error message, a missed edit, a file that already exists), ask it to add an entry to `appendices/tutorialNN_troubleshooting.md`: the message or symptom, its cause, and the fix. Add only problems someone actually met.
 
 **Check the result — your test run**
 
@@ -1487,7 +1529,7 @@ Update the row yourself from the agent's list.
 
 - [ ] Every section of the manual matches a block in Section 4 of the manual design, in the same order.
 - [ ] Every command and expected output in the manual came from an evidence file.
-- [ ] Every figure discussion uses only that figure's findings, and every caption describes all its panels.
+- [ ] Every figure discussion uses only that figure's findings, and every caption says only what its figure does not show itself.
 - [ ] The core concept appears word for word as in Section 2 of the manual design.
 - [ ] Every number has a unit, and every time is a date.
 - [ ] Every diagram in Section 5 of the manual design was approved before the manual text that uses it was written.
@@ -1647,6 +1689,8 @@ If the same problem would appear in any tutorial built with this guide, the fix 
 ## Phase 6 — Register and package
 
 In this phase you check that the tutorial is recorded and that a learner who gets only the learner package can finish it. There is no tutorial package assembler yet, so the check uses a temporary copy and stays `PARTIAL` until one exists.
+
+Phase 6 is optional. The researcher may skip it, for example when the tutorial is shared straight from the repository. Then the agent records the decision and ends with one message: "Tutorial NN is ready for learners to use.", followed by what is still uncommitted and anything left open in the records.
 
 By the end of Phase 6 you will have:
 

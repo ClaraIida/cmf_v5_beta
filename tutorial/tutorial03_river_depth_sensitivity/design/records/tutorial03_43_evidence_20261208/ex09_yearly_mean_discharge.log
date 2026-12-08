@@ -1,0 +1,15 @@
+# command:
+cd "${cmf_root}"
+cd tutorial/tutorial03_river_depth_sensitivity
+python - <<'PY'
+import xarray as xr
+q = xr.open_dataset("out/analysis/three_points.nc")["outflw"].mean("day")
+for point in q.point.values:
+    c = float(q.sel(experiment="control", point=point))
+    d = float(q.sel(experiment="deep_channel", point=point))
+    print(f"{point}: yearly mean discharge Control {c:.0f} m3/s, Deep Channel {d:.0f} m3/s ({100 * (d - c) / c:+.0f}%)")
+PY
+# output:
+Vientiane: yearly mean discharge Control 5055 m3/s, Deep Channel 5055 m3/s (+0%)
+Phnom Penh: yearly mean discharge Control 17544 m3/s, Deep Channel 17889 m3/s (+2%)
+Can Tho: yearly mean discharge Control 9265 m3/s, Deep Channel 11534 m3/s (+24%)

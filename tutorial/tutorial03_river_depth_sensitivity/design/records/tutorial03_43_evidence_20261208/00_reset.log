@@ -1,0 +1,7 @@
+$ bash design/reference/tutorial03_reset.sh
+[STEP 1/4] Removing everything in out/ except out/README.md
+[STEP 2/4] Removing the learner's map: input/map/rivhgt_deep.nc
+[STEP 3/4] Removing the learner's run script: s03_run_deep_channel.sh
+[STEP 4/4] Setting RIVHGT_INCREMENT_M back to 0.0 in s01_prepare_map.py
+
+[SUCCESS] Learner starting state restored in /home/clara/v5-tutorial-clara/tutorial/tutorial03_river_depth_sensitivity

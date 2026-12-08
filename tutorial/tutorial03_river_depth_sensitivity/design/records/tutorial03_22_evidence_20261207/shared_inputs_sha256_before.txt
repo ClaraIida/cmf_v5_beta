@@ -1,0 +1,4 @@
+be3f737dff56f3f18d07f880a44c7561827ff7bd4ffad9463fb6e7dea424bb5e  map/mekong_15min/netcdf/rivhgt.nc
+b28081621433c9d28813bac0d1de6e0dadd6896af8215b10622c9ec0837486fa  inp/repo-mek_1deg/runoff2000.nc
+2e677bbd158d1dda6a7a4da67dc4f422c19da079d0c019bdf39c800c09ba138e  map/mekong_15min/netcdf/nextxy_noedge.nc
+f37e8112e423d17131cd5af86d359e2e3c6566b2d1524b380fc787cba5ffd3d6  map/mekong_15min/netcdf/ctmare.nc

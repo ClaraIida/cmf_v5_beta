@@ -1,0 +1,11 @@
+Learner starting state, checked read-only before the run (the reset script could not be run at this point: the permission check gave no verdict):
+$ ls -A out input/map
+input/map:
+README.md
+
+out:
+README.md
+$ ls s03_run_deep_channel.sh
+ls: cannot access 's03_run_deep_channel.sh': No such file or directory
+$ grep -n '^RIVHGT_INCREMENT_M' s01_prepare_map.py
+26:RIVHGT_INCREMENT_M = 0.0

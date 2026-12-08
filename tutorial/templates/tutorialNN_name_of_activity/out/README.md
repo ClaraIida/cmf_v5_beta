@@ -11,7 +11,7 @@
 | --- | --- | --- |
 | `<runname>/` | the run script, one per experiment (`PROJ`) | model output, namelists, logs, restart files |
 | `analysis/` | `a01_…` | calculated data, especially comparisons between runs |
-| `figures/` | `v01_…` | the learner's figures; compare with `appendices/reference_figures/` |
+| `figures/` | `v01_…` | the learner's figures, the only result figures the manual shows |
 
 ## Rules for this folder
 

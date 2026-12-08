@@ -1,0 +1,5 @@
+map/mekong_15min/netcdf/rivhgt.nc: OK
+inp/repo-mek_1deg/runoff2000.nc: OK
+map/mekong_15min/netcdf/nextxy_noedge.nc: OK
+map/mekong_15min/netcdf/ctmare.nc: OK
+(git status of map/ inp/ src_main/ etc/: empty means unchanged)

@@ -1,0 +1,2 @@
+[STEP] Running control with CRIVHGT=/home/clara/v5-tutorial-clara/map/mekong_15min/netcdf/rivhgt.nc
+[SUCCESS] control completed in 43s; outputs are under /home/clara/v5-tutorial-clara/tutorial/tutorial03-rivhgt_modification_v1/out/control

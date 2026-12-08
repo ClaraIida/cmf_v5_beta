@@ -1,0 +1,17 @@
+[MAP] Shared river-depth map: /home/clara/v5-tutorial-clara/map/mekong_15min/netcdf/rivhgt.nc
+[MAP] Variable: rivhgt (river-channel depth), units: m
+[MAP] River cells: 6566 cells; at the 1.0 m minimum: 5031 cells
+[MAP] Median depth: 1.00 m; largest depth: 10.85 m
+[MAP] The five deepest channels:
+[MAP]   106.375°E, 9.625°N: 10.85 m
+[MAP]   106.125°E, 9.875°N: 10.85 m
+[MAP]   105.875°E, 9.875°N: 10.85 m
+[MAP]   105.875°E, 10.125°N: 10.84 m
+[MAP]   105.625°E, 10.125°N: 10.83 m
+
+[SUCCESS] Wrote /home/clara/v5-tutorial-clara/tutorial/tutorial03_river_depth_sensitivity/input/map/rivhgt_deep.nc
+[SUCCESS] Shape=(120, 80); river cells=6566; missing=3034
+[CHECK] Shared map SHA-256 (unchanged): be3f737dff56f3f18d07f880a44c7561827ff7bd4ffad9463fb6e7dea424bb5e
+[CHECK] New map SHA-256: 55cf9a0b8a02fac9aa6f3c80419af9f82fe15113c6438c7e7311a9ef04cd758e
+[CHECK] +3.0 m in every river cell; missing cells, grid, and data type unchanged.
+exit status: 0

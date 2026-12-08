@@ -1,0 +1,20 @@
+# command:
+cd "${cmf_root}"
+cd tutorial/tutorial03_river_depth_sensitivity
+python - <<'PY'
+import xarray as xr
+area = xr.open_dataset("../../map/mekong_15min/netcdf/ctmare.nc")["ctmare"]
+for name, label in (("outflw", "Discharge (mean of all cells)"), ("sfcelv", "Water surface (mean of all cells)")):
+    c = float(xr.open_dataset(f"out/control/o_{name}2000.nc")[name].mean())
+    d = float(xr.open_dataset(f"out/deep_channel/o_{name}2000.nc")[name].mean())
+    unit = "m3/s" if name == "outflw" else "m"
+    share = f" ({100 * (d - c) / c:+.0f}%)" if name == "outflw" else ""
+    print(f"{label}: Control {c:.2f} {unit}, Deep Channel {d:.2f} {unit}, change {d - c:+.2f} {unit}{share}")
+fc = (xr.open_dataset("out/control/o_fldfrc2000.nc")["fldfrc"] * area).sum(["lat", "lon"]).mean() / 1e6
+fd = (xr.open_dataset("out/deep_channel/o_fldfrc2000.nc")["fldfrc"] * area).sum(["lat", "lon"]).mean() / 1e6
+print(f"Flooded area (whole map, mean over 2000): Control {float(fc):.0f} km2, Deep Channel {float(fd):.0f} km2, change {100 * float(fd - fc) / float(fc):+.0f}%")
+PY
+# output:
+Discharge (mean of all cells): Control 493.79 m3/s, Deep Channel 501.55 m3/s, change +7.75 m3/s (+2%)
+Water surface (mean of all cells): Control 565.17 m, Deep Channel 562.79 m, change -2.37 m
+Flooded area (whole map, mean over 2000): Control 37582 km2, Deep Channel 26125 km2, change -30%

@@ -1,0 +1,10 @@
+# command:
+cd "${cmf_root}"
+cd tutorial/tutorial03_river_depth_sensitivity
+grep -n "RIVHGT" s02_run_control.sh
+# output:
+18:# River-channel depth map [m] read by the model (namelist CRIVHGT).
+19:RIVHGT="$CMF_BASE/map/mekong_15min/netcdf/rivhgt.nc"
+50:                "$MAP_NC/rivwth_merit.nc" "$MAP_NC/rivman.nc" "$MAP_NC/bifprm.nc" "$RIVHGT"; do
+114:CRIVHGT = "$RIVHGT"
+150:echo "[STEP 1/1] Running $PROJ with CRIVHGT=$RIVHGT"

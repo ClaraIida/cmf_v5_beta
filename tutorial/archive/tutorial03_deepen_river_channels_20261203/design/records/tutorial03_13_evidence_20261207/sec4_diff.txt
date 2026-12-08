@@ -1,0 +1,6 @@
+19,20c19,20
+< PROJ="control"
+< RIVHGT="$MAP_NC/rivhgt.nc"
+---
+> PROJ="deep_channel"
+> RIVHGT="$SCRIPT_DIR/input/map/rivhgt_deep.nc"

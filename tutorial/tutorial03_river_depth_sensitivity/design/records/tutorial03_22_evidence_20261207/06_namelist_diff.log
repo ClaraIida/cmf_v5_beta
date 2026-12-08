@@ -1,0 +1,29 @@
+$ diff out/control/input_cmf.nam out/deep_channel/input_cmf.nam
+42c42
+< CRIVHGT = "/home/clara/v5-tutorial-clara/map/mekong_15min/netcdf/rivhgt.nc"
+---
+> CRIVHGT = "/home/clara/v5-tutorial-clara/tutorial/tutorial03_river_depth_sensitivity/input/map/rivhgt_deep.nc"
+48c48
+< CRESTDIR = "/home/clara/v5-tutorial-clara/tutorial/tutorial03_river_depth_sensitivity/out/control/"
+---
+> CRESTDIR = "/home/clara/v5-tutorial-clara/tutorial/tutorial03_river_depth_sensitivity/out/deep_channel/"
+68c68
+< COUTDIR = "/home/clara/v5-tutorial-clara/tutorial/tutorial03_river_depth_sensitivity/out/control/"
+---
+> COUTDIR = "/home/clara/v5-tutorial-clara/tutorial/tutorial03_river_depth_sensitivity/out/deep_channel/"
+diff exit status: 1
+$ ls -lhF out/control
+total 110M
+-rwxr-xr-x 1 clara clara 634K Dec  7 16:45 MAIN_cmf*
+-rw-r--r-- 1 clara clara    0 Dec  7 16:45 console_2000.log
+-rw-r--r-- 1 clara clara 2.0K Dec  7 16:45 input_cmf.nam
+-rw-r--r-- 1 clara clara 2.0K Dec  7 16:51 input_cmf_2000.nam
+-rw-r--r-- 1 clara clara  46M Dec  7 16:51 log_CaMa.txt
+-rw-r--r-- 1 clara clara  46M Dec  7 16:51 log_CaMa_2000.txt
+-rw-r--r-- 1 clara clara   94 Dec  7 16:45 mapdata.txt
+-rw-r--r-- 1 clara clara 3.0M Dec  7 16:51 o_fldfrc2000.nc
+-rw-r--r-- 1 clara clara 5.2M Dec  7 16:51 o_outflw2000.nc
+-rw-r--r-- 1 clara clara 5.0M Dec  7 16:51 o_rivdph2000.nc
+-rw-r--r-- 1 clara clara 4.9M Dec  7 16:51 o_sfcelv2000.nc
+-rw-r--r-- 1 clara clara 134K Dec  7 16:51 restart2001010100.nc
+-rw-r--r-- 1 clara clara   36 Dec  7 16:51 run_time_2000.log

@@ -1,0 +1,7 @@
+Files changed anywhere in the repository since the run started (newer than environment.txt), outside tutorial/tutorial03_river_depth_sensitivity/ and .git/:
+(end of list)
+Files the run wrote inside the tutorial folder, outside out/ and design/records/:
+tutorial/tutorial03_river_depth_sensitivity/s01_prepare_map.py
+tutorial/tutorial03_river_depth_sensitivity/s03_run_deep_channel.sh
+tutorial/tutorial03_river_depth_sensitivity/input/map/rivhgt_deep.nc
+(end of list)

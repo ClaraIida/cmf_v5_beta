@@ -1,6 +1,7 @@
 # TutorialNN: <Title, as in the tutorial design>
 
-<One sentence: what learners do, what is run, and what is compared.>
+In this tutorial you <make or change something specific>, run <what, for which period>, and compare <what> in <how many figures or which outputs>.
+<!-- One concise, specific sentence (guide Section 5, "Titles and layout"). -->
 
 By the end of TutorialNN you will be able to:
 
@@ -19,7 +20,8 @@ These are in `appendices/`.
 | Appendix | Read it when you want to know… |
 | --- | --- |
 | [Scripts](appendices/tutorialNN_scripts.md) | which script does each step, and what it reads and writes |
-| [Reference figures](appendices/reference_figures/README.md) | what each figure should look like, to check your own |
+| [Reference figures](appendices/tutorialNN_reference_figures.md) | what a figure should look like, if yours is missing or looks different |
+<!-- The only mention of the reference figures in the manual. Never show or link them in a section. -->
 | [Troubleshooting](appendices/tutorialNN_troubleshooting.md) | what to do if a script stops with a message, or your results look different |
 
 Technical terms are explained in the [shared glossary](../glossary.md).
@@ -33,16 +35,17 @@ In expected output, `...` marks lines left out or parts that differ on your comp
 **<The question this section answers>**
 
 <What learners need before starting, from Section 0 of the tutorial design, with links.>
-At the repository root, set `cmf_root`:
+At the repository root, set `cmf_root` and `tNN`, the tutorial folder:
 
 ```bash
 pwd
 cmf_root="$(pwd)"
+tNN="${cmf_root}/tutorial/tutorialNN_<name_of_activity>"
 source .venv/bin/activate
 ```
 <!-- Keep the last line only if the tutorial runs Python scripts. -->
 
-`cmf_root` exists only in this terminal; set it again in a new one.
+`cmf_root` and `tNN` exist only in this terminal; set them again in a new one.
 
 | Experiment (`PROJ`) | Script | What changes from <the first experiment> |
 | --- | --- | --- |
@@ -52,7 +55,7 @@ source .venv/bin/activate
 
 ## <n>. <Activity section: title naming what it holds>
 
-**<The question this section answers>**
+<!-- A do section has no bold question: its title says what learners do. -->
 
 <Only the idea learners need for this step, hydrology first; one short paragraph.>
 
@@ -82,8 +85,7 @@ Open `<file>`, in the TutorialNN folder, in your text editor. On line <n>, chang
 Save the file, then run the script from the TutorialNN folder:
 
 ```bash
-cd "${cmf_root}"
-cd tutorial/tutorialNN_<name_of_activity>
+cd "${tNN}"
 <command, copied from the run report>
 ```
 
@@ -114,7 +116,7 @@ cd tutorial/tutorialNN_<name_of_activity>
 
 <img src="out/figures/<file>.png" width="750" alt="Figure <n>: <what it shows>">
 
-*Figure <n>. <Every panel and where it is, variable and units, how the colour scale is set, every line colour and symbol, the date or period, the place in words, which experiment is which, what blank cells are.>*
+*Figure <n>. <Short phrase naming the figure.> <Only what the figure does not show itself: how the colour scale is set (shared, own, capped, percentiles), what blank cells are, what the order of rows or panels means.>*
 
 <One paragraph discussing what the run shows hydrologically, as a research paper discusses its figures, built only from this figure's findings. Two paragraphs only for the figure the tutorial is about.>
 
@@ -123,8 +125,7 @@ cd tutorial/tutorialNN_<name_of_activity>
 <One sentence: what the command prints, and from which file in out/analysis/.>
 
 ```bash
-cd "${cmf_root}"
-cd tutorial/tutorialNN_<name_of_activity>
+cd "${tNN}"
 <command, copied from the run report>
 ```
 
@@ -151,7 +152,7 @@ cd tutorial/tutorialNN_<name_of_activity>
 <details>
 <summary>Think about it, then open</summary>
 
-<Why it is open, and what would settle it.>
+<The reasoning, then one plain sentence on what the run cannot settle ("This run does not show …").>
 
 </details>
 
@@ -180,6 +181,7 @@ Open questions:
 
 <One sentence of limits, from Section 6 of the tutorial design.>
 
+<!-- Only if the researcher has checked the paper: -->
 Further reading: <reference>: <what it explains>.
 
 Back to the [top](#<title-anchor>).

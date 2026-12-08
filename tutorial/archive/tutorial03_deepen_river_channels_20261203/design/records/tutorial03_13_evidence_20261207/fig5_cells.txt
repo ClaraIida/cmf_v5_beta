@@ -1,0 +1,5 @@
+River cells: 3453 cells
+Water surface lower by 1 m or more: 2778 cells
+Water surface lower by less than 1 m, or not lower: 675 cells
+Water depth higher by more than 2 m: 675 cells
+Both of the last two: 675 cells

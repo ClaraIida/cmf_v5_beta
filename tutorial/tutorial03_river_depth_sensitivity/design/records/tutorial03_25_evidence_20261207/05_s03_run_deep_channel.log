@@ -1,0 +1,9 @@
+
+[STEP 1/1] Running deep_channel with CRIVHGT=/home/clara/v5-tutorial-clara/tutorial/tutorial03_river_depth_sensitivity/input/map/rivhgt_deep.nc
+
+[SUCCESS] deep_channel completed in 307 s; outputs are in /home/clara/v5-tutorial-clara/tutorial/tutorial03_river_depth_sensitivity/out/deep_channel
+
+real	5m8.762s
+user	36m0.442s
+sys	1m27.136s
+exit status: 0

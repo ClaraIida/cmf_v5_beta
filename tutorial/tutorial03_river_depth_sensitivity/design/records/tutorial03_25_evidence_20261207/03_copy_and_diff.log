@@ -1,0 +1,9 @@
+16c16
+< PROJ="control"
+---
+> PROJ="deep_channel"
+19c19
+< RIVHGT="$CMF_BASE/map/mekong_15min/netcdf/rivhgt.nc"
+---
+> RIVHGT="$SCRIPT_DIR/input/map/rivhgt_deep.nc"
+identical to the reference solution

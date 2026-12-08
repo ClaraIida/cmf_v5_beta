@@ -1,0 +1,14 @@
+# Everything scripts write goes in out/; keep only its README.
+!out/
+out/**
+!out/README.md
+
+# Files the learner creates: listed by path, starting with /.
+/input/map/rivhgt_deep.nc
+/s03_run_deep_channel.sh
+
+
+# Answers to the learner tasks: kept on the developer's computer, not in Git
+# (researcher decision, 2026-12-08).
+/design/reference/s01_prepare_map.py
+/design/reference/s03_run_deep_channel.sh

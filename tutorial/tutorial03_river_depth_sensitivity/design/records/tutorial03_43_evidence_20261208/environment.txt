@@ -1,0 +1,4 @@
+date: 2026-12-08T11:38:43+09:00
+git revision: 1ebc3adda2e644eb2d3b47a26e09ecde3087861b
+34:OMP_NUM_THREADS=4   # OpenMP threads
+finished: 2026-12-08T11:44:47+09:00

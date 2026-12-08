@@ -1,0 +1,5 @@
+[SUCCESS] Wrote /home/clara/v5-tutorial-clara/tutorial/tutorial03-rivhgt_modification_v1/map_modify/rivhgt_deep.nc
+[SUCCESS] Shape=(120, 80); valid=6566; missing=3034
+[CHECK] Source SHA-256: be3f737dff56f3f18d07f880a44c7561827ff7bd4ffad9463fb6e7dea424bb5e
+[CHECK] Output SHA-256: 629d61b7c6a4a30782a24d0bde4742a9fe141327fddb2f47209e21a50198d408
+[CHECK] +3.0 m on valid cells; missing mask, grid, and dtype preserved.

@@ -1,0 +1,27 @@
+Reset tested in a temporary copy of the tutorial folder (/tmp/claude-1000/-home-clara/a09537ec-dc7c-4aaf-a949-470da7ba2732/scratchpad/reset_clone/tutorial03_river_depth_sensitivity), with two unrelated files added: input/unrelated_note.txt and learner_notes.txt.
+$ bash design/reference/tutorial03_reset.sh
+[STEP 1/4] Removing everything in out/ except out/README.md
+[STEP 2/4] Removing the learner's map: input/map/rivhgt_deep.nc
+[STEP 3/4] Removing the learner's run script: s03_run_deep_channel.sh
+[STEP 4/4] Setting RIVHGT_INCREMENT_M back to 0.0 in s01_prepare_map.py
+
+[SUCCESS] Learner starting state restored in /tmp/claude-1000/-home-clara/a09537ec-dc7c-4aaf-a949-470da7ba2732/scratchpad/reset_clone/tutorial03_river_depth_sensitivity
+exit status: 0
+$ ls -A out input input/map
+input:
+README.md
+map
+unrelated_note.txt
+
+input/map:
+README.md
+
+out:
+README.md
+$ ls s03_run_deep_channel.sh learner_notes.txt
+ls: cannot access 's03_run_deep_channel.sh': No such file or directory
+learner_notes.txt
+$ grep -n ^RIVHGT_INCREMENT_M s01_prepare_map.py
+26:RIVHGT_INCREMENT_M = 0.0
+$ ls design/reference design/provided/scripts | wc -l
+14

@@ -1,0 +1,9 @@
+
+[STEP 1/1] Running control with CRIVHGT=/home/clara/v5-tutorial-clara/map/mekong_15min/netcdf/rivhgt.nc
+
+[SUCCESS] control completed in 449 s; outputs are in /home/clara/v5-tutorial-clara/tutorial/tutorial03_river_depth_sensitivity/out/control
+
+real	7m31.375s
+user	50m58.124s
+sys	2m19.618s
+exit status: 0

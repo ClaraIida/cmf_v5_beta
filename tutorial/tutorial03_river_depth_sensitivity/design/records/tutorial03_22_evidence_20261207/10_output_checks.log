@@ -1,0 +1,13 @@
+out/control/o_outflw2000.nc: dims=('time', 'lat', 'lon') shape=(366, 120, 80) units=m3/s time units='seconds since 2000-01-01 00:00' first=2000-01-02 00:00:00 last=2001-01-01 00:00:00 n=366 cells with values at t0=3453 missing_value=1.0000000200408773e+20
+out/control/o_rivdph2000.nc: dims=('time', 'lat', 'lon') shape=(366, 120, 80) units=m time units='seconds since 2000-01-01 00:00' first=2000-01-02 00:00:00 last=2001-01-01 00:00:00 n=366 cells with values at t0=3453 missing_value=1.0000000200408773e+20
+out/control/o_sfcelv2000.nc: dims=('time', 'lat', 'lon') shape=(366, 120, 80) units=m time units='seconds since 2000-01-01 00:00' first=2000-01-02 00:00:00 last=2001-01-01 00:00:00 n=366 cells with values at t0=3453 missing_value=1.0000000200408773e+20
+out/control/o_fldfrc2000.nc: dims=('time', 'lat', 'lon') shape=(366, 120, 80) units=1 time units='seconds since 2000-01-01 00:00' first=2000-01-02 00:00:00 last=2001-01-01 00:00:00 n=366 cells with values at t0=3453 missing_value=1.0000000200408773e+20
+out/deep_channel/o_outflw2000.nc: dims=('time', 'lat', 'lon') shape=(366, 120, 80) units=m3/s time units='seconds since 2000-01-01 00:00' first=2000-01-02 00:00:00 last=2001-01-01 00:00:00 n=366 cells with values at t0=3453 missing_value=1.0000000200408773e+20
+out/deep_channel/o_rivdph2000.nc: dims=('time', 'lat', 'lon') shape=(366, 120, 80) units=m time units='seconds since 2000-01-01 00:00' first=2000-01-02 00:00:00 last=2001-01-01 00:00:00 n=366 cells with values at t0=3453 missing_value=1.0000000200408773e+20
+out/deep_channel/o_sfcelv2000.nc: dims=('time', 'lat', 'lon') shape=(366, 120, 80) units=m time units='seconds since 2000-01-01 00:00' first=2000-01-02 00:00:00 last=2001-01-01 00:00:00 n=366 cells with values at t0=3453 missing_value=1.0000000200408773e+20
+out/deep_channel/o_fldfrc2000.nc: dims=('time', 'lat', 'lon') shape=(366, 120, 80) units=1 time units='seconds since 2000-01-01 00:00' first=2000-01-02 00:00:00 last=2001-01-01 00:00:00 n=366 cells with values at t0=3453 missing_value=1.0000000200408773e+20
+out/analysis/three_points.nc: vars=['outflw', 'rivdph', 'sfcelv'] dims={'experiment': 2, 'point': 3, 'day': 366} flood_day=2000-09-21 model_time=2000-09-22T00:00:00
+   day first=2000-01-01 last=2000-12-31
+out/analysis/flooded_area.nc: vars=['flooded_area'] dims={'experiment': 2, 'day': 366} flood_day=2000-09-21 model_time=2000-09-22T00:00:00
+   day first=2000-01-01 last=2000-12-31
+out/analysis/flood_day_differences.nc: vars=['delta_outflw', 'delta_rivdph', 'delta_sfcelv', 'delta_fldfrc'] dims={'lat': 120, 'lon': 80} flood_day=2000-09-21 model_time=2000-09-22T00:00:00

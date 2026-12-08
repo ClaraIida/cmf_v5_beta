@@ -1,0 +1,41 @@
+$ bash s04_downscale_event.sh
+
+[STEP] Compiling the downscaler with gfortran
+/home/clara/v5-tutorial-clara/etc/downscale_flddph/src/downscale_flddph_trib.F90:216:18:
+
+  216 |         lon(ix) = west3 + (real(ix)-0.5)*csize
+      |                  1
+Warning: Possible change of value in conversion from REAL(8) to REAL(4) at (1) [-Wconversion]
+/home/clara/v5-tutorial-clara/etc/downscale_flddph/src/downscale_flddph_trib.F90:219:18:
+
+  219 |         lat(iy) = north3 -(real(iy)-0.5)*csize
+      |                  1
+Warning: Possible change of value in conversion from REAL(8) to REAL(4) at (1) [-Wconversion]
+/home/clara/v5-tutorial-clara/etc/downscale_flddph/src/downscale_flddph_trib.F90:335:21:
+
+  335 |           lon_in(ix)=lon_ori+(real(ix)-0.5)*csize
+      |                     1
+Warning: Possible change of value in conversion from REAL(8) to REAL(4) at (1) [-Wconversion]
+/home/clara/v5-tutorial-clara/etc/downscale_flddph/src/downscale_flddph_trib.F90:340:22:
+
+  340 |           lat_in(iy) =lat_ori-(real(iy)-0.5)*csize
+      |                      1
+Warning: Possible change of value in conversion from REAL(8) to REAL(4) at (1) [-Wconversion]
+
+[STEP 1/2] Downscaling control over 102-108°E, 9-15°N
+[SUCCESS] control: flood depth above the bank on 21 September 2000, 3453 cells, 0.00 m to 18.09 m
+ domain:   102.00000000000000        108.00000000000000        9.0000000000000000        15.000000000000000              360         360
+ domain+buf:   100.75000000000000        109.25000000000000        7.7500000000000000        16.250000000000000              510         510
+ ./map/1min/1min.catmxy.bin                                                                                                                                                                                                                                      
+ /home/clara/v5-tutorial-clara/tutorial/tutorial03_river_depth_sensitivity/out/downscaling/control/flddph_1min.bin                                                                                                                                               
+[CHECK] 129600 pixels; 95543 assigned; flood depth 0.00 m to 17.54 m
+[SUCCESS] control: /home/clara/v5-tutorial-clara/tutorial/tutorial03_river_depth_sensitivity/out/downscaling/control/flddph_1min.bin
+
+[STEP 2/2] Downscaling deep_channel over 102-108°E, 9-15°N
+[SUCCESS] deep_channel: flood depth above the bank on 21 September 2000, 3453 cells, 0.00 m to 16.00 m
+ domain:   102.00000000000000        108.00000000000000        9.0000000000000000        15.000000000000000              360         360
+ domain+buf:   100.75000000000000        109.25000000000000        7.7500000000000000        16.250000000000000              510         510
+ ./map/1min/1min.catmxy.bin                                                                                                                                                                                                                                      
+ /home/clara/v5-tutorial-clara/tutorial/tutorial03_river_depth_sensitivity/out/downscaling/deep_channel/flddph_1min.bin                                                                                                                                          
+[CHECK] 129600 pixels; 95543 assigned; flood depth 0.00 m to 16.00 m
+[SUCCESS] deep_channel: /home/clara/v5-tutorial-clara/tutorial/tutorial03_river_depth_sensitivity/out/downscaling/deep_channel/flddph_1min.bin

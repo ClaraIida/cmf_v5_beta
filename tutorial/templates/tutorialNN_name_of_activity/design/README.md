@@ -14,6 +14,20 @@
 | `records/` | development records | researcher / agent | no |
 | `reference/` | complete solutions and the reset script | agent | no |
 
+## Progress
+
+Updated by the agent at the end of every phase ([guide, Section 4](../../tutorial_development_guide.md#4-working-with-the-agent)).
+
+| Phase | What happens | Status | Closed (date, record) |
+| --- | --- | --- | --- |
+| 0 — Set-up | checkout, build, `cmf_root`, registry row | not started | |
+| 1 — Tutorial Design | idea brief, design, repository check, decisions | not started | |
+| 2 — Manual Design | how learners think, section plan, Learning Checks | not started | |
+| 3 — Implementation | scripts, clean-start run, evidence, figures, findings | not started | |
+| 4 — Write the manual | diagrams, manual, appendices; the researcher follows it from a clean start | not started | |
+| 5 — Review and refine | one change at a time, each with a decision record | not started | |
+| 6 — Register and package | registry row complete; learner copy followed; sharing approved | not started | |
+
 ## Rules for this folder
 
 - Excluded from the learner package.

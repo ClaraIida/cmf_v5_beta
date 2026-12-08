@@ -1,0 +1,8 @@
+# command:
+cd "${cmf_root}"
+cd tutorial/tutorial03_river_depth_sensitivity
+ls -lhF input/map
+# output:
+total 52K
+-rw-r--r-- 1 clara clara 700 Dec  7 16:32 README.md
+-rw------- 1 clara clara 48K Dec  8 11:38 rivhgt_deep.nc

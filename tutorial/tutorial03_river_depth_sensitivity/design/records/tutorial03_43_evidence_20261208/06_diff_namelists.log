@@ -1,0 +1,13 @@
+$ diff out/control/input_cmf.nam out/deep_channel/input_cmf.nam
+42c42
+< CRIVHGT = "/home/clara/v5-tutorial-clara/map/mekong_15min/netcdf/rivhgt.nc"
+---
+> CRIVHGT = "/home/clara/v5-tutorial-clara/tutorial/tutorial03_river_depth_sensitivity/input/map/rivhgt_deep.nc"
+48c48
+< CRESTDIR = "/home/clara/v5-tutorial-clara/tutorial/tutorial03_river_depth_sensitivity/out/control/"
+---
+> CRESTDIR = "/home/clara/v5-tutorial-clara/tutorial/tutorial03_river_depth_sensitivity/out/deep_channel/"
+68c68
+< COUTDIR = "/home/clara/v5-tutorial-clara/tutorial/tutorial03_river_depth_sensitivity/out/control/"
+---
+> COUTDIR = "/home/clara/v5-tutorial-clara/tutorial/tutorial03_river_depth_sensitivity/out/deep_channel/"

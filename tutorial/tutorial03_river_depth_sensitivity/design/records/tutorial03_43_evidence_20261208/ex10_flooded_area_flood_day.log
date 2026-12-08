@@ -1,0 +1,11 @@
+# command:
+cd "${cmf_root}"
+cd tutorial/tutorial03_river_depth_sensitivity
+python - <<'PY'
+import xarray as xr
+a = xr.open_dataset("out/analysis/flooded_area.nc")["flooded_area"].sel(day="2000-09-21")
+print(f"Flooded area of the delta study area on 21 September 2000: "
+      f"Control {float(a.sel(experiment='control')):.0f} km2, Deep Channel {float(a.sel(experiment='deep_channel')):.0f} km2")
+PY
+# output:
+Flooded area of the delta study area on 21 September 2000: Control 38149 km2, Deep Channel 34383 km2

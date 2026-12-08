@@ -1,0 +1,13 @@
+$ python s01_prepare_map.py
+[MAP] Shared river-depth map: /home/clara/v5-tutorial-clara/map/mekong_15min/netcdf/rivhgt.nc
+[MAP] Variable: rivhgt (river-channel depth), units: m
+[MAP] River cells: 6566 cells; at the 1.0 m minimum: 5031 cells
+[MAP] Median depth: 1.00 m; largest depth: 10.85 m
+[MAP] The five deepest channels:
+[MAP]   106.375°E, 9.625°N: 10.85 m
+[MAP]   106.125°E, 9.875°N: 10.85 m
+[MAP]   105.875°E, 9.875°N: 10.85 m
+[MAP]   105.875°E, 10.125°N: 10.84 m
+[MAP]   105.625°E, 10.125°N: 10.83 m
+
+[STOP] RIVHGT_INCREMENT_M is 0.0 m. Set it to 3.0 in s01_prepare_map.py, save the file, and run the script again.

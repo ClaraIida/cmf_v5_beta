@@ -23,6 +23,7 @@ This glossary is shared by all tutorials under `tutorial/`. Each term is given i
 | Kinematic Wave | The simpler routing equation, in which water always flows downhill; not expected to represent reverse flow in the same way |
 | Local Inertial | The default routing equation; it also uses the slope of the water surface, so it can simulate water flowing backwards |
 | Map parameter | A value stored in the river map for each cell, such as channel depth, which the model reads at the start and does not change |
+| Namelist | The model's list of settings for one run, in a text file the run script writes (`input_cmf.nam`) |
 | NetCDF | A common file format for gridded data that describes its own contents |
 | Nonlocal (flexible) link | A downstream link to a cell that is not one of the eight cells around it |
 | Outlet | The point where a catchment's river leaves it (`lonlat.nc`) |

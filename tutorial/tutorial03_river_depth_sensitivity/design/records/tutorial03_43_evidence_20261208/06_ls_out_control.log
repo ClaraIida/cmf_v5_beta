@@ -1,0 +1,15 @@
+$ ls -lhF out/control
+total 110M
+-rwxr-xr-x 1 clara clara 634K Dec  8 11:38 MAIN_cmf*
+-rw-r--r-- 1 clara clara    0 Dec  8 11:38 console_2000.log
+-rw-r--r-- 1 clara clara 2.0K Dec  8 11:38 input_cmf.nam
+-rw-r--r-- 1 clara clara 2.0K Dec  8 11:40 input_cmf_2000.nam
+-rw-r--r-- 1 clara clara  46M Dec  8 11:40 log_CaMa.txt
+-rw-r--r-- 1 clara clara  46M Dec  8 11:40 log_CaMa_2000.txt
+-rw-r--r-- 1 clara clara   94 Dec  8 11:38 mapdata.txt
+-rw-r--r-- 1 clara clara 3.0M Dec  8 11:40 o_fldfrc2000.nc
+-rw-r--r-- 1 clara clara 5.2M Dec  8 11:40 o_outflw2000.nc
+-rw-r--r-- 1 clara clara 5.0M Dec  8 11:40 o_rivdph2000.nc
+-rw-r--r-- 1 clara clara 4.9M Dec  8 11:40 o_sfcelv2000.nc
+-rw-r--r-- 1 clara clara 134K Dec  8 11:40 restart2001010100.nc
+-rw-r--r-- 1 clara clara   36 Dec  8 11:40 run_time_2000.log

@@ -1,0 +1,8 @@
+$ python v01_plot_results.py
+[WARNING] cmf_colormap is not installed in this Python environment; figures use the viridis colour map instead of shade_rainbow.
+[SUCCESS] Wrote /home/clara/v5-tutorial-clara/tutorial/tutorial03_river_depth_sensitivity/out/figures/tutorial03_fig01_channel_depth.png
+[SUCCESS] Wrote /home/clara/v5-tutorial-clara/tutorial/tutorial03_river_depth_sensitivity/out/figures/tutorial03_fig02_water_at_three_points.png
+[SUCCESS] Wrote /home/clara/v5-tutorial-clara/tutorial/tutorial03_river_depth_sensitivity/out/figures/tutorial03_fig03_control_flood_day.png
+[SUCCESS] Wrote /home/clara/v5-tutorial-clara/tutorial/tutorial03_river_depth_sensitivity/out/figures/tutorial03_fig04_flood_day_differences.png
+[SUCCESS] Wrote /home/clara/v5-tutorial-clara/tutorial/tutorial03_river_depth_sensitivity/out/figures/tutorial03_fig05_flooded_area.png
+[SUCCESS] Wrote /home/clara/v5-tutorial-clara/tutorial/tutorial03_river_depth_sensitivity/out/figures/tutorial03_fig06_flood_depth_fine.png

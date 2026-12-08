@@ -9,8 +9,8 @@
 
 | File or folder | What it is | Created by | Learner edits it? |
 | --- | --- | --- | --- |
-| `reference_figures/` | every figure the manual shows | agent | no |
-<!-- Add tutorialNN_troubleshooting.md and tutorialNN_scripts.md when they are written (Phase 4). -->
+| `reference_figures/` | approved answer figures (mentioned once at the start of the manual, never shown in it) and the diagrams the manual shows | agent | no |
+<!-- Add tutorialNN_scripts.md, tutorialNN_reference_figures.md, and tutorialNN_troubleshooting.md when they are written (Phase 4). -->
 
 ## Rules for this folder
 

@@ -1,0 +1,16 @@
+# command:
+cd "${cmf_root}"
+cd tutorial/tutorial03_river_depth_sensitivity
+python - <<'PY'
+import numpy as np
+import xarray as xr
+d = xr.open_dataset("out/analysis/flood_day_differences.nc")["delta_outflw"].values
+d = d[np.isfinite(d)]
+print("Cells where Deep Channel's discharge is higher:", int((d > 0).sum()), " lower:", int((d < 0).sum()))
+print(f"Discharge difference: from {d.min():.0f} m3/s to {d.max():.0f} m3/s")
+print(f"Colour cap in Figure 4: {np.percentile(np.abs(d), 98):.0f} m3/s")
+PY
+# output:
+Cells where Deep Channel's discharge is higher: 1130  lower: 2140
+Discharge difference: from -5011 m3/s to 6547 m3/s
+Colour cap in Figure 4: 1804 m3/s

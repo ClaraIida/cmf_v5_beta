@@ -1,0 +1,3 @@
+Cells with a river channel: 6566 cells
+Shallowest channel: 1.00 m, in 5031 cells
+Deepest channel: 10.85 m

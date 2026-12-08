@@ -1,0 +1,5 @@
+$ bash s02_run_control.sh
+
+[STEP 1/1] Running control with CRIVHGT=/home/clara/v5-tutorial-clara/map/mekong_15min/netcdf/rivhgt.nc
+
+[SUCCESS] control completed in 113 s; outputs are in /home/clara/v5-tutorial-clara/tutorial/tutorial03_river_depth_sensitivity/out/control
