@@ -102,7 +102,7 @@ def fig02_water_at_three_points() -> None:
     ds = xr.open_dataset(ANALYSIS / "three_points.nc").load()
     columns = [("outflw", "Discharge, daily mean (m³/s)"),
                ("rivdph", "Water depth, end of day (m)"),
-               ("sfcelv", "Water surface, end of day (m)")]
+               ("sfcelv", "Water surface elevation, end of day (m)")]
     points = list(ds.point.values)
     fig, axes = plt.subplots(len(points), len(columns), figsize=(14, 10), sharex=True, constrained_layout=True)
     for r, point in enumerate(points):
@@ -125,7 +125,7 @@ def fig02_water_at_three_points() -> None:
         ax.set_xlabel("Month in 2000")
         ax.xaxis.set_major_locator(mdates.MonthLocator(interval=2))
         ax.xaxis.set_major_formatter(mdates.DateFormatter("%b"))
-    fig.suptitle("Discharge, water depth, and water surface at three river points, 2000")
+    fig.suptitle("Discharge, water depth, and water surface elevation at three river points, 2000")
     finish(fig, "tutorial03_fig02_water_at_three_points.png")
 
 
@@ -136,7 +136,7 @@ def flood_day_index(da: xr.DataArray, model_time: str) -> int:
 def fig03_control_flood_day(flood_day: str, model_time: str) -> None:
     panels = [("outflw", "Discharge, daily mean", "m³/s"),
               ("rivdph", "Water depth, end of day", "m"),
-              ("sfcelv", "Water surface, end of day", "m"),
+              ("sfcelv", "Water surface elevation, end of day", "m"),
               ("fldfrc", "Flooded fraction, end of day", "fraction of the cell")]
     fig, axes = plt.subplots(2, 2, figsize=(12, 9), constrained_layout=True)
     for ax, (name, title, unit) in zip(axes.flat, panels):
@@ -156,7 +156,7 @@ def fig03_control_flood_day(flood_day: str, model_time: str) -> None:
 def fig04_flood_day_differences(flood_day: str) -> None:
     panels = [("outflw", "Discharge, daily mean", "m³/s"),
               ("rivdph", "Water depth, end of day", "m"),
-              ("sfcelv", "Water surface, end of day", "m"),
+              ("sfcelv", "Water surface elevation, end of day", "m"),
               ("fldfrc", "Flooded fraction, end of day", "fraction of the cell")]
     with xr.open_dataset(ANALYSIS / "flood_day_differences.nc") as ds:
         fig, axes = plt.subplots(2, 2, figsize=(12, 9), constrained_layout=True)

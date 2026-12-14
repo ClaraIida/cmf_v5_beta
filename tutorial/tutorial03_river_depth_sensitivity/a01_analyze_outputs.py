@@ -2,12 +2,12 @@
 """Compare the Control and Deep Channel runs and save what the figures plot.
 
 Writes three NetCDF files to out/analysis/:
-- three_points.nc: daily discharge, water depth, and water surface at three
-  river points, in both experiments;
+- three_points.nc: daily discharge, water depth, and water surface elevation at
+  three river points, in both experiments;
 - flooded_area.nc: the daily flooded area of the delta study area, in both
   experiments;
 - flood_day_differences.nc: Deep Channel minus Control on the flood day, the
-  day the Control water surface is highest at Phnom Penh.
+  day the Control water surface elevation is highest at Phnom Penh.
 """
 
 from __future__ import annotations
@@ -135,7 +135,7 @@ def main() -> None:
         "cell_lat": ("point", cell_lat, {"units": "degrees_north", "long_name": "centre of the model cell used"}),
         "distance_km": ("point", dist, {"units": "km", "long_name": "distance from the named place to the cell centre"}),
     }, attrs={
-        "title": "Daily discharge, water depth, and water surface at three river points",
+        "title": "Daily discharge, water depth, and water surface elevation at three river points",
         "source": "out/control/o_<var>2000.nc and out/deep_channel/o_<var>2000.nc",
         "processing": "nearest routed model cell to each named place; outflw is a daily mean, "
                       "rivdph and sfcelv are end-of-day values; day = model time minus 1 day",
@@ -186,7 +186,7 @@ def main() -> None:
         "title": "Deep Channel minus Control on the flood day",
         "flood_day": flood_day.date().isoformat(),
         "flood_day_model_time": flood_time.isoformat(),
-        "flood_day_rule": f"day of the highest Control water surface at {FLOOD_DAY_POINT}",
+        "flood_day_rule": f"day of the highest Control water surface elevation at {FLOOD_DAY_POINT}",
         "control_peak_water_surface_m": peak,
     })
 
@@ -200,7 +200,7 @@ def main() -> None:
     print("[SUCCESS] Both experiments read: 366 daily records each for 2000.")
     for name, lo, la, d in zip(names, cell_lon, cell_lat, dist):
         print(f"[POINT] {name}: model cell {lo:.3f}°E, {la:.3f}°N ({d:.1f} km away)")
-    print(f"[FLOOD DAY] {flood_day:%d %B %Y}: the Control water surface at {FLOOD_DAY_POINT} "
+    print(f"[FLOOD DAY] {flood_day:%d %B %Y}: the Control water surface elevation at {FLOOD_DAY_POINT} "
           f"is highest that day ({peak:.2f} m).")
     print(f"[AREA] Delta study area {a['west']:.0f}–{a['east']:.0f}°E, {a['south']:.0f}–{a['north']:.0f}°N: "
           f"{int(inside.sum())} cells")

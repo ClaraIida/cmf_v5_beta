@@ -65,6 +65,9 @@
 | 54 | decision | `tutorial03_54_decision_no_citation.md` | 5 | Yamazaki (2025) removed; guide makes research citations optional and checked |
 | 55 | decision | `tutorial03_55_decision_guide_design_sync.md` | 5 | Guide Steps 4.2–4.3: fixes update the manual design in the same change; Phase 5 closed |
 | 56 | decision | `tutorial03_56_decision_ready.md` | 6 | Phase 6 skipped; tutorial ready for learners; guide makes Phase 6 optional |
+| 57 | decision | `tutorial03_57_decision_one_idea_one_place.md` | 5 | STE trial manual (not approved); guide: one idea, one place; main and secondary ideas; model relation carries the reason; "water surface elevation" in examples |
+| 58 | decision | `tutorial03_58_decision_ste_where_it_applies.md` | 5 | Guide: where STE applies (steps, captions, lists) and plain English (explanations, Learning Checks); trial manual revised to it |
+| 59 | decision | `tutorial03_59_decision_hybrid_manual_and_figure_labels.md` | 5 | Hybrid manual adopted; scripts and designs say "water surface elevation"; captions and troubleshooting synced; rerun of a01/v01 pending |
 
 ## Rules for this folder
 

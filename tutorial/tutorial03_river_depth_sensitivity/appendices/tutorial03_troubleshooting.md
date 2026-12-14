@@ -10,9 +10,13 @@
 [STOP] RIVHGT_INCREMENT_M is 0.0 m. Set it to 3.0 in s01_prepare_map.py, save the file, and run the script again.
 ```
 
-**Likely cause:** `s01_prepare_map.py` still has its starting value, or the edit was not saved.
+**Likely cause:** `s01_prepare_map.py` still has its starting value, or you did not save the edit.
 
-**Fix:** set line 26 to `RIVHGT_INCREMENT_M = 3.0`, save the file, and run `python s01_prepare_map.py` again ([Section 3](../tutorial03_manual.md#3-deepen-the-river-channels)).
+**Fix** ([Section 3](../tutorial03_manual.md#3-deepen-the-river-channels)):
+
+1. Set line 26 to `RIVHGT_INCREMENT_M = 3.0`.
+2. Save the file.
+3. Run `python s01_prepare_map.py` again.
 
 ## A run stops with `[ERROR] Outputs already exist`
 
@@ -22,13 +26,19 @@
 [ERROR] Outputs already exist in .../out/deep_channel (use --force to replace this experiment's outputs).
 ```
 
-**Likely cause:** the experiment has run before; the script does not overwrite earlier results.
+**Likely cause:** the experiment ran before. The script does not overwrite earlier results.
 
-**Likely cause, if the message names `out/control` while you run `s03_run_deep_channel.sh`:** the copy still has `PROJ="control"`: it was run before its edits were saved, so it tried to write into Control's folder.
+**Fix:** to replace the outputs of this experiment only, add `--force`, for example `bash s03_run_deep_channel.sh --force`. The folder of the other experiment does not change.
 
-**Fix:** to run it again and replace only that experiment's outputs, add `--force`, for example `bash s03_run_deep_channel.sh --force`. The other experiment's folder is not touched.
+**If the message names `out/control` while you run `s03_run_deep_channel.sh`:** the copy still has `PROJ="control"`. You ran it before you saved its edits, so it tried to write into the Control folder.
 
-**Fix, if the message names `out/control` while you run `s03_run_deep_channel.sh`:** save the two edits in `s03_run_deep_channel.sh` ([Section 4](../tutorial03_manual.md#4-run-both-experiments)), check them with `diff s02_run_control.sh s03_run_deep_channel.sh`, and run it again; do not use `--force`, which would replace Control's results.
+**Fix** ([Section 4](../tutorial03_manual.md#4-run-both-experiments)):
+
+1. Save the two edits in `s03_run_deep_channel.sh`.
+2. Check them with `diff s02_run_control.sh s03_run_deep_channel.sh`.
+3. Run the script again.
+
+Do not use `--force` in this case. It replaces the Control results.
 
 ## The compiler prints warnings
 
@@ -38,9 +48,9 @@
 Warning: Possible change of value in conversion from REAL(8) to REAL(4) at (1) [-Wconversion]
 ```
 
-**Likely cause:** the compiler checks the downscaler's source with all warnings switched on.
+**Likely cause:** the compiler checks the source of the downscaler with all warnings on.
 
-**Fix:** none needed if the script then prints `[CHECK]` and `[SUCCESS]` for both experiments.
+**Fix:** if the script then prints `[CHECK]` and `[SUCCESS]` for both experiments, you do not need to do anything.
 
 ## The plotting script prints `[WARNING] cmf_colormap is not installed`
 
@@ -52,4 +62,4 @@ Warning: Possible change of value in conversion from REAL(8) to REAL(4) at (1) [
 
 **Likely cause:** the optional CaMa-Flood colour-map package is not in the Python environment.
 
-**Fix:** none needed: the figures are drawn with the viridis colour map, as the reference figures are.
+**Fix:** you do not need to do anything. The script draws the figures with the viridis colour map, as for the reference figures.
