@@ -61,7 +61,9 @@ source .venv/bin/activate
 
 <One sentence: what the diagram shows and why it is needed.>
 
-<img src="appendices/reference_figures/tutorialNN_diagram<number>_<topic>.svg" width="600" alt="<what the diagram shows>">
+<img src="appendices/reference_figures/tutorialNN_diagram<number>_<topic>.svg" width="<viewBox width>" alt="<what the diagram shows>">
+
+*Figure <number>. <Short phrase naming the diagram, then only what the diagram itself does not show.>*
 
 <!-- Only where Section 5 of the manual design plans a diagram for this section. -->
 
@@ -114,7 +116,7 @@ cd "${tNN}"
 
 <One sentence: why this figure is shown.>
 
-<img src="out/figures/<file>.png" width="750" alt="Figure <n>: <what it shows>">
+<img src="out/figures/<file>.png" width="<drawn width in inches × 72, or 100%>" alt="Figure <n>: <what it shows>">
 
 *Figure <n>. <Short phrase naming the figure.> <Only what the figure does not show itself: how the colour scale is set (shared, own, capped, percentiles), what blank cells are, what the order of rows or panels means.>*
 

@@ -2,7 +2,7 @@
 
 **Status:** approved for implementation, 2026-12-07, Clara
 
-Learners see briefly how the river-depth map is made, make a copy in which every river channel of the Mekong is 3 m deeper, then copy the Control run script and edit it into a Deep Channel experiment that selects the new map. Both experiments run for 2000 from a cold start. Learners compare discharge, water depth, and water surface elevation at three named river points from upstream to near the river mouth, the flooded area in the delta study area, and a high-resolution flood map on one flood day. This is a model sensitivity experiment: one map parameter changes, and nothing is compared with observations.
+Learners see briefly how the river-depth map is made, make a copy in which every river channel of the Mekong is 3 m deeper, then copy the Original Channel run script and edit it into a Deep Channel experiment that selects the new map. Both experiments run for 2000 from a cold start. Learners compare discharge, water depth, and water surface elevation at three named river points from upstream to near the river mouth, the flooded area in the delta study area, and a high-resolution flood map on one flood day. This is a model sensitivity experiment: one map parameter changes, and nothing is compared with observations.
 
 Provided starting material: the scripts and six figures in `design/provided/` (record 05). Phase 3 adapts them to this layout.
 
@@ -25,19 +25,19 @@ By the end, learners should be able to:
 
 1. Explain where the starting river depth of each channel comes from, using the map rule and the channel-depth figure.
 2. Create a river-depth map 3 m deeper in every river cell, without changing the shared map.
-3. Create the Deep Channel experiment by copying the Control run script and editing its experiment name and river-depth file.
+3. Create the Deep Channel experiment by copying the Original Channel run script and editing its experiment name and river-depth file.
 4. Check that the two experiments write to separate folders and differ only in the river-depth file.
 5. Compare discharge, water depth, and water surface elevation at the three named points with the 3 m deepening, from upstream to near the river mouth.
 6. Explain how deepening the channels changes the flooded area, using the delta-study-area and high-resolution flood figures.
 
 | Outcome | Learner activity (1.1) | How the learner checks it |
 | --- | --- | --- |
-| 1 | Activity 1 (reading the rule before editing the map) | Exercise answer, compared with Figure 1 |
+| 1 | Activity 1 (reading the rule before editing the map) | Exercise answer, compared with Figure 2 |
 | 2 | Activity 1 | The script's printed `[SUCCESS]` and `[CHECK]` lines; `input/map/rivhgt_deep.nc` exists |
 | 3 | Activity 2 | `diff s02_run_control.sh s03_run_deep_channel.sh` shows only `PROJ` and `RIVHGT` |
 | 4 | Activity 2, then running both | `out/control/` and `out/deep_channel/` exist; `diff` of the two run scripts shows only `PROJ` and `RIVHGT` (the namelist comparison was removed, record 48) |
-| 5 | Running the analysis and plotting scripts | Figures 2 and 4 appear in `out/figures/`; answers to the water-surface questions |
-| 6 | Running the downscaling and plotting scripts | Figures 3, 5, and 6 appear in `out/figures/`; answers to the flooding questions |
+| 5 | Running the analysis and plotting scripts | Figures 3 and 5 appear in `out/figures/`; answers to the water-surface questions |
+| 6 | Running the downscaling and plotting scripts | Figures 4, 6, and 7 appear in `out/figures/`; answers to the flooding questions |
 
 ### 1.1 Required learner activities
 
@@ -60,7 +60,7 @@ Expectations to test, written as questions. They are not required results. In th
 
 ## 2. Experiment design
 
-| Setting | Control (`control`) | Deep Channel (`deep_channel`) |
+| Setting | Original Channel (`control`) | Deep Channel (`deep_channel`) |
 | --- | --- | --- |
 | River depth (`RIVHGT` → namelist `CRIVHGT`) | `map/mekong_15min/netcdf/rivhgt.nc` (shared) | `input/map/rivhgt_deep.nc`: shared depth + 3.0 m in every river cell |
 | River network (`CNEXTXY`) | `map/mekong_15min/netcdf/nextxy_noedge.nc`: 3,453 routed cells; river systems cut by the map edge are left out, the whole Mekong (1,079 cells) is kept (researcher decision, record 08; as in Tutorial 02's `mek_default.sh` line 110) | Same |
@@ -116,22 +116,22 @@ Missing value 1.0 × 10²⁰ for all four (Verified).
 
 Written to `out/analysis/` as NetCDF where practical (guide, Section 6; Proposed: the provided scripts write CSV and NetCDF to `analysis/`):
 
-- `a01_analyze_outputs.py`: daily `outflw`, `rivdph`, `sfcelv` at the three named points in both experiments; the daily flooded area (fraction × catchment area) of the delta study area in both experiments; the flood day; Deep Channel minus Control maps of the four variables on the flood day.
+- `a01_analyze_outputs.py`: daily `outflw`, `rivdph`, `sfcelv` at the three named points in both experiments; the daily flooded area (fraction × catchment area) of the delta study area in both experiments; the flood day; Deep Channel minus Original Channel maps of the four variables on the flood day.
 - `a02_prepare_downscale_input.py`: flood depth above the bank on the flood day, max(`rivdph` − `rivhgt`, 0), for each experiment (Verified: provided script line 63).
 - `s04_downscale_event.sh`: compiles and runs the maintained downscaler `etc/downscale_flddph/src/downscale_flddph_trib.F90` to give 1-minute flood depth for each experiment in `out/downscaling/<PROJ>/` (Verified: provided script; source file present). It writes nothing to `map/`; it links to `map/mekong_15min` from its work folder (Verified).
 
 ### 4.3 Figures
 
-The six provided figures set the plan (record 05). Each is remade from this tutorial's run in Phase 3. Figures are numbered in the order the manual shows them (record 17); the reference files are `tutorial03_fig01_…` to `tutorial03_fig06_…` in this order.
+The six provided figures set the plan (record 05). Each is remade from this tutorial's run in Phase 3. Figures are numbered in the order the manual shows them (record 17); the explanation diagram in Section 2 is Figure 1, so the result figures are Figures 2–7 (2026-12-15); the reference files are `tutorial03_fig02_…` to `tutorial03_fig07_…` in this order.
 
 | Figure | Question it answers | Data it reads | Provided figure |
 | --- | --- | --- | --- |
-| 1 — channel depth | Where are channels shallow or deep at the start, and what did the learner's edit change? | shared `rivhgt.nc`; `input/map/rivhgt_deep.nc` | `f01-rivhgt_map_change.png` |
-| 2 — the river through 2000 | How do discharge, water depth, and water surface elevation at the three named points differ between the experiments, from upstream to near the river mouth? | `out/analysis/` | `f03-river_timeseries.png` |
-| 3 — Control on the flood day | Where is the water in the Control experiment on the flood day: discharge, channel water depth, water surface elevation, flooded fraction? | `out/control/` | `f02-model_fields.png` |
-| 4 — differences on the flood day | Where across the basin do discharge, water depth, water surface elevation, and flooded fraction change on the flood day? | `out/analysis/` | `f05-event_sensitivity.png` |
-| 5 — flooded area | How does deepening change the flooded fraction and the flooded area of the delta study area through 2000? | `out/control/`, `out/deep_channel/`, `out/analysis/` | `f04-flood_fraction_and_cell_area.png` |
-| 6 — high-resolution flood depth | How does the flooded land around the lower river look in each experiment at high resolution on the flood day? | `out/downscaling/` | `f06-one_minute_inundation.png` |
+| 2 — channel depth | Where are channels shallow or deep at the start, and what did the learner's edit change? | shared `rivhgt.nc`; `input/map/rivhgt_deep.nc` | `f01-rivhgt_map_change.png` |
+| 3 — the river through 2000 | Where are the three named points, and how do discharge, water depth, and water surface elevation there differ between the experiments, from upstream to near the river mouth? A map on the right shows the named points on the upstream drainage area; each row of graphs is labelled with the same name (record 60) | `out/analysis/`; shared `uparea.nc` | `f03-river_timeseries.png` |
+| 4 — Original Channel on the flood day | Where is the water in the Original Channel experiment on the flood day: discharge, channel water depth, water surface elevation, flooded fraction? | `out/control/` | `f02-model_fields.png` |
+| 5 — differences on the flood day | Where across the basin do discharge, water depth, water surface elevation, and flooded fraction change on the flood day? | `out/analysis/` | `f05-event_sensitivity.png` |
+| 6 — flooded area | How does deepening change the flooded fraction and the flooded area of the delta study area through 2000? | `out/control/`, `out/deep_channel/`, `out/analysis/` | `f04-flood_fraction_and_cell_area.png` |
+| 7 — high-resolution flood depth | How does the flooded land around the lower river look in each experiment at high resolution on the flood day? | `out/downscaling/` | `f06-one_minute_inundation.png` |
 
 All six are drawn by `v01_plot_results.py` (Verified: provided script has one function per figure). Phase 3 checks the methods against `visualization/` (guide, Section 6). The provided script uses the `shade_rainbow` colour map from `cmf_colormap` and falls back silently to `viridis`; `cmf_colormap` does not import in this checkout's `.venv` (Verified). The researcher approves the figures at the end of Phase 3.
 
@@ -163,8 +163,8 @@ Names fixed for this tutorial (Proposed; the provided names with `-` become `_`,
 - Cold start: early 2000 includes the model filling from empty.
 - One change only: 3 m added to every river cell. Other amounts, or deepening only some rivers, are not tested.
 - Three named points show three places on the main stem, not the whole river network; one flood day shows one moment of the flood season.
-- Two analysis areas (record 08): 104–108°E, 8–13°N, where the flooded area is summed (Figure 4), and 102–108°E, 9–15°N, where flood depth is redrawn at high resolution (Figure 6). Cells are chosen by their centre. Each area gets one name in the manual design.
-- Only the 3,453 routed cells are simulated (`nextxy_noedge.nc`); river systems cut by the map edge are blank in result maps, although Figure 1 shows them deepened.
+- Two analysis areas (record 08): 104–108°E, 8–13°N, where the flooded area is summed (Figure 5), and 102–108°E, 9–15°N, where flood depth is redrawn at high resolution (Figure 7). Cells are chosen by their centre. Each area gets one name in the manual design.
+- Only the 3,453 routed cells are simulated (`nextxy_noedge.nc`); river systems cut by the map edge are blank in result maps, although Figure 2 shows them deepened.
 - No sea-level input: the water level beyond the river mouth is held at the bank-top elevation of the river-mouth cell (0.0 m) in both experiments, with no tides or sea-level change.
 - The high-resolution flood map redraws each experiment's flood depth above the bank onto 1-minute terrain; it adds no new physics.
 
@@ -192,12 +192,12 @@ Names fixed for this tutorial (Proposed; the provided names with `-` become `_`,
 
 | # | Decision | Options and trade-offs | Blocks implementation? | Evidence that will settle it | Decided (date, choice) |
 | --- | --- | --- | --- | --- | --- |
-| 1 | The three named points | Proposed by the AI (delegated, record 03): keep the provided Vientiane, Phnom Penh, and Can Tho. Their nearest river cells are 102.625°E 17.875°N (about 1,685 km above the mouth), 104.875°E 11.625°N (about 325 km), and 105.875°E 10.125°N (about 91 km), all on one main-stem path, so they run upstream → middle → near the mouth. Alternative: add a point further upstream, at the cost of a fourth row in Figure 3 | Yes | Researcher approval in Step 1.4 | 2026-12-07, approved: Vientiane, Phnom Penh, Can Tho (record 08) |
-| 2 | The flood day | (a) the provided rule: the day of the highest Control water surface elevation at Phnom Penh, picked by `a01` — follows the run, but the date is known only after it; (b) a fixed date the researcher chooses — stable text, but may miss the peak | Yes | Researcher decision in Step 1.4 | 2026-12-07: Control water-surface peak at Phnom Penh (record 08) |
-| 3 | The delta study area | The provided scripts use two boxes: 104–108°E, 8–13°N (flooded-area sum, Figure 4) and 102–108°E, 9–15°N (high-resolution map, Figure 6). The guide wants one name per area. Options: (a) one box for both; (b) two boxes with two names | Yes | Researcher decision in Step 1.4 | 2026-12-07: two boxes, as in Guide 01; 104–108°E, 8–13°N for Figure 4, 102–108°E, 9–15°N for Figure 6; names fixed in Phase 2 (record 08) |
+| 1 | The three named points | Proposed by the AI (delegated, record 03): keep the provided Vientiane, Phnom Penh, and Can Tho. Their nearest river cells are 102.625°E 17.875°N (about 1,685 km above the mouth), 104.875°E 11.625°N (about 325 km), and 105.875°E 10.125°N (about 91 km), all on one main-stem path, so they run upstream → middle → near the mouth. Alternative: add a point further upstream, at the cost of a fourth row in Figure 4 | Yes | Researcher approval in Step 1.4 | 2026-12-07, approved: Vientiane, Phnom Penh, Can Tho (record 08) |
+| 2 | The flood day | (a) the provided rule: the day of the highest Original Channel water surface elevation at Phnom Penh, picked by `a01` — follows the run, but the date is known only after it; (b) a fixed date the researcher chooses — stable text, but may miss the peak | Yes | Researcher decision in Step 1.4 | 2026-12-07: Original Channel water-surface peak at Phnom Penh (record 08) |
+| 3 | The delta study area | The provided scripts use two boxes: 104–108°E, 8–13°N (flooded-area sum, Figure 5) and 102–108°E, 9–15°N (high-resolution map, Figure 7). The guide wants one name per area. Options: (a) one box for both; (b) two boxes with two names | Yes | Researcher decision in Step 1.4 | 2026-12-07: two boxes, as in Guide 01; 104–108°E, 8–13°N for Figure 5, 102–108°E, 9–15°N for Figure 7; names fixed in Phase 2 (record 08) |
 | 4 | River network | (a) `nextxy_noedge.nc` (provided; also used by maintained `mek01`): leaves out river networks cut by the map edge, so only 3,453 of the 6,566 deepened cells are simulated; (b) `nextxy.nc` (maintained `mek02`): all 6,566 cells, matching the NetCDF sample the guide asks a tutorial copy to match | Yes | Researcher decision in Step 1.4 | 2026-12-07: `nextxy_noedge.nc`, as in Guide 01 and Tutorial 02 (record 08) |
 | 5 | Time step `DT` | (a) 600 s (provided); (b) 3600 s (maintained `mek02`). Both use adaptive stepping, which may shorten the step. (b) matches the maintained sample; any effect on results or run time is unknown until a run | Yes | Researcher decision in Step 1.4; Phase 3 run time | 2026-12-07: 600 s, as in Guide 01 and Tutorial 02 (record 08) |
-| 6 | How briefly to show where the starting depth comes from | Proposed: one sentence with the rule, max(1.0 m, 0.1 × Q^0.5), and Figure 1; learners do not run the map tool | No | Researcher approval in Step 1.4 | 2026-12-07: one sentence with the rule and Figure 1 (record 09) |
+| 6 | How briefly to show where the starting depth comes from | Proposed: one sentence with the rule, max(1.0 m, 0.1 × Q^0.5), and Figure 2; learners do not run the map tool | No | Researcher approval in Step 1.4 | 2026-12-07: one sentence with the rule and Figure 2 (record 09) |
 | 7 | Run time over 5 minutes | If the two runs plus downscaling exceed 5 minutes: fewer output variables are already used; other options are a longer `DT` (#5) or more threads | No | Phase 3 run | 2026-12-08: 4 threads; about 11.5 min on the test machine accepted; 8 threads was slower (records 23, 26, 27) |
 | 8 | Colour map for figures | Install `cmf_colormap` in `.venv`, or accept the `viridis` fallback. The figures must not change colour map silently between computers | No | Phase 3, before reference figures are approved | 2026-12-07: existing `.venv`, nothing installed; `viridis`, with a printed warning (record 21) |
 

@@ -147,6 +147,9 @@ One short paragraph, no table:
 - **The learner's own figures** from `figure/`, as
   `<img src="figure/…png" width="750" alt="…">`. The reference figures are on
   an appendix page.
+- **Every figure and diagram has a caption,** right below it, including an
+  example figure and an explanation diagram. Diagrams are called figures
+  ("*Figure N.*"), numbered in one sequence with the other figures.
 - **Captions** (italic, starting "*Figure N.*") describe the whole figure:
   each panel, row, or column and where it is; variable and units; how the
   colour scale is set (shared, own, capped, percentiles); every line colour and
@@ -158,6 +161,9 @@ One short paragraph, no table:
   the figure shows, with the run's numbers, and the hydrological reason in
   plain words. Do not describe the figure again (the caption does). Remove any
   exercise the discussion answers.
+- **Point to the figure in the discussion:** tie each number to the colour,
+  line, map, or row that shows it ("No Floodplain (pink line) has sharp
+  spikes"). No sentence that only announces what the next sentences show.
 - **Only what the run shows.** State a finding the figure or a printed value
   shows; give a cause only when the results show it, and otherwise give the
   finding alone. No rough rules ("where the floodplain water is deeper than

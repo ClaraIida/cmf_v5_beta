@@ -92,6 +92,27 @@ What the change does in the model: <code location and relation, marked Verified/
 
 | Figure | Question it answers | Data it reads | Script |
 | --- | --- | --- | --- |
+| 1 | <question> | <file in `out/analysis/`> | <`v01_…`> |
+
+How each figure looks. The researcher approves this before any plotting code is written.
+
+**Figure 1 — <topic>**
+
+- **Panels:** <what each panel shows, in order>
+- **Map area or places:** <named area or points>
+- **Dates:** <day or period>
+- **Colours:** <colour map and range; which panels share a scale; line colour of each experiment>
+- **Labels:** <titles, axis labels, and units>
+- **Approved:** <researcher, YYYY-MM-DD>
+
+### 4.4 Where the scripts and figures come from
+
+Choose reuse, adapt, or create for each one, as "Reuse, adapt, or create" in Section 6 of the guide says.
+
+| Script or figure | Reused, adapted, or new | Source (path, or what was searched) | What changes | Approved (researcher, date) |
+| --- | --- | --- | --- | --- |
+| <`s01_…`> | <adapted> | <original path; copy in `design/provided/<file>`> | <what changes> | <name, YYYY-MM-DD> |
+| <Figure 1> | <new> | <folders searched> | — | <name, YYYY-MM-DD> |
 
 ## 5. Workflow, files, and deliverables
 

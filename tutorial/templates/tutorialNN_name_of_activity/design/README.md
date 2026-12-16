@@ -12,6 +12,7 @@
 | `tutorialNN_tutorial_design.md` | experiment contract (Phase 1, Template A) | Chat AI / agent | no |
 | `tutorialNN_manual_design.md` | teaching plan (Phase 2, Template B) | Chat AI / agent | no |
 | `records/` | development records | researcher / agent | no |
+| `provided/` | unchanged copies of the scripts and figures this tutorial adapts, with their sources | agent | no |
 | `reference/` | complete solutions and the reset script | agent | no |
 
 ## Progress

@@ -109,6 +109,8 @@ The diagram below shows these links on a few cells:
 
 <img src="sample_figure/downstream_links.svg" width="560" alt="Diagram: model cells with their centers, blue downstream links to neighboring cells, all draining toward the main river along the bottom row, and one straight orange nonlocal link that jumps two rows down, passing between the cells it skips">
 
+*Diagram 1. Downstream links on a few model cells, simplified from Figure 1b: grey squares are the cells, blue arrows link a cell center to a neighboring cell, and the orange arrow is a nonlocal link.*
+
 So a river traced through the grid can look broken: a link may jump past neighboring cells, and the real channel may run between cell centers. The map files behind Figure 1 are in [Map files](Tutorial02_Appendices/map_files.md#map-files-behind-figure-1).
 
 **Check the result — drainage area at two sites**
@@ -156,6 +158,8 @@ Each grid cell represents a **unit catchment**, an area that drains to one **out
 The diagram below shows the parts of Figure 1c in a simplified form:
 
 <img src="sample_figure/outlets_bifurcations.svg" width="600" alt="Diagram: irregular catchments over square cells, pink outlet squares, blue main-channel arrows between outlets, a red channel bifurcation, and a green overland bifurcation">
+
+*Diagram 2. Outlets and bifurcations on a few unit catchments, simplified from Figure 1c: pale shapes are the catchments, dashed grey squares the model cells, pink squares the outlets, blue arrows the main channels, the red arrow a channel bifurcation, and the green arrow an overland bifurcation.*
 
 Figure 1c shows the same features on the model's river network in the lower Mekong:
 
@@ -238,7 +242,7 @@ Figure 2 compares the spin-up year with the three years after it, in Default:
 
 *Figure 2. Daily discharge (m³/s) in Default (`mek_default`) at six sites, upstream to delta: Vientiane, Ubon Ratchathani (Mun), Stung Treng, Prek Kdam (Tonle Sap), My Thuan (Tien), and Can Tho (Hau/Bassac). One line per year on a January–December axis: thick dark blue 2000 (spin-up), teal 2001, yellow 2002, red 2003; 29 February 2000 is left out. Below the dashed zero line, water flows against the stored direction. Each panel has its own vertical scale.*
 
-Every year has the same seasons, but the spin-up year differs most at the start: on 1 January 2000 discharge is zero everywhere, because the rivers started empty, while in 2001–2003 they still carry the previous flood (6,300 m³/s to 7,700 m³/s at Can Tho, 2,700 m³/s to 4,000 m³/s at Prek Kdam as the lake drains). By May the 2000 flows have caught up, so the start mainly affects the first dry season. At Prek Kdam, discharge is below zero from about June to September every year: as the Mekong's water level rises, water flows up the Tonle Sap river into the lake, and drains back from October. In the wet season 2000 stands out only at Ubon Ratchathani, where the flood starts about two months earlier and is larger; empty rivers can only make flows smaller, so this comes from 2000's runoff.
+Every year has the same seasons, but the spin-up year (thick dark blue line) differs most at the start: on 1 January 2000 discharge is zero everywhere, because the rivers started empty, while in 2001–2003 they still carry the previous flood (6,300 m³/s to 7,700 m³/s at Can Tho, 2,700 m³/s to 4,000 m³/s at Prek Kdam as the lake drains). By May the 2000 flows have caught up, so the start mainly affects the first dry season. At Prek Kdam, discharge is below zero from about June to September every year: as the Mekong's water level rises, water flows up the Tonle Sap river into the lake, and drains back from October. In the wet season the dark blue line stands out only at Ubon Ratchathani, where the flood starts about two months earlier and is larger; empty rivers can only make flows smaller, so this comes from 2000's runoff.
 
 **Check the numbers — flood peaks at Stung Treng**
 
@@ -403,9 +407,9 @@ The table gives each site's river and what to look for in its panel:
 
 Each site is one 0.25° model cell, not the gauge point: Prek Kdam's gauge is at 104.804°E, 11.821°N, its cell center at 104.875°E, 11.875°N.
 
-Upstream, Default (`mek_default`), No Bifurcation (`mek_nobif`), and Kinematic Wave (`mek_kine`) are almost the same. No Floodplain (`mek_nofld`) has sharp spikes: high water cannot be stored beside the river, so peaks pass higher and faster (about 32,000 m³/s at Vientiane, against 22,000 m³/s in Default) and flows drop sooner.
+Upstream, Default (`mek_default`), No Bifurcation (`mek_nobif`), and Kinematic Wave (`mek_kine`) are almost the same. No Floodplain (`mek_nofld`, pink line) has sharp spikes: high water cannot be stored beside the river, so peaks pass higher and faster (about 32,000 m³/s at Vientiane, against 22,000 m³/s in Default) and flows drop sooner.
 
-At Prek Kdam, Default and No Bifurcation go below zero from June to September: Local Inertial routing ([Part A Section 4](Tutorial_02_Manual_Part_A.md#4-read-the-default-experiment)) lets water flow up into the lake as the Mekong's water level rises, and back from October. Kinematic Wave and No Floodplain send water one way only, so it goes on to the delta instead, and Kinematic Wave carries much more water past Can Tho. In the delta, My Thuan drains only about 1,900 km² of its own and gets its water through bifurcation paths, so only Default carries much there; without bifurcation that water stays on the path through Can Tho, where No Bifurcation's peak is about twice Default's.
+At Prek Kdam, Default and No Bifurcation go below zero from June to September: Local Inertial routing ([Part A Section 4](Tutorial_02_Manual_Part_A.md#4-read-the-default-experiment)) lets water flow up into the lake as the Mekong's water level rises, and back from October. Kinematic Wave and No Floodplain send water one way only, so it goes on to the delta instead, and Kinematic Wave (green line) carries much more water past Can Tho. In the delta, My Thuan drains only about 1,900 km² of its own and gets its water through bifurcation paths, so only Default carries much there; without bifurcation that water stays on the path through Can Tho, where No Bifurcation's peak (orange line) is about twice Default's.
 
 **Think about it — more water into the lake**
 
@@ -433,7 +437,7 @@ Figure 4 maps each experiment's largest 2001 discharge and the differences betwe
 
 *Figure 4. Largest daily discharge in 2001, ignoring direction (m³/s, logarithmic scale; light gray exactly zero, dark gray below 1 m³/s), one column per experiment (Default, No Bifurcation, Kinematic Wave, No Floodplain). Row 1: model grid. Row 2: river network (dashed lines are Default's bifurcations). Row 3: neighboring experiments' difference, left minus right, on main channels. White is sea.*
 
-Rows 1 and 2 look alike: the largest flows depend mostly on how much water each river collects, the same in all four, so they grow down the main stem. Row 3 shows where the settings matter, in the lower Mekong and the delta. Bifurcation (left: Default (`mek_default`) − No Bifurcation (`mek_nobif`)) lowers the largest flows on the delta's main path and the Tonle Sap river and raises them on side branches, which take part of the flood. Local Inertial routing (centre: No Bifurcation − Kinematic Wave (`mek_kine`)) raises them on the Tonle Sap river, while Kinematic Wave sends that water downstream; this map also differs in `LADPSTP`, so it does not isolate the equation. Without floodplains (right: Kinematic Wave − No Floodplain (`mek_nofld`)), the largest flows are bigger almost everywhere, because the flood cannot be stored beside the river. Each cell's maximum is found separately, so maxima need not fall on the same day.
+Rows 1 and 2 look alike: the largest flows depend mostly on how much water each river collects, the same in all four, so they grow down the main stem. Row 3 shows where the settings matter, in the lower Mekong and the delta. Bifurcation (left: Default (`mek_default`) − No Bifurcation (`mek_nobif`)) lowers the largest flows on the delta's main path and the Tonle Sap river (blue) and raises them on side branches (yellow to red), which take part of the flood. Local Inertial routing (centre: No Bifurcation − Kinematic Wave (`mek_kine`)) raises them on the Tonle Sap river (orange to red), while Kinematic Wave sends that water downstream; this map also differs in `LADPSTP`, so it does not isolate the equation. Without floodplains (right: Kinematic Wave − No Floodplain (`mek_nofld`)), the largest flows are bigger almost everywhere (the right map is blue), because the flood cannot be stored beside the river. Each cell's maximum is found separately, so maxima need not fall on the same day.
 
 **Check the numbers — largest bifurcation change**
 

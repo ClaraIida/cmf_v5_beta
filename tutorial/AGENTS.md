@@ -29,6 +29,10 @@ tutorial is in. Do not break these rules:
   that folder.
 - Learner scripts sit at the top of the tutorial folder with `s01_`, `a01_`, or
   `v01_` prefixes. Solutions and the reset script go in `design/reference/`.
+- Every script and figure is reused, adapted, or new, with its source in
+  Section 4.4 of the tutorial design. Originals of adapted files are kept
+  unchanged in `design/provided/`. See "Reuse, adapt, or create" in Section 6 of
+  the guide.
 - Scripts read shared data from `map/` and `inp/`, read tutorial inputs from
   `input/`, and write to `out/` by default. Writing outside the tutorial
   folder is allowed only where the tutorial design names the files and gives

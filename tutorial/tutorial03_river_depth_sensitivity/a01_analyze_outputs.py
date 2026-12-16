@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Compare the Control and Deep Channel runs and save what the figures plot.
+"""Compare the Original Channel and Deep Channel runs and save what the figures plot.
 
 Writes three NetCDF files to out/analysis/:
 - three_points.nc: daily discharge, water depth, and water surface elevation at
   three river points, in both experiments;
 - flooded_area.nc: the daily flooded area of the delta study area, in both
   experiments;
-- flood_day_differences.nc: Deep Channel minus Control on the flood day, the
-  day the Control water surface elevation is highest at Phnom Penh.
+- flood_day_differences.nc: Deep Channel minus Original Channel on the flood day, the
+  day the Original Channel water surface elevation is highest at Phnom Penh.
 """
 
 from __future__ import annotations
@@ -87,7 +87,7 @@ def main() -> None:
     deep_ds, deep = open_outputs("deep_channel")
     for coordinate in ("time", "lat", "lon"):
         if not np.array_equal(control_ds[coordinate].values, deep_ds[coordinate].values):
-            raise ValueError(f"Control and Deep Channel {coordinate} coordinates differ")
+            raise ValueError(f"Original Channel and Deep Channel {coordinate} coordinates differ")
     if control_ds.sizes.get("time") != 366:
         raise ValueError(f"Expected 366 daily records for 2000; got {control_ds.sizes.get('time')}")
 
@@ -107,7 +107,7 @@ def main() -> None:
     for variable in VARIABLES:
         if not np.array_equal(np.isfinite(valid_values(control[variable].isel(time=0))),
                               np.isfinite(valid_values(deep[variable].isel(time=0)))):
-            raise ValueError(f"Control and Deep Channel have different routed cells for {variable}")
+            raise ValueError(f"Original Channel and Deep Channel have different routed cells for {variable}")
 
     # ---- Three river points ----
     names, rows, cols, cell_lon, cell_lat, dist = [], [], [], [], [], []
@@ -173,20 +173,20 @@ def main() -> None:
         "period": "2000-01-01 to 2000-12-31",
     })
 
-    # ---- Deep Channel minus Control on the flood day ----
+    # ---- Deep Channel minus Original Channel on the flood day ----
     diff_vars = {}
     for variable in VARIABLES:
         c = valid_values(control[variable].isel(time=flood_index))
         d = valid_values(deep[variable].isel(time=flood_index))
         diff_vars[f"delta_{variable}"] = (("lat", "lon"), (d - c).astype(np.float32), {
-            "long_name": f"Deep Channel minus Control {variable}",
+            "long_name": f"Deep Channel minus Original Channel {variable}",
             "units": control[variable].attrs.get("units", ""),
         })
     diff_ds = xr.Dataset(diff_vars, coords={"lat": control_ds.lat, "lon": control_ds.lon}, attrs={
-        "title": "Deep Channel minus Control on the flood day",
+        "title": "Deep Channel minus Original Channel on the flood day",
         "flood_day": flood_day.date().isoformat(),
         "flood_day_model_time": flood_time.isoformat(),
-        "flood_day_rule": f"day of the highest Control water surface elevation at {FLOOD_DAY_POINT}",
+        "flood_day_rule": f"day of the highest Original Channel water surface elevation at {FLOOD_DAY_POINT}",
         "control_peak_water_surface_m": peak,
     })
 
@@ -200,7 +200,7 @@ def main() -> None:
     print("[SUCCESS] Both experiments read: 366 daily records each for 2000.")
     for name, lo, la, d in zip(names, cell_lon, cell_lat, dist):
         print(f"[POINT] {name}: model cell {lo:.3f}°E, {la:.3f}°N ({d:.1f} km away)")
-    print(f"[FLOOD DAY] {flood_day:%d %B %Y}: the Control water surface elevation at {FLOOD_DAY_POINT} "
+    print(f"[FLOOD DAY] {flood_day:%d %B %Y}: the Original Channel water surface elevation at {FLOOD_DAY_POINT} "
           f"is highest that day ({peak:.2f} m).")
     print(f"[AREA] Delta study area {a['west']:.0f}–{a['east']:.0f}°E, {a['south']:.0f}–{a['north']:.0f}°N: "
           f"{int(inside.sum())} cells")

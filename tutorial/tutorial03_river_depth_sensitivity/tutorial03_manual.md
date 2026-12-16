@@ -1,12 +1,12 @@
 # Tutorial03: Deepen every river channel by 3 m and compare the river and floods
 
-In this tutorial, you make every river channel in the Mekong map 3 m deeper. You run the model for 2000 with each map. Then you compare the two runs in six figures.
+In this tutorial, you make every river channel in the Mekong map 3 m deeper. You run the model for 2000 with each map. Then you compare the two runs in Figures 2 to 7.
 
 By the end of Tutorial03 you will be able to:
 
 - Explain where the starting depth of each river channel comes from.
 - Make a river-depth map with every channel 3 m deeper, without a change to the shared map.
-- Make a second experiment from a copy of the Control run script.
+- Make a second experiment from a copy of the Original Channel run script.
 - Check that the two experiments differ only in the river-depth map.
 - Compare the drop in water surface elevation with the 3 m deepening, from upstream to near the river mouth.
 - Explain how deeper channels change the flooded area.
@@ -55,9 +55,9 @@ source .venv/bin/activate
 
 `cmf_root` and `t03` exist only in this terminal. If you open a new terminal, set them again.
 
-| Experiment (`PROJ`) | Script | Difference from Control |
+| Experiment (`PROJ`) | Script | Difference from the Original Channel |
 | --- | --- | --- |
-| Control (`control`) | `s02_run_control.sh` | — |
+| Original Channel (`control`) | `s02_run_control.sh` | — |
 | Deep Channel (`deep_channel`) | `s03_run_deep_channel.sh`, which you make | every river channel 3 m deeper |
 
 Keep these questions in mind. Section 10 answers them. After you make every channel 3 m deeper:
@@ -88,9 +88,11 @@ Do not mix up the channel depth and the water depth:
 
 When you add 3 m to the channel depth, the bed goes down by 3 m. The bank top stays at the same height. The model then measures the water depth from the lower bed.
 
-The diagram shows one channel across the river. It shows the two depths and the lower bed of Deep Channel.
+Figure 1 shows one channel across the river. It shows the two depths and the lower bed of the Deep Channel.
 
-<img src="appendices/reference_figures/tutorial03_diagram01_channel_cross_section.svg" width="600" alt="Diagram: a river channel across the river, showing the bank top, the bed, channel depth from bank top to bed, water depth from bed to water surface, and the Deep Channel bed 3 m lower">
+<img src="appendices/reference_figures/tutorial03_diagram01_channel_cross_section.svg" width="720" alt="Figure 1: a river channel across the river, showing the bank top, the bed, channel depth from bank top to bed, water depth from bed to water surface, and the Deep Channel bed 3 m lower">
+
+*Figure 1. One river channel across the river, in the Original Channel and the Deep Channel. The dashed orange line is the Deep Channel bed.*
 
 **Find the river-depth map**
 
@@ -172,7 +174,7 @@ Without the minimum, a stream with 1 m³/s gets a channel of only 0.1 m depth. E
 ### Learning Check
 
 - [ ] I can explain why most channels are 1.0 m deep but those near the river mouth are 10.8 m, using the map tools' settings.
-- [ ] I can explain the difference between the channel depth and the water depth, using the diagram.
+- [ ] I can explain the difference between the channel depth and the water depth, using Figure 1.
 
 ## 3. Deepen the river channels
 
@@ -240,14 +242,14 @@ You can also put the 3 m into the map tools' formula, as `HO=3.0`. The formula a
 
 ## 4. Run both experiments
 
-`s02_run_control.sh` runs Control. The user settings at the top of the script hold two lines that you change:
+`s02_run_control.sh` runs the Original Channel. The user settings at the top of the script hold two lines that you change:
 
 - `PROJ`, the experiment name. It also gives the name of the output folder, `out/<PROJ>/`.
 - `RIVHGT`, the river-depth map. The script gives this map to the model.
 
-Deep Channel is a copy of the script with these two lines changed.
+The Deep Channel is a copy of the script with these two lines changed.
 
-**Step 1 — copy the Control run script**
+**Step 1 — copy the Original Channel run script**
 
 ```bash
 cd "${t03}"
@@ -303,7 +305,7 @@ diff s02_run_control.sh s03_run_deep_channel.sh
 
 Only the experiment name and the river-depth map are different, so all differences between the two runs come from the deeper channels.
 
-**Step 4 — run Control (`control`)**
+**Step 4 — run the Original Channel (`control`)**
 
 Both experiments run from 1 January 2000 to 1 January 2001. Both start with empty rivers (a cold start). On the test computer, each run took 113 s to 389 s.
 
@@ -326,7 +328,7 @@ bash s02_run_control.sh
 
 <br>
 
-**Step 5 — run Deep Channel (`deep_channel`)**
+**Step 5 — run the Deep Channel (`deep_channel`)**
 
 ```bash
 cd "${t03}"
@@ -347,7 +349,7 @@ bash s03_run_deep_channel.sh
 
 <br>
 
-**Step 6 — list the Control output**
+**Step 6 — list the Original Channel output**
 
 ```bash
 cd "${t03}"
@@ -402,7 +404,7 @@ From the same empty start, the deeper channels need more water before they are f
 
 ### Learning Check
 
-- [ ] I can make an experiment that is different from Control only in the river depth (copy `s02_run_control.sh`, edit `PROJ` and `RIVHGT`, check with `diff`).
+- [ ] I can make an experiment that is different from the Original Channel only in the river depth (copy `s02_run_control.sh`, edit `PROJ` and `RIVHGT`, check with `diff`).
 - [ ] I can explain why the copy must change `PROJ` and `RIVHGT`, using the two output folders.
 
 ## 5. Analyse and plot the runs
@@ -424,7 +426,7 @@ python a01_analyze_outputs.py
 [POINT] Vientiane: model cell 102.625°E, 17.875°N (6.1 km away)
 [POINT] Phnom Penh: model cell 104.875°E, 11.625°N (9.4 km away)
 [POINT] Can Tho: model cell 105.875°E, 10.125°N (11.3 km away)
-[FLOOD DAY] 21 September 2000: the Control water surface elevation at Phnom Penh is highest that day (12.50 m).
+[FLOOD DAY] 21 September 2000: the Original Channel water surface elevation at Phnom Penh is highest that day (12.50 m).
 [AREA] Delta study area 104–108°E, 8–13°N: 210 cells
 [SUCCESS] Wrote .../tutorial/tutorial03_river_depth_sensitivity/out/analysis/three_points.nc, flooded_area.nc, and flood_day_differences.nc
 ```
@@ -435,7 +437,7 @@ python a01_analyze_outputs.py
 
 The script read all days of 2000 in each experiment. It took the river data at three points from the nearest model cells.
 
-The script also selected the flood day, 21 September 2000. On this day, the Control water surface elevation at Phnom Penh is the highest of the year (12.50 m). The sections below compare the two experiments on this day.
+The script also selected the flood day, 21 September 2000. On this day, the Original Channel water surface elevation at Phnom Penh is the highest of the year (12.50 m). The sections below compare the two experiments on this day.
 
 | Point | Model cell | Distance from the place to the cell centre | Position on the river |
 | --- | --- | --- | --- |
@@ -443,22 +445,7 @@ The script also selected the flood day, 21 September 2000. On this day, the Cont
 | Phnom Penh | 104.875°E, 11.625°N | 9.4 km | the Tonle Sap river joins here, and the river divides for the first time; about 325 km from the river mouth |
 | Can Tho | 105.875°E, 10.125°N | 11.3 km | in the delta, about 91 km from the river mouth |
 
-**Find the three points**
-
-You mapped these places in Tutorial02. Find Vientiane, Phnom Penh, and Can Tho on its location map:
-
-<img src="../tutorial02-mekong_netcdf_4exp/sample_figure/f01a-upstream_area.png" width="450" alt="Tutorial02 Figure 1a: upstream drainage area of each cell, with the Tutorial02 stations marked">
-
-*Tutorial02 Figure 1a. Upstream drainage area (km²) of each cell, with the Tutorial02 stations marked.*
-
-<details>
-<summary>Check your answer</summary>
-
-Vientiane and Can Tho are Tutorial02 stations. Phnom Penh is the cell immediately south of Prek Kdam. In the river network of the model, the Tonle Sap river at Prek Kdam flows into this cell. A side channel flows out of this cell to the delta. All three points are on the main river, from upstream to downstream.
-
-</details>
-
-<br>
+Figure 3, in Section 7, shows the three points on a map.
 
 **Step 2 — draw the flood depth again at a finer resolution**
 
@@ -510,12 +497,12 @@ python v01_plot_results.py
 
 ```text
 [WARNING] cmf_colormap is not installed in this Python environment; figures use the viridis colour map instead of shade_rainbow.
-[SUCCESS] Wrote .../tutorial/tutorial03_river_depth_sensitivity/out/figures/tutorial03_fig01_channel_depth.png
-[SUCCESS] Wrote .../tutorial/tutorial03_river_depth_sensitivity/out/figures/tutorial03_fig02_water_at_three_points.png
-[SUCCESS] Wrote .../tutorial/tutorial03_river_depth_sensitivity/out/figures/tutorial03_fig03_control_flood_day.png
-[SUCCESS] Wrote .../tutorial/tutorial03_river_depth_sensitivity/out/figures/tutorial03_fig04_flood_day_differences.png
-[SUCCESS] Wrote .../tutorial/tutorial03_river_depth_sensitivity/out/figures/tutorial03_fig05_flooded_area.png
-[SUCCESS] Wrote .../tutorial/tutorial03_river_depth_sensitivity/out/figures/tutorial03_fig06_flood_depth_fine.png
+[SUCCESS] Wrote .../tutorial/tutorial03_river_depth_sensitivity/out/figures/tutorial03_fig02_channel_depth.png
+[SUCCESS] Wrote .../tutorial/tutorial03_river_depth_sensitivity/out/figures/tutorial03_fig03_water_at_three_points.png
+[SUCCESS] Wrote .../tutorial/tutorial03_river_depth_sensitivity/out/figures/tutorial03_fig04_control_flood_day.png
+[SUCCESS] Wrote .../tutorial/tutorial03_river_depth_sensitivity/out/figures/tutorial03_fig05_flood_day_differences.png
+[SUCCESS] Wrote .../tutorial/tutorial03_river_depth_sensitivity/out/figures/tutorial03_fig06_flooded_area.png
+[SUCCESS] Wrote .../tutorial/tutorial03_river_depth_sensitivity/out/figures/tutorial03_fig07_flood_depth_fine.png
 ```
 
 </details>
@@ -532,15 +519,15 @@ The script wrote six figures to `out/figures/`. The sections below show them. If
 
 This figure shows the map that you changed.
 
-<img src="out/figures/tutorial03_fig01_channel_depth.png" width="750" alt="Figure 1: channel depth of the shared and Deep Channel maps, and their difference">
+<img src="out/figures/tutorial03_fig02_channel_depth.png" width="100%" alt="Figure 2: channel depth of the shared and Deep Channel maps, and their difference">
 
-*Figure 1. Channel depth before and after the deepening. The two maps on the left share one colour scale, from the 1st to the 99th percentile of the shared map. The deepest Deep Channel channels show in the top colour. Blank cells have no river channel.*
+*Figure 2. Channel depth before and after the deepening. Left: the shared map (Original Channel). Middle: the Deep Channel map. These two maps share one colour scale, from the 1st to the 99th percentile of the shared map; the deepest channels of the Deep Channel show in the top colour. Right: the Deep Channel minus the Original Channel. Blank cells have no river channel.*
 
 Every river cell has a channel, so the maps have colour on almost all land, not only along the large rivers.
 
-Most channels have the 1.0 m minimum depth (Section 2). Only rivers with a long-term mean discharge of more than 100 m³/s get a deeper channel. The deepest channels are near the river mouth, where the river has the most water.
+In the left map, most cells are in the bottom colour of the colour bar: most channels have the 1.0 m minimum depth (Section 2). Only rivers with a long-term mean discharge of more than 100 m³/s get a deeper channel, so only the large rivers stand out as lines of brighter colour. The deepest channels are near the river mouth, where the river has the most water.
 
-Deep Channel adds exactly 3.00 m to all channels. The channel depth is now 4.00 m to 13.85 m. At the three points, the channel depth changes:
+The Deep Channel adds exactly 3.00 m to all channels, so the map on the right is the same dark red everywhere. The channel depth is now 4.00 m to 13.85 m. At the three points, the channel depth changes:
 
 - Vientiane: from 6.04 m to 9.04 m.
 - Phnom Penh: from 10.75 m to 13.75 m.
@@ -564,7 +551,7 @@ Four times as much water, and about 28 % more water (3.00 m ÷ 10.85 m). The sam
 
 ### Learning Check
 
-- [ ] I can explain why the deepest channels are near the river mouth, using Figure 1 and the map tools' settings.
+- [ ] I can explain why the deepest channels are near the river mouth, using Figure 2 and the map tools' settings.
 - [ ] I can explain why 3 m matters more for a small river than for the main river, using the water each channel holds.
 
 ## 7. Follow the water surface elevation
@@ -573,13 +560,13 @@ Four times as much water, and about 28 % more water (3.00 m ÷ 10.85 m). The sam
 
 In these files, the discharge is a mean value for each day. The water depth and the water surface elevation are values at the end of each day.
 
-This figure shows the river at the three points through 2000, from upstream to near the river mouth.
+This figure shows where the three points are, and the river at each point through 2000, from upstream to near the river mouth.
 
-<img src="out/figures/tutorial03_fig02_water_at_three_points.png" width="750" alt="Figure 2: discharge, water depth, and water surface elevation through 2000 at Vientiane, Phnom Penh, and Can Tho">
+<img src="out/figures/tutorial03_fig03_water_at_three_points.png" width="100%" alt="Figure 3: map of the three points, and discharge, water depth, and water surface elevation through 2000 at Vientiane, Phnom Penh, and Can Tho">
 
-*Figure 2. The river at three points through 2000, from upstream (top row) to downstream (bottom row). Each panel has its own vertical scale.*
+*Figure 3. Where the three points are, and the river at each point through 2000. Left: one row of graphs for each point, from upstream (top row) to near the river mouth (bottom row). The columns show discharge, water depth, and water surface elevation. Blue line: the Original Channel. Orange line: the Deep Channel. Right: the three points on the map of upstream drainage area. Each graph has its own vertical scale.*
 
-The water surface elevation is the bed elevation plus the water depth (see the diagram in Section 2). The bed goes down by 3 m, so the drop in water surface elevation is 3 m minus the increase in water depth.
+The water surface elevation is the bed elevation plus the water depth (see Figure 1 in Section 2). The bed goes down by 3 m, so the drop in water surface elevation is 3 m minus the increase in water depth.
 
 | Point | Increase in water depth (mean over 2000) | Drop in water surface elevation (mean over 2000) |
 | --- | --- | --- |
@@ -587,7 +574,7 @@ The water surface elevation is the bed elevation plus the water depth (see the d
 | Phnom Penh | 2.43 m | 0.57 m |
 | Can Tho | 2.74 m | 0.26 m |
 
-Upstream, the discharge does not change, so the water depth does not change. Downstream, less water goes onto the floodplain and more water flows in the channel. This deeper water fills most of the 3 m.
+In the water-surface-elevation graphs (third column) of Figure 3, the orange line (Deep Channel) is below the blue line (Original Channel) at all three points, but the gap narrows towards the river mouth. Upstream at Vientiane, the yearly mean discharge does not change, so the water depth changes little: the two lines are close in the discharge and water-depth graphs. Downstream, less water goes onto the floodplain and more water flows in the channel. This deeper water fills most of the 3 m.
 
 **Check the numbers — the three points on the flood day**
 
@@ -602,9 +589,9 @@ for point in p.point.values:
     c = p.sel(experiment="control", point=point)
     d = p.sel(experiment="deep_channel", point=point)
     print(f"{point}:")
-    print(f"  Water depth:             Control {float(c.rivdph):.2f} m, Deep Channel {float(d.rivdph):.2f} m")
-    print(f"  Water surface elevation: Control {float(c.sfcelv):.2f} m, Deep Channel {float(d.sfcelv):.2f} m")
-    print(f"  Discharge:               Control {float(c.outflw):.0f} m3/s, Deep Channel {float(d.outflw):.0f} m3/s")
+    print(f"  Water depth:             Original Channel {float(c.rivdph):.2f} m, Deep Channel {float(d.rivdph):.2f} m")
+    print(f"  Water surface elevation: Original Channel {float(c.sfcelv):.2f} m, Deep Channel {float(d.sfcelv):.2f} m")
+    print(f"  Discharge:               Original Channel {float(c.outflw):.0f} m3/s, Deep Channel {float(d.outflw):.0f} m3/s")
 PY
 ```
 
@@ -619,20 +606,22 @@ On the flood day at Phnom Penh:
 
 ```text
 Vientiane:
-  Water depth:             Control 9.85 m, Deep Channel 8.65 m
-  Water surface elevation: Control 161.71 m, Deep Channel 157.51 m
-  Discharge:               Control 11410 m3/s, Deep Channel 9079 m3/s
+  Water depth:             Original Channel 9.85 m, Deep Channel 8.65 m
+  Water surface elevation: Original Channel 161.71 m, Deep Channel 157.51 m
+  Discharge:               Original Channel 11410 m3/s, Deep Channel 9079 m3/s
 Phnom Penh:
-  Water depth:             Control 19.95 m, Deep Channel 22.33 m
-  Water surface elevation: Control 12.50 m, Deep Channel 11.88 m
-  Discharge:               Control 54900 m3/s, Deep Channel 57347 m3/s
+  Water depth:             Original Channel 19.95 m, Deep Channel 22.33 m
+  Water surface elevation: Original Channel 12.50 m, Deep Channel 11.88 m
+  Discharge:               Original Channel 54900 m3/s, Deep Channel 57347 m3/s
 Can Tho:
-  Water depth:             Control 13.12 m, Deep Channel 15.72 m
-  Water surface elevation: Control 2.98 m, Deep Channel 2.58 m
-  Discharge:               Control 20106 m3/s, Deep Channel 26653 m3/s
+  Water depth:             Original Channel 13.12 m, Deep Channel 15.72 m
+  Water surface elevation: Original Channel 2.98 m, Deep Channel 2.58 m
+  Discharge:               Original Channel 20106 m3/s, Deep Channel 26653 m3/s
 ```
 
 The water is 2.38 m deeper, and the water surface elevation is 0.62 m lower: −3.00 m + 2.38 m = −0.62 m.
+
+At Vientiane, the drop on this day is 4.20 m, more than 3 m. The discharge is 2,331 m³/s lower, so the water is 1.20 m shallower. The deeper channels pass the water earlier: at Vientiane, the Deep Channel discharge is higher in June and July and lower from August to October, with the same yearly mean.
 
 </details>
 
@@ -653,41 +642,45 @@ This run cannot separate the two causes. A run with a different water level at t
 
 ### Learning Check
 
-- [ ] I can explain why the water surface elevation does or does not drop by the full 3 m, using Figure 2 and the relation above.
+- [ ] I can explain why the water surface elevation does or does not drop by the full 3 m, using Figure 3 and the relation above.
+- [ ] I can find the point where the water surface elevation drops the least, using the water-surface-elevation graphs of Figure 3.
 
 ## 8. Map the flood day
 
 **Where in the basin is the water on the flood day, and where does the deepening change it?**
 
-The first figure shows only Control on the flood day.
+Figure 4 shows only the Original Channel on the flood day.
 
-<img src="out/figures/tutorial03_fig03_control_flood_day.png" width="750" alt="Figure 3: Control discharge, water depth, water surface elevation, and flooded fraction on 21 September 2000">
+<img src="out/figures/tutorial03_fig04_control_flood_day.png" width="700" alt="Figure 4: Original Channel discharge, water depth, water surface elevation, and flooded fraction on 21 September 2000">
 
-*Figure 3. Control on the flood day. Each map has its own colour scale, from its 1st to its 99th percentile (flooded fraction: 0 to 1). Blank cells are not simulated.*
+*Figure 4. The Original Channel on the flood day. Each map has its own colour scale, from its 1st to its 99th percentile (flooded fraction: 0 to 1). Blank cells are not simulated.*
 
-On the flood day in Control:
+On the flood day in the Original Channel:
 
-- 70 cells are more than half flooded. One cell, at 103.875°E, 13.125°N, is fully flooded.
-- The largest discharge is 62,660 m³/s, at 105.375°E, 11.875°N.
-- The largest water depth is 27.75 m, at 106.125°E, 12.625°N.
+- In the discharge map, the Mekong main river is a line in the top colour of the colour bar. The largest discharge is 62,660 m³/s, at 105.375°E, 11.875°N, near Phnom Penh.
+- In the water-depth map, the same main rivers are in the top colour. The largest water depth is 27.75 m, at 106.125°E, 12.625°N.
+- The water-surface-elevation map looks like a map of the land height: the top colour is in the mountains in the north (up to 5,062 m), and the bottom colour is near the river mouth (0 m). The water surface elevation is the bed elevation plus the water depth, and the bed elevation is much larger than the water depth.
+- In the flooded-fraction map, almost all cells are in the bottom colour. Only the cells around the Tonle Sap lake and in the delta are bright: 70 cells are more than half flooded. One cell, at 103.875°E, 13.125°N, in the Tonle Sap lake, is fully flooded.
 
-The second figure shows the difference between Deep Channel and Control on the same day.
+Figure 5 shows the difference between the Deep Channel and the Original Channel on the same day.
 
-<img src="out/figures/tutorial03_fig04_flood_day_differences.png" width="750" alt="Figure 4: Deep Channel minus Control on 21 September 2000 for discharge, water depth, water surface elevation, and flooded fraction">
+<img src="out/figures/tutorial03_fig05_flood_day_differences.png" width="700" alt="Figure 5: Deep Channel minus Original Channel on 21 September 2000 for discharge, water depth, water surface elevation, and flooded fraction">
 
-*Figure 4. Deep Channel minus Control on the flood day. The scale of each map is symmetric about zero. The scale stops at the 98th percentile of the absolute differences (the value in the colour-bar label). Larger differences show in the end colour. Blank cells are not simulated.*
+*Figure 5. Deep Channel minus Original Channel on the flood day. The scale of each map is symmetric about zero. The scale stops at the 98th percentile of the absolute differences (the value in the colour-bar label). Larger differences show in the end colour. Blank cells are not simulated.*
 
-The water surface elevation is lower in Deep Channel in 3,394 of the 3,453 simulated cells. The drop in water surface elevation is:
+In Figure 5, blue cells are lower in the Deep Channel, and red cells are higher.
+
+The water-surface-elevation map is blue almost everywhere: the water surface elevation is lower in 3,394 of the 3,453 simulated cells. The drop is:
 
 - less than 3.00 m in 1,431 cells,
 - about 3.00 m in 1,190 cells,
 - more than 3.00 m in 773 cells.
 
-The water depth and the discharge change in the two directions. The water depth is higher in 1,931 cells. The discharge is lower in 2,140 cells. The flooded fraction is lower in 2,316 cells and higher in only 15 cells.
+The water-depth and discharge maps have both colours. The water depth is higher (red) in 1,931 cells. The discharge is lower (blue) in 2,140 cells. The flooded-fraction map is blue in 2,316 cells and red in only 15 cells.
 
 **Check the numbers — the discharge changes in the two directions**
 
-This command counts the cells where the discharge of Deep Channel is higher or lower on the flood day, from `out/analysis/flood_day_differences.nc`. It also prints the colour limit of Figure 4:
+This command counts the cells where the discharge of the Deep Channel is higher or lower on the flood day, from `out/analysis/flood_day_differences.nc`. It also prints the colour limit of Figure 5:
 
 ```bash
 cd "${t03}"
@@ -698,12 +691,12 @@ d = xr.open_dataset("out/analysis/flood_day_differences.nc")["delta_outflw"].val
 d = d[np.isfinite(d)]
 print("Cells where Deep Channel's discharge is higher:", int((d > 0).sum()), " lower:", int((d < 0).sum()))
 print(f"Discharge difference: from {d.min():.0f} m3/s to {d.max():.0f} m3/s")
-print(f"Colour cap in Figure 4: {np.percentile(np.abs(d), 98):.0f} m3/s")
+print(f"Colour cap in Figure 5: {np.percentile(np.abs(d), 98):.0f} m3/s")
 PY
 ```
 
 - Is the discharge lower or higher in more cells?
-- What does the colour limit hide in the discharge map of Figure 4?
+- What does the colour limit hide in the discharge map of Figure 5?
 
 <details>
 <summary>Check your answer</summary>
@@ -711,7 +704,7 @@ PY
 ```text
 Cells where Deep Channel's discharge is higher: 1130  lower: 2140
 Discharge difference: from -5011 m3/s to 6547 m3/s
-Colour cap in Figure 4: 1804 m3/s
+Colour cap in Figure 5: 1804 m3/s
 ```
 
 The discharge is lower in about twice as many cells. Some differences are up to 6,547 m³/s, much more than the 1,804 m³/s limit. The map shows all of them in the end colour, so it hides how large they are.
@@ -732,7 +725,7 @@ q = xr.open_dataset("out/analysis/three_points.nc")["outflw"].mean("day")
 for point in q.point.values:
     c = float(q.sel(experiment="control", point=point))
     d = float(q.sel(experiment="deep_channel", point=point))
-    print(f"{point}: yearly mean discharge Control {c:.0f} m3/s, Deep Channel {d:.0f} m3/s ({100 * (d - c) / c:+.0f}%)")
+    print(f"{point}: yearly mean discharge Original Channel {c:.0f} m3/s, Deep Channel {d:.0f} m3/s ({100 * (d - c) / c:+.0f}%)")
 PY
 ```
 
@@ -742,12 +735,12 @@ The runoff is the same in the two runs. Where does the extra water at Can Tho co
 <summary>Think about it, then open</summary>
 
 ```text
-Vientiane: yearly mean discharge Control 5055 m3/s, Deep Channel 5055 m3/s (+0%)
-Phnom Penh: yearly mean discharge Control 17544 m3/s, Deep Channel 17889 m3/s (+2%)
-Can Tho: yearly mean discharge Control 9265 m3/s, Deep Channel 11534 m3/s (+24%)
+Vientiane: yearly mean discharge Original Channel 5055 m3/s, Deep Channel 5055 m3/s (+0%)
+Phnom Penh: yearly mean discharge Original Channel 17544 m3/s, Deep Channel 17889 m3/s (+2%)
+Can Tho: yearly mean discharge Original Channel 9265 m3/s, Deep Channel 11534 m3/s (+24%)
 ```
 
-The extra water is not new water. About 24 % more water flows past Can Tho, but the runoff is the same. So in Control, this water reaches the sea along a different branch of the delta. The deeper channels change how the delta divides its water. This run does not show which branch gets less water.
+The extra water is not new water. About 24 % more water flows past Can Tho, but the runoff is the same. So in the Original Channel, this water reaches the sea along a different branch of the delta. The deeper channels change how the delta divides its water. This run does not show which branch gets less water.
 
 </details>
 
@@ -755,9 +748,9 @@ The extra water is not new water. About 24 % more water flows past Can Tho, but 
 
 ### Learning Check
 
-- [ ] I can explain what the water-surface-elevation map of Figure 3 adds to its water-depth map, using the relation from Section 7.
-- [ ] I can find where the water surface elevation drops by less than 3 m on the flood day, using Figure 4.
-- [ ] I can explain why more water flows past Can Tho in Deep Channel with the same runoff, using the yearly mean discharge.
+- [ ] I can explain what the water-surface-elevation map of Figure 4 adds to its water-depth map, using the relation from Section 7.
+- [ ] I can find where the water surface elevation drops by less than 3 m on the flood day, using Figure 5.
+- [ ] I can explain why more water flows past Can Tho in the Deep Channel with the same runoff, using the yearly mean discharge.
 
 ## 9. Measure flooding in the delta
 
@@ -772,21 +765,21 @@ Catchments have different sizes, so the same fraction can give very different ar
 
 The delta study area is the box from 104°E to 108°E and from 8°N to 13°N. A cell is in the box when its centre is in the box. The box has 210 cells. This figure shows the flooded fraction and the flooded area on the flood day, and the flooded area of the delta study area through 2000.
 
-<img src="out/figures/tutorial03_fig05_flooded_area.png" width="750" alt="Figure 5: flooded fraction and flooded area on 21 September 2000, and the flooded area of the delta study area through 2000">
+<img src="out/figures/tutorial03_fig06_flooded_area.png" width="700" alt="Figure 6: flooded fraction and flooded area on 21 September 2000, and the flooded area of the delta study area through 2000">
 
-*Figure 5. Flooding on the flood day and through 2000. The two maps in the middle use the same colour scale, up to the 99th percentile of the two maps. Blank cells are not simulated.*
+*Figure 6. Flooding on the flood day and through 2000. Top row: the flooded fraction (0 to 1). Middle row: the flooded area of each cell, up to the 99th percentile of the two maps. The two maps in each row share the colour bar on the right. The dashed box is the delta study area. Bottom: the flooded area of the delta study area through 2000; blue line: the Original Channel, orange line: the Deep Channel. Blank cells are not simulated.*
 
-On the flood day, the flooded area in the delta study area is 34,383 km² in Deep Channel and 38,149 km² in Control. This is 3,766 km² less, because the deeper channels hold more water before the water goes onto the floodplain.
+Inside the dashed box, the flooded area on the flood day is 34,383 km² in the Deep Channel and 38,149 km² in the Original Channel. This is 3,766 km² less, because the deeper channels hold more water before the water goes onto the floodplain.
 
-Control's flooded area peaks later and higher: 38,781 km² on 13 October. Deep Channel's flooded area peaks on 20 September, at 34,538 km². After the peak, Deep Channel's flooded area shrinks faster. The difference increases to 8,775 km² on 15 November. On 31 December, the flooded area is 3,783 km² in Deep Channel and 9,443 km² in Control.
+In the graph at the bottom of Figure 6, the Original Channel (blue line) peaks later and higher: 38,781 km² on 13 October. The Deep Channel (orange line) peaks on 20 September, at 34,538 km². After the peak, the orange line falls faster. The difference increases to 8,775 km² on 15 November. On 31 December, the flooded area is 3,783 km² in the Deep Channel and 9,443 km² in the Original Channel.
 
 The lower Mekong map area is the box from 102°E to 108°E and from 9°N to 15°N. This figure shows the flood depth in this box on 1-minute land heights.
 
-<img src="out/figures/tutorial03_fig06_flood_depth_fine.png" width="750" alt="Figure 6: flood depth at 1-minute resolution in the lower Mekong map area on 21 September 2000, Control and Deep Channel">
+<img src="out/figures/tutorial03_fig07_flood_depth_fine.png" width="800" alt="Figure 7: flood depth at 1-minute resolution in the lower Mekong map area on 21 September 2000, Original Channel and Deep Channel">
 
-*Figure 6. Flood depth at 1-minute resolution on the flood day. The two maps use the same colour scale, from 0 m to the 98th percentile of the two maps. Light grey: pixels with no value.*
+*Figure 7. Flood depth at 1-minute resolution on the flood day. The two maps use the same colour scale, from 0 m to the 98th percentile of the two maps. Light grey: pixels with no value.*
 
-On the flood day, 95,543 pixels have a value. Of these pixels, 21,926 are flooded in Deep Channel and 23,645 in Control. The maximum flood depth is 16.00 m in Deep Channel and 17.54 m in Control.
+In both maps, the flood shows as shapes of colour on the land: the Tonle Sap lake, the main river, and the delta. The rest of the land is in the bottom colour, not flooded. The shapes in the Deep Channel are a little smaller, most clearly in the delta. On the flood day, 95,543 pixels have a value. Of these pixels, 21,926 are flooded in the Deep Channel and 23,645 in the Original Channel. The maximum flood depth is 16.00 m in the Deep Channel and 17.54 m in the Original Channel.
 
 **Open question — the edges of the delta study area**
 
@@ -801,9 +794,9 @@ The 3,766 km² is for this box only, not for the full delta. The edges of the bo
 
 ### Learning Check
 
-- [ ] I can explain why I add the flooded areas (fraction × catchment area), not the fractions, for the delta study area, using Figure 5.
-- [ ] I can explain how long the delta study area stays flooded after the peak in each experiment, using the time series in Figure 5.
-- [ ] I can explain why Figure 6 shows the flooding as shapes on the land, not as a fraction of each cell, using Figures 5 and 6.
+- [ ] I can explain why I add the flooded areas (fraction × catchment area), not the fractions, for the delta study area, using Figure 6.
+- [ ] I can explain how long the delta study area stays flooded after the peak in each experiment, using the time series in Figure 6.
+- [ ] I can explain why Figure 7 shows the flooding as shapes on the land, not as a fraction of each cell, using Figures 6 and 7.
 
 ## 10. Summary and open questions
 
@@ -823,10 +816,10 @@ for name, label in (("outflw", "Discharge (mean of all cells)"), ("sfcelv", "Wat
     d = float(xr.open_dataset(f"out/deep_channel/o_{name}2000.nc")[name].mean())
     unit = "m3/s" if name == "outflw" else "m"
     share = f" ({100 * (d - c) / c:+.0f}%)" if name == "outflw" else ""
-    print(f"{label}: Control {c:.2f} {unit}, Deep Channel {d:.2f} {unit}, change {d - c:+.2f} {unit}{share}")
+    print(f"{label}: Original Channel {c:.2f} {unit}, Deep Channel {d:.2f} {unit}, change {d - c:+.2f} {unit}{share}")
 fc = (xr.open_dataset("out/control/o_fldfrc2000.nc")["fldfrc"] * area).sum(["lat", "lon"]).mean() / 1e6
 fd = (xr.open_dataset("out/deep_channel/o_fldfrc2000.nc")["fldfrc"] * area).sum(["lat", "lon"]).mean() / 1e6
-print(f"Flooded area (whole map, mean over 2000): Control {float(fc):.0f} km2, Deep Channel {float(fd):.0f} km2, change {100 * float(fd - fc) / float(fc):+.0f}%")
+print(f"Flooded area (whole map, mean over 2000): Original Channel {float(fc):.0f} km2, Deep Channel {float(fd):.0f} km2, change {100 * float(fd - fc) / float(fc):+.0f}%")
 PY
 ```
 
@@ -839,9 +832,9 @@ Go back to the questions of Section 1:
 <summary>Check your answer</summary>
 
 ```text
-Discharge (mean of all cells): Control 493.79 m3/s, Deep Channel 501.55 m3/s, change +7.75 m3/s (+2%)
-Water surface elevation (mean of all cells): Control 565.17 m, Deep Channel 562.79 m, change -2.37 m
-Flooded area (whole map, mean over 2000): Control 37582 km2, Deep Channel 26125 km2, change -30%
+Discharge (mean of all cells): Original Channel 493.79 m3/s, Deep Channel 501.55 m3/s, change +7.75 m3/s (+2%)
+Water surface elevation (mean of all cells): Original Channel 565.17 m, Deep Channel 562.79 m, change -2.37 m
+Flooded area (whole map, mean over 2000): Original Channel 37582 km2, Deep Channel 26125 km2, change -30%
 ```
 
 The flooded area changes the most (30 %). The discharge changes the least (2 %). The water surface elevation goes down by 2.37 m on average, which is most of the 3 m.
@@ -852,11 +845,11 @@ The flooded area changes the most (30 %). The discharge changes the least (2 %).
 
 | Output | Effect of 3 m deeper channels | Figure |
 | --- | --- | --- |
-| Channel depth | +3.00 m in all 6,566 river cells | 1 |
-| Water surface elevation | on 21 September 2000: 4.20 m lower at Vientiane, 0.62 m lower at Phnom Penh, 0.41 m lower at Can Tho; 2.37 m lower on average over the full map and 2000 | 2, 4 |
-| Discharge | on 21 September 2000: lower in 2,140 cells, higher in 1,130 cells; 2 % higher on average over the full map and 2000 | 4 |
-| Flooded area | 3,766 km² less in the delta study area on 21 September 2000; 30 % less on average over the full map and 2000 | 5 |
-| Flooded pixels, lower Mekong map area | 21,926 pixels instead of 23,645 pixels on 21 September 2000 | 6 |
+| Channel depth | +3.00 m in all 6,566 river cells | 2 |
+| Water surface elevation | on 21 September 2000: 4.20 m lower at Vientiane, 0.62 m lower at Phnom Penh, 0.41 m lower at Can Tho; 2.37 m lower on average over the full map and 2000 | 3, 5 |
+| Discharge | on 21 September 2000: lower in 2,140 cells, higher in 1,130 cells; 2 % higher on average over the full map and 2000 | 3, 5 |
+| Flooded area | 3,766 km² less in the delta study area on 21 September 2000; 30 % less on average over the full map and 2000 | 6 |
+| Flooded pixels, lower Mekong map area | 21,926 pixels instead of 23,645 pixels on 21 September 2000 | 7 |
 
 Deepening a channel increases its flow capacity, lowers the water surface elevation, and reduces flooding.
 
@@ -867,9 +860,9 @@ Open questions:
 - Why do the map tools give every channel a depth of 1.0 m or more? (Section 2)
 - Why can the first months of 2000 mix the start-up with the effect of the deeper channels? (Section 4)
 - How much of the small drop at Can Tho comes from the fixed water level at the river mouth? (Section 7)
-- Which branch of the delta gets less water in Deep Channel? (Section 8)
+- Which branch of the delta gets less water in the Deep Channel? (Section 8)
 - Why does the difference in flooded area change with the edges of the delta study area? (Section 9)
 
-These results come from one region, one year, one runoff dataset, and a start with empty rivers. They test one change: 3 m added to all channels. The model has no sea level at the river mouth.
+These results come from one region, one year, one runoff dataset, and a start with empty rivers. They test one change: 3 m added to all channels. The model is given no sea level: the water level just beyond the river mouth is fixed at 0.0 m.
 
 Go back to the [top](#tutorial03-deepen-every-river-channel-by-3-m-and-compare-the-river-and-floods).

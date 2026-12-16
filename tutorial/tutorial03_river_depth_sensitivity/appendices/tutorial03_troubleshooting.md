@@ -30,7 +30,7 @@
 
 **Fix:** to replace the outputs of this experiment only, add `--force`, for example `bash s03_run_deep_channel.sh --force`. The folder of the other experiment does not change.
 
-**If the message names `out/control` while you run `s03_run_deep_channel.sh`:** the copy still has `PROJ="control"`. You ran it before you saved its edits, so it tried to write into the Control folder.
+**If the message names `out/control` while you run `s03_run_deep_channel.sh`:** the copy still has `PROJ="control"`. You ran it before you saved its edits, so it tried to write into the Original Channel folder.
 
 **Fix** ([Section 4](../tutorial03_manual.md#4-run-both-experiments)):
 
@@ -38,7 +38,7 @@
 2. Check them with `diff s02_run_control.sh s03_run_deep_channel.sh`.
 3. Run the script again.
 
-Do not use `--force` in this case. It replaces the Control results.
+Do not use `--force` in this case. It replaces the Original Channel results.
 
 ## The compiler prints warnings
 

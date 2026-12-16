@@ -23,7 +23,7 @@ SOURCE = SCRIPT_DIR.parents[1] / "map/mekong_15min/netcdf/rivhgt.nc"
 OUTPUT = SCRIPT_DIR / "input/map/rivhgt_deep.nc"
 
 # Learner activity: change this to 3.0 before making the Deep Channel map.
-RIVHGT_INCREMENT_M = 0.0
+RIVHGT_INCREMENT_M = 3.0
 
 
 def sha256(path: Path) -> str:

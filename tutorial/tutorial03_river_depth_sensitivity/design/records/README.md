@@ -68,6 +68,8 @@
 | 57 | decision | `tutorial03_57_decision_one_idea_one_place.md` | 5 | STE trial manual (not approved); guide: one idea, one place; main and secondary ideas; model relation carries the reason; "water surface elevation" in examples |
 | 58 | decision | `tutorial03_58_decision_ste_where_it_applies.md` | 5 | Guide: where STE applies (steps, captions, lists) and plain English (explanations, Learning Checks); trial manual revised to it |
 | 59 | decision | `tutorial03_59_decision_hybrid_manual_and_figure_labels.md` | 5 | Hybrid manual adopted; scripts and designs say "water surface elevation"; captions and troubleshooting synced; rerun of a01/v01 pending |
+| 60 | decision | `tutorial03_60_decision_figure2_location_map.md` | 5 | Figure 2 gets a map of the three points, numbered 1–3 to match its rows; Tutorial02 location map and "Find the three points" removed; rerun pending |
+| 61 | decision | `tutorial03_61_decision_manual_review_fixes.md` | 5 | Fixes from the manual review: Figure 6 shared colour bars (gap removed), summary figure numbers, Vientiane flood-day drop explained, Figure 4 water-surface-elevation bullet, captions, sea-level wording |
 
 ## Rules for this folder
 

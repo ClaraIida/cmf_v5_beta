@@ -1,6 +1,6 @@
 # `tutorial03_river_depth_sensitivity/`
 
-**Purpose:** Learners make every river channel of the Mekong 3 m deeper in a copy of the river-depth map, run Control and Deep Channel for 2000, and compare the river and the floods.
+**Purpose:** Learners make every river channel of the Mekong 3 m deeper in a copy of the river-depth map, run Original Channel and Deep Channel for 2000, and compare the river and the floods.
 **Tutorial:** `tutorial03_river_depth_sensitivity`
 **In the learner package:** yes
 **Used in:** all sections
@@ -17,7 +17,7 @@
 | `out/` | everything scripts write | scripts | no |
 | `design/` | developer-only designs, records, and the reset script | agent | no |
 | `s01_prepare_map.py` | prints values of the shared river-depth map; with `RIVHGT_INCREMENT_M = 3.0`, writes `input/map/rivhgt_deep.nc` | agent | yes: `RIVHGT_INCREMENT_M` 0.0 → 3.0 |
-| `s02_run_control.sh` | runs the Control experiment (`PROJ="control"`) into `out/control/` | agent | no (learners copy it) |
+| `s02_run_control.sh` | runs the Original Channel experiment (`PROJ="control"`) into `out/control/` | agent | no (learners copy it) |
 | `s03_run_deep_channel.sh` | runs Deep Channel into `out/deep_channel/`; not provided: learners make it from `s02_run_control.sh` | learner | yes |
 | `a01_analyze_outputs.py` | compares the two runs; writes `out/analysis/` | agent | no |
 | `s04_downscale_event.sh` | redraws flood depth on the flood day at 1-minute resolution into `out/downscaling/` | agent | no |

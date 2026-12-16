@@ -101,6 +101,8 @@ tutorial/tutorialNN_<name_of_activity>/
     │   ├── tutorialNN_<number>_chat_idea_brief.md
     │   ├── …
     │   └── tutorialNN_<number>_evidence_<YYYYMMDD>/   # raw outputs saved from a recorded run
+    ├── provided/                          # unchanged copies of scripts and figures the tutorial adapts
+    │   └── README.md                      # where each one came from
     └── reference/                         # complete solutions to the learner's tasks
         ├── README.md
         ├── <solution files>
@@ -114,6 +116,7 @@ tutorial/tutorialNN_<name_of_activity>/
 - **Scripts learners create**, such as a copy of a run script for a new experiment, also go at the top, next to the original. List each one in `.gitignore`, as the [learner's files](#the-learners-files) say: it is the learner's answer.
 - **Helper files learners do not run directly**, such as shared plot settings or a small Python module, go at the top without a step prefix. The tutorial README marks them "helper, not run directly".
 - **Developer-only scripts** — complete solutions and `tutorialNN_reset.sh` — go in `design/reference/`, never at the top.
+- **Originals the tutorial adapts**, such as a script from another tutorial, are kept unchanged in `design/provided/`. See [Reuse, adapt, or create](#reuse-adapt-or-create).
 
 Every learner-facing script:
 
@@ -179,14 +182,14 @@ A tutorial has one manual, `tutorialNN_manual.md`, and one row in [`tutorial_req
 
 | Included | Excluded |
 | --- | --- |
-| All `README.md` files, `.gitignore`, the manual, the provided scripts and helpers, `appendices/` with `reference_figures/`, provided files in `input/`, `out/README.md`, and the shared [`tutorial/glossary.md`](glossary.md) that every manual links to | `design/` (designs, records, reference solutions), files and scripts the learner creates, everything else in `out/` |
+| All `README.md` files, `.gitignore`, the manual, the provided scripts and helpers, `appendices/` with `reference_figures/`, provided files in `input/`, `out/README.md`, and the shared [`tutorial/glossary.md`](glossary.md) that every manual links to | `design/` (designs, records, provided originals, reference solutions), files and scripts the learner creates, everything else in `out/` |
 
 ## 3. Naming rules
 
 - Folders and files are lowercase, with words joined by `_`. Use only letters, digits, `_`, and `.`: no spaces, hyphens, or parentheses.
 - The tutorial folder is `tutorialNN_<name_of_activity>`, named for what learners do, never for a version (`v1`, `new`, `modified`). Versions belong in Git.
 - Every Markdown document except `README.md` starts with `tutorialNN_`, so it is recognisable when opened or shared on its own.
-- Figures in `appendices/reference_figures/` are `tutorialNN_fig<number>_<topic>` for results learners compare against, and `tutorialNN_diagram<number>_<topic>` for diagrams.
+- Figures in `appendices/reference_figures/` are `tutorialNN_fig<number>_<topic>` for results learners compare against, and `tutorialNN_diagram<number>_<topic>` for diagrams. In the manual, diagrams are figures too: all figures are numbered in one sequence in the order the manual shows them, and a result file's `<number>` is its figure number in the manual.
 - Scripts start with a step prefix instead: `s01_` (set-up or simulation), `a01_` (analysis), `v01_` (visualization), numbered in the order they run.
 - Records are `tutorialNN_<number>_<kind>_<topic>.md`. `<number>` is the next free two-digit number in `design/records/README.md`, in the order records are saved, so the first record is `01`. This guide names records by kind and topic, never by number. `<kind>` is `chat`, `prompt`, `report`, `decision`, or `evidence`. A record is a snapshot: never rewrite one; add a new one. A run log is a `report` record, and a change to the teaching plan is a `decision` record.
 
@@ -293,7 +296,7 @@ This is how every learner manual is written, and how the parts of a manual desig
 - **Water level.** "The water level rises/drops", "the water rises above the banks"; not "the river rises/falls".
 - **Units after every number,** in text, tables, arithmetic, and printed output: "<value> km² in one experiment, <value> km² in the other", "<value> m³/s to <value> m³/s", "<value> m − <value> m = <value> m". A unit in a label or header is not enough.
 - **Dates, not day counts.** Where a figure has calendar dates, give dates ("21 September", "4–6 June"), not "355 of 366 days". Every count says what it counts ("170 flooded catchments").
-- **One name per thing,** from the manual design's "Names used throughout". An experiment: its short name first, with the `PROJ` name in brackets at the first mention in each section ("<Short name> (`<proj>`)"), then the short name. An analysis area gets one descriptive name, defined once with its corners and used the same way in text, captions, questions, checks, summary, and appendices. Never "the region".
+- **One name per thing,** from the manual design's "Names used throughout". Name each experiment by what makes it different, so the pair reads naturally ("Original Channel" and "Deep Channel"), not by its role ("Control"), and not with a word the tutorial already uses for something else ("Reference" when there are reference figures). In sentences, use the name with "the" ("in the Original Channel"); labels, legends, table cells, and printed output use the name alone. An experiment: its short name first, with the `PROJ` name in brackets at the first mention in each section ("<Short name> (`<proj>`)"), then the short name. An analysis area gets one descriptive name, defined once with its corners and used the same way in text, captions, questions, checks, summary, and appendices. Never "the region".
 - **Source first.** Name the file an excerpt comes from in the sentence before it. When the manual explains how the model or a map tool sets a value, show the few lines of the maintained file that set it (for example, a map tool's settings), not only a sentence about it.
 - **No real-world comparisons** unless the tutorial design uses observations. Questions are about the model's choices, never "the real gauge". The manual says near the start that all results are simulated, and what Section 6 of the tutorial design says they cannot show.
 - **Research** is optional. Cite a paper only when the researcher has checked that it says what the manual credits to it; then cite it in plain words ("research on CaMa-Flood shows…"), with the reference as "Further reading" in the summary. Otherwise the conclusions rest on the run's own numbers, and the manual cites nothing.
@@ -331,10 +334,19 @@ One short paragraph, no table:
 ### Figures, tables, and diagrams
 
 - **One sentence before** every figure, table, or diagram says what it shows and why it is needed. A heading, caption, or box does not count. Never two figures or diagrams in a row.
-- **The learner's own figures** are shown, from `out/figures/`, as `<img src="out/figures/<file>.png" width="750" alt="…">`. They exist only after the learner runs the plotting command, so a figure appears in the manual only once the learner has made it. After the plotting step, one line tells learners to refresh their Markdown preview so the figures appear.
+- **The learner's own figures** are shown, from `out/figures/`, as `<img src="out/figures/<file>.png" width="…" alt="…">` (width: see "Legible at the size shown" below). They exist only after the learner runs the plotting command, so a figure appears in the manual only once the learner has made it. After the plotting step, one line tells learners to refresh their Markdown preview so the figures appear.
 - **Reference figures stay out of sight.** The approved answer figures (`tutorialNN_fig…`) in `appendices/reference_figures/` are never shown or linked in a section, an exercise, or a Learning Check. The manual mentions them once, at the start, in the Appendices table, which links to the appendix page `appendices/tutorialNN_reference_figures.md`. That page shows each approved figure with its caption, as the place to look if a figure is missing or looks different. Explanation diagrams (`tutorialNN_diagram…`) are not answers and are shown where they are used.
+- **Every figure and diagram has a caption,** right below it, including an example figure borrowed from another tutorial and an explanation diagram. Diagrams are called figures: "Figure N" in the text, and a caption starting "*Figure N.*", numbered in one sequence with the other figures.
 - **Captions** (italic, starting "*Figure N.*") open with a short phrase naming the figure, then say only what the figure itself does not show: how the colour scale is set (shared, own, capped, percentiles), what blank or grey cells are, and what an order of rows or panels means (for example, upstream to downstream). Do not repeat what the figure's titles, labels, units, and legend already show. No map extents in numbers. Check every caption against the image.
 - **Discussion after every figure.** Right after the caption, discuss the figure as a research paper discusses its figures: what it shows, with the run's numbers, and the hydrological reason in plain words. Build it only from that figure's findings in the manual design. Do not describe the figure again (the caption does). Remove any exercise or Learning Check the discussion answers.
+- **Legible at the size shown, in every figure.** Every figure and diagram must be readable where the manual shows it: all text (titles, axis labels, tick numbers, colour-bar labels, legends, place names) at least about 12 px tall on screen. A Markdown preview is about 1,000 px wide.
+  - **Figures:** draw them with at least 12 pt text (set once for the whole plotting script) and a 16 pt main title. Choose the width the manual shows from the text, not from how much data the figure holds: a figure drawn W inches wide shows its 12 pt text at about 12 px when it is W × 72 px wide. Show it at `width="<W × 72, rounded>"`, or at `width="100%"` when that is 1,000 px or more. At that width the whole figure must fit on one screen (about 900 px tall); if it does not, draw it smaller instead of shrinking the text. Example: a figure drawn 10 inches wide is shown at `width="700"`; one drawn 15 inches wide at `width="100%"`.
+  - **Diagrams** are shown at the width of their SVG `viewBox`, with text of at least 13 px in the SVG.
+  - **Check** every figure by viewing it scaled to 1,000 px wide before it is approved: no text too small, no tick labels running into each other, no legend covering data.
+- **Maps in their true shape.** CaMa-Flood maps are in geographic coordinates (WGS84 longitude and latitude). Draw each map with the aspect 1 / cos(middle latitude of the map), so a kilometre east–west is as long as a kilometre north–south; never let the layout stretch a map. Maps of the same area in one figure use the same extent and size. Give a figure of tall maps a narrower canvas rather than leaving space beside them.
+- **Legends that explain themselves.** Put one legend per figure where it covers no data and is clearly tied to what it explains: for lines shared by several graphs, one legend below the graphs with a title that says what it explains ("Lines in the graphs"), long thick sample lines, and a frame. Panel titles must not run into each other; wrap them or move what they share (the date, "Deep Channel − Control") into the main title.
+- **Show where each point is.** A figure of values at named points (for example time series at river points) includes its own map of those points, so learners see where each one is. Label each point on the map with the same name as its row or panel of graphs, in a semi-transparent white box so it stays readable over the map. Put the map beside the graphs, away from their y-axis labels. Do not draw lines from the map to the graphs: lines cross when points are close together. Do not borrow a location map from another tutorial; it may not show every point.
+- **Point to the figure in the discussion.** Tie each number to what learners see: the colour, line, map, or column that shows it, for example "The water-surface-elevation map is blue almost everywhere: the water surface elevation is lower in 3,394 of the 3,453 cells." Name the colours the script fixes (difference scales, experiment lines). For a colour map that can change between computers, use its place on the colour bar ("the top colour of the colour bar", "the bottom colour"). Say where on the map to look ("around the Tonle Sap lake", "inside the dashed box"). No sentence that only announces what the next sentences show ("X and Y change in the two directions.").
 - **Explain the hydrology, from what supports it.** State what the figure shows with the run's numbers, then why the water behaves that way in plain words ("discharge grows downstream because each cell carries the water from everything upstream"). Give a "because" only when the model's own relations (for example, water surface elevation = bed elevation + water depth), other outputs of the same run, or basic hydrology the learners know support it; a cause none of these supports becomes an open question. No rough rules of thumb and no sentence that contradicts itself. Check every number and every "because" against the run before writing it.
 - **Let a model relation carry the reason.** When a result follows from a model relation (for example, water surface elevation = bed elevation + water depth), state the relation once and show a small table where the numbers add up. Do not explain the same arithmetic again in words.
 - **Numbers that carry meaning.** Where it helps the hydrological reading, turn a change into a ratio or a share ("a 1 m channel made 4 m deep holds four times the water; a 10.85 m channel only about 28 % more").
@@ -414,6 +426,25 @@ These rules are for the agent when it checks designs (Steps 1.3 and 2.3), writes
 - Runs use the maintained GOSH script. **Exception:** when reading and editing a GOSH script is what the tutorial teaches, the tutorial may have its own GOSH script with its settings in view. It must give the same results as the maintained sample, the tutorial design says why it is a copy, and it adds no algorithm or framework.
 - The model is built with `make all` from `src_main/`. Do not assume the program is missing, and do not change the Makefile's default target.
 - **Figures:** before making one, read the `README.md` summaries in [`visualization/`](../visualization/README.md) to find a method that suits the science, and follow the rules that folder gives. Reuse or adapt a method; write a new one only when none fits. A tutorial figure is never published to `visualization/gallery/`.
+
+### Reuse, adapt, or create
+
+Every script and figure in a tutorial is reused, adapted, or new. Follow these steps for each one:
+
+1. **Look** for an existing one in the maintained tools (`etc/`, `visualization/`) and in the scripts of other tutorials (Step 1.3).
+2. **Choose** one of the three. The agent proposes; the researcher approves (Step 1.4).
+
+   | Choice | When | What to do with the original |
+   | --- | --- | --- |
+   | Reuse | it already does the job | run it where it is; do not copy it |
+   | Adapt | it does most of the job | copy it unchanged into `design/provided/`, then change a second copy |
+   | Create | nothing suitable exists | none; say what was searched |
+
+3. **Copy** the original of everything that is adapted into `design/provided/`, and write its path, Git revision, and date in that folder's README (Step 1.4).
+4. **Agree on each figure before any plotting code is written:** its question, panels, map area, dates, colours, and labels (Section 4.3 of the tutorial design). The agent may propose them; the researcher approves them.
+5. **Record the origin** of each script and figure in Section 4.4 of the tutorial design: reused, adapted, or new; its source; what changed; and who approved it.
+
+A figure copied from another tutorial is only an example of how a figure can look. The tutorial's own figures are always made from its own run.
 
 ### Scripts
 
@@ -647,7 +678,9 @@ Questions the tutorial should examine (expectations, not guaranteed results):
 - <e.g. "Does X increase when Y changes?">
 
 Research to cite (optional): <a paper you have checked, and what in it the summary may credit to it>
-Constraints: <run time, data that must stay unchanged, data size, tools to reuse>
+Constraints: <run time, data that must stay unchanged, data size>
+Scripts or figures to reuse or adapt: <file and folder, or "none known">
+How the figures should look (optional): <panels, map area, colours, labels>
 Undecided: <anything you have not decided yet>
 
 If anything is ambiguous, ask me rather than deciding for me.
@@ -757,6 +790,11 @@ Investigate, at least:
   time-coordinate convention, and missing values.
 - Tools: existing scripts for <analysis/plotting/post-processing steps>; do not
   propose writing a new tool where one exists.
+- Scripts and figures: for each one, propose reuse, adapt, or create, as "Reuse,
+  adapt, or create" in Section 6 of the guide says, and fill in Section 4.4 of
+  the design. Do not copy any file yet.
+- Figure look: in Section 4.3, list what is still missing for each figure
+  (panels, map area, dates, colours, labels). Mark your suggestions Proposed.
 - Learner tasks: whether each can start from a file present in the repository
   and produce a file absent at the start.
 
@@ -814,14 +852,29 @@ a scientist. For each item in Appendix A.2, say whether it must be decided
 before implementation and what evidence would help decide it. Also list:
 - learning outcomes that no learner activity supports;
 - learner activities whose completion a learner cannot check for themselves;
-- any statement that interprets results the tutorial has not produced yet.
+- any statement that interprets results the tutorial has not produced yet;
+- figures in Section 4.3 whose panels, map area, dates, colours, or labels are
+  missing, so that the agent would have to choose them;
+- scripts or figures in Section 4.4 with no choice or no source.
 ```
 
 **Step 2 — decide and record**
 
 Decide every blocking item. For each, record the choice and the reason in `design/records/tutorialNN_<number>_decision_design_review.md`, then update Appendix A.2 so the item reads as decided. A non-blocking item may stay open if Phase 3 can produce the evidence to decide it; say which run or figure will.
 
-**Step 3 — mark the design approved**
+**Step 3 — approve the scripts and figures**
+
+Approve or change each choice in Section 4.4 (reuse, adapt, or create) and the look of each figure in Section 4.3, and record both in the same decision record. Then ask the agent:
+
+```text
+Copy the original of every script and figure marked "adapted" in Section 4.4 of
+the tutorial design, unchanged, into design/provided/. Check that each copy is
+identical to its original. In design/provided/README.md, write each file's
+source path, Git revision, and date. Do not change the originals or adapt
+anything yet.
+```
+
+**Step 4 — mark the design approved**
 
 Set the status line at the top of `tutorialNN_tutorial_design.md`, for example `Status: approved for implementation, <YYYY-MM-DD>, <researcher>`. Keep the design's history in the records, not in the status line.
 
@@ -863,9 +916,12 @@ Check that the row's `required_learner_action` and `intentionally_missing_artifa
 - [ ] Every technical statement is marked Verified (with a source), Proposed, Researcher decision needed, or Blocked.
 - [ ] No blocking decision is open, and every open decision names the evidence that will settle it.
 - [ ] Section 6 states what the results cannot show.
+- [ ] Every script and figure is marked reused, adapted, or new in Section 4.4, with its source and the researcher's approval.
+- [ ] Every figure in Section 4.3 has its question, panels, map area, dates, colours, and labels approved.
+- [ ] The original of everything adapted is in `design/provided/`, unchanged, with its source in the README.
 - [ ] Folder, file, and experiment names are fixed and follow the [naming rules](#3-naming-rules).
 - [ ] The Phase 1 records are in `design/records/` and listed in its `README.md`: the idea brief, the design discussion, the design-check prompt and report, and the design-review decision. The registry row matches the design, or each difference is decided.
-- [ ] The tutorial folder, `design/`, and `design/records/` each have a `README.md` that matches their contents.
+- [ ] The tutorial folder, `design/`, `design/provided/`, and `design/records/` each have a `README.md` that matches their contents.
 
 ### Phase 1 common problems
 
@@ -874,6 +930,7 @@ Check that the row's `required_learner_action` and `intentionally_missing_artifa
 | The AI keeps choosing sites, dates, or regions for you | Repeat that these are researcher decisions; ask for options with trade-offs |
 | The agent "improves" a scientific choice | Restore the decision; if the agent found a real conflict, decide it in 1.4 |
 | Too many learning outcomes to check | Keep the ones a learner activity supports; move the rest to a later tutorial |
+| A figure's look is left to the agent | Agree on its panels, map area, dates, colours, and labels in Section 4.3 before Phase 3 |
 | The design copies settings from another tutorial in full | Name the reused script or workflow and list only what differs |
 | The design depends on "having done" an earlier tutorial | State the files and environment that must exist instead, and link the earlier tutorial as one way to get them |
 | Section 4 says what the figures will show | Rewrite as the question each figure answers; results come from Phase 3 |
@@ -1178,7 +1235,9 @@ Turn the implementation tasks in the attached report into one prompt for a
 coding agent. The prompt must:
 - list each script to write or adapt, with what it reads and writes (Section 5
   of the tutorial design) and its name under the guide's naming rules;
-- say which existing scripts or tools to reuse instead of writing new ones;
+- say which scripts and figures are reused, adapted from design/provided/, or
+  new, as Section 4.4 of the tutorial design says;
+- give the approved look of each figure from Section 4.3 of the tutorial design;
 - for each learner activity, say what the provided starting state is, how the
   script stops with a clear message until the learner's edit is made, and where
   the complete solution goes (design/reference/);
@@ -1211,7 +1270,12 @@ Section 6 of the guide says.
 Do not run the workflow yet: that is Step 3.3. You may check syntax without
 running (for example sh -n, python -m py_compile). Do not commit or push.
 
-When done, reply with: each file created or changed and why; the exact
+Adapt copies of the files in design/provided/; never edit the originals. If you
+must choose something about a figure that Section 4.3 of the tutorial design
+does not give, list it in your reply.
+
+When done, reply with: each file created or changed and why; for each adapted
+script, what changed from the original; the exact
 commands to run, in order, from a clean start, each with the folder to run
 it from and roughly how long it takes; what each command should print or
 create; and anything in the designs you could not implement as written.
@@ -1298,7 +1362,7 @@ The manual's discussion of each figure is built only from your findings. Write t
 
 **Step 1 — review each figure**
 
-Open each figure in `out/figures/` and compare it with the question it answers in Section 4.3 of the tutorial design. If a figure does not answer its question, change the figure or the question now (a design change, recorded as a decision), then ask the agent to rerun the steps it depends on.
+Open each figure in `out/figures/` and compare it with the question it answers and the look agreed in Section 4.3 of the tutorial design. Check anything the agent's implementation report says it chose itself. If a figure does not answer its question, change the figure or the question now (a design change, recorded as a decision), then ask the agent to rerun the steps it depends on.
 
 **Step 2 — ask for the numbers behind each figure**
 
@@ -1315,7 +1379,7 @@ In `tutorialNN_manual_design.md`, fill in "Findings" for each figure: two to fou
 
 **Step 4 — approve the reference figures**
 
-Copy each approved figure to `appendices/reference_figures/` as `tutorialNN_fig<number>_<topic>.png`, and list it in that folder's README as an answer. Record which figures you approved, any you changed and why, and the date, in `design/records/tutorialNN_<number>_decision_figures_and_findings.md`.
+Copy each approved figure to `appendices/reference_figures/` as `tutorialNN_fig<number>_<topic>.png`, and list it in that folder's README as an answer. Record which figures you approved, any you changed and why, and the date, in `design/records/tutorialNN_<number>_decision_figures_and_findings.md`. Then update Section 4.4 of the tutorial design if the origin or changes of a script or figure differ from the plan.
 
 **Check the result — your findings**
 
@@ -1342,6 +1406,7 @@ Ask the agent to check the row as in [1.5](#15-check-the-registry-row), now agai
 - [ ] Every output in Section 5 of the tutorial design exists, and every figure's data is saved in `out/analysis/`.
 - [ ] Nothing was written outside the places Section 5 lists.
 - [ ] Every reference figure is approved and in `appendices/reference_figures/`, listed in its README.
+- [ ] Section 4.4 of the tutorial design gives the origin of every script and figure as built.
 - [ ] Every figure has two to four findings, each backed by a number or feature.
 - [ ] The Phase 3 records are in `design/records/` and listed in its `README.md`: the implementation prompt and report, the run evidence and run report, and the figures-and-findings decision. The registry row is checked, and each difference is decided.
 - [ ] Every folder README matches its contents.
@@ -1545,6 +1610,10 @@ Update the row yourself from the agent's list.
 
 - [ ] Every section of the manual matches a block in Section 4 of the manual design, in the same order.
 - [ ] Every command and expected output in the manual came from an evidence file.
+- [ ] Every figure and diagram, including example figures and explanation diagrams, has a caption right below it.
+- [ ] Every figure discussion points to the colours, lines, or panels that show its numbers.
+- [ ] Every figure of values at named points has its own map of the points, named to match its rows or panels.
+- [ ] Every figure and diagram was checked at 1,000 px wide: all text at least about 12 px, no labels running into each other, no legend covering data.
 - [ ] Every figure discussion uses only that figure's findings, and every caption says only what its figure does not show itself.
 - [ ] The core concept appears word for word as in Section 2 of the manual design.
 - [ ] Every number has a unit, and every time is a date.

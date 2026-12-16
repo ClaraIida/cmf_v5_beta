@@ -13,7 +13,7 @@
 | `analysis/` | `a01_analyze_outputs.py` | `three_points.nc`, `flooded_area.nc`, `flood_day_differences.nc`: the data the figures plot |
 | `downscaling/` | `s04_downscale_event.sh` | per experiment: the flood-day input, a work folder linking to the shared map, and `flddph_1min.bin` |
 | `bin/` | `s04_downscale_event.sh` | the compiled downscaler |
-| `figures/` | `v01_plot_results.py` | the learner's six figures, `tutorial03_fig01_…` to `tutorial03_fig06_…` |
+| `figures/` | `v01_plot_results.py` | the learner's six figures, `tutorial03_fig02_…` to `tutorial03_fig07_…` |
 
 ## Rules for this folder
 
