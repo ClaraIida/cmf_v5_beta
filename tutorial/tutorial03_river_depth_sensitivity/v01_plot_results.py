@@ -193,12 +193,13 @@ def flood_day_index(da: xr.DataArray, model_time: str) -> int:
 
 
 def fig04_control_flood_day(flood_day: str, model_time: str) -> None:
-    panels = [("outflw", "Discharge, daily mean", "m³/s"),
-              ("rivdph", "Water depth, end of day", "m"),
-              ("sfcelv", "Water surface elevation, end of day", "m"),
-              ("fldfrc", "Flooded fraction, end of day", "fraction of the cell")]
-    fig, axes = plt.subplots(2, 2, figsize=(10, 11), constrained_layout=True)
-    for ax, (name, title, unit) in zip(axes.flat, panels):
+    panels = [("outflw", "Discharge,\ndaily mean", "m³/s"),
+              ("rivdph", "Water depth,\nend of day", "m"),
+              ("sfcelv", "Water surface elevation,\nend of day", "m"),
+              ("fldfrc", "Flooded fraction,\nend of day", "fraction of the cell")]
+    # One row of four maps keeps the figure wide and each map in its true shape.
+    fig, axes = plt.subplots(1, 4, figsize=(13, 6), constrained_layout=True)
+    for i, (ax, (name, title, unit)) in enumerate(zip(axes.flat, panels)):
         da = open_var("control", name)
         values = data_values(da.isel(time=flood_day_index(da, model_time)))
         if name == "fldfrc":
@@ -207,19 +208,21 @@ def fig04_control_flood_day(flood_day: str, model_time: str) -> None:
             vmin, vmax = float(np.nanpercentile(values, 1)), float(np.nanpercentile(values, 99))
         m = ax.pcolormesh(da.lon, da.lat, values, shading="auto", cmap=FIELD_CMAP, vmin=vmin, vmax=vmax)
         ax.set_title(title); label_map_axes(ax)
-        fig.colorbar(m, ax=ax, label=unit)
+        if i > 0:
+            ax.set_ylabel("")
+        fig.colorbar(m, ax=ax, label=unit, orientation="horizontal")
     fig.suptitle(f"Original Channel on the flood day, {flood_day}")
     finish(fig, "tutorial03_fig04_control_flood_day.png")
 
 
 def fig05_flood_day_differences(flood_day: str) -> None:
-    panels = [("outflw", "Discharge, daily mean", "m³/s"),
-              ("rivdph", "Water depth, end of day", "m"),
-              ("sfcelv", "Water surface elevation, end of day", "m"),
-              ("fldfrc", "Flooded fraction, end of day", "fraction of the cell")]
+    panels = [("outflw", "Discharge,\ndaily mean", "m³/s"),
+              ("rivdph", "Water depth,\nend of day", "m"),
+              ("sfcelv", "Water surface elevation,\nend of day", "m"),
+              ("fldfrc", "Flooded fraction,\nend of day", "fraction of the cell")]
     with xr.open_dataset(ANALYSIS / "flood_day_differences.nc") as ds:
-        fig, axes = plt.subplots(2, 2, figsize=(10, 11), constrained_layout=True)
-        for ax, (name, title, unit) in zip(axes.flat, panels):
+        fig, axes = plt.subplots(1, 4, figsize=(13, 6), constrained_layout=True)
+        for i, (ax, (name, title, unit)) in enumerate(zip(axes.flat, panels)):
             data = np.asarray(ds[f"delta_{name}"].values, dtype=np.float64)
             vmax = float(np.nanpercentile(np.abs(data), 98))
             if not np.isfinite(vmax) or vmax == 0:
@@ -227,8 +230,10 @@ def fig05_flood_day_differences(flood_day: str) -> None:
             m = ax.pcolormesh(ds.lon, ds.lat, data, shading="auto", cmap=DIFF_CMAP,
                               norm=TwoSlopeNorm(vmin=-vmax, vcenter=0.0, vmax=vmax))
             ax.set_title(title); label_map_axes(ax)   # the main title names the difference
+            if i > 0:
+                ax.set_ylabel("")
             cap = f"{vmax:,.0f}" if vmax >= 10 else f"{vmax:.3g}"
-            fig.colorbar(m, ax=ax, label=f"{unit} (scale capped at ±{cap})")
+            fig.colorbar(m, ax=ax, label=f"{unit}\n(scale capped at ±{cap})", orientation="horizontal")
         fig.suptitle(f"Deep Channel minus Original Channel on the flood day, {flood_day}")
         finish(fig, "tutorial03_fig05_flood_day_differences.png")
 
@@ -246,24 +251,28 @@ def fig06_flooded_area(flood_day: str, model_time: str) -> None:
     # One colour scale for both flooded-area maps, so they can be compared.
     area_vmax = max(float(np.nanpercentile(np.concatenate([a[np.isfinite(a)] for a in areas.values()]), 99)), 1e-5)
 
-    fig = plt.figure(figsize=(9, 13.5), constrained_layout=True)
-    grid = fig.add_gridspec(3, 2, height_ratios=(1, 1, 0.8))
-    # Both maps of a row share one colour scale, so the row has one colour bar, on the right.
-    for row, (label, vmax) in enumerate((("Flooded fraction", 1.0), ("Flooded area of each cell (km²)", area_vmax))):
+    fig = plt.figure(figsize=(13, 9.4), constrained_layout=True)
+    fig.get_layout_engine().set(h_pad=0.12)   # space between the colour bars and the graph
+    grid = fig.add_gridspec(2, 4, height_ratios=(1.1, 0.8))
+    # One row of four maps keeps the figure wide and each map in its true shape.
+    # Each pair of maps shares one colour scale, so the pair has one colour bar, below it.
+    for pair, (label, vmax) in enumerate((("Flooded fraction", 1.0), ("Flooded area of each cell (km²)", area_vmax))):
         row_axes = []
-        for col, case in enumerate(("control", "deep_channel")):
-            data = fractions[case] if row == 0 else areas[case]
-            ax = fig.add_subplot(grid[row, col])
+        for k, case in enumerate(("control", "deep_channel")):
+            data = fractions[case] if pair == 0 else areas[case]
+            ax = fig.add_subplot(grid[0, 2 * pair + k])
             m = ax.pcolormesh(lon, lat, data, shading="auto", cmap=FIELD_CMAP, vmin=0, vmax=vmax)
             ax.add_patch(Rectangle((west, south), east - west, north - south,
                                    fill=False, ec="black", lw=1.2, ls="--"))
             ax.set_title(f"{EXPERIMENT_LABELS[case]}:\n{label.lower()}")
             label_map_axes(ax)
+            if pair + k > 0:
+                ax.set_ylabel("")
             row_axes.append(ax)
-        fig.colorbar(m, ax=row_axes, label=label, shrink=0.9)
+        fig.colorbar(m, ax=row_axes, label=label, orientation="horizontal", shrink=0.9, pad=0.02)
     fig.suptitle(f"Flooding on the flood day, {flood_day} (maps), and through 2000 (graph)")
     ds = xr.open_dataset(ANALYSIS / "flooded_area.nc").load()
-    ax = fig.add_subplot(grid[2, :])
+    ax = fig.add_subplot(grid[1, :])
     for experiment in ds.experiment.values:
         name = EXPERIMENT_LABELS[str(experiment)]
         ax.plot(ds.day.values, ds.flooded_area.sel(experiment=experiment).values,

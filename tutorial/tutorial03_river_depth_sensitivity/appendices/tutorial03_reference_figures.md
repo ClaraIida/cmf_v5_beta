@@ -24,7 +24,7 @@ Shown in [Section 7](../tutorial03_manual.md).
 
 Shown in [Section 8](../tutorial03_manual.md).
 
-<img src="reference_figures/tutorial03_fig04_control_flood_day.png" width="700" alt="Reference Figure 4">
+<img src="reference_figures/tutorial03_fig04_control_flood_day.png" width="100%" alt="Reference Figure 4">
 
 *Figure 4. The Original Channel on the flood day. Each map has its own colour scale, from its 1st to its 99th percentile (flooded fraction: 0 to 1). Blank cells are not simulated.*
 
@@ -32,7 +32,7 @@ Shown in [Section 8](../tutorial03_manual.md).
 
 Shown in [Section 8](../tutorial03_manual.md).
 
-<img src="reference_figures/tutorial03_fig05_flood_day_differences.png" width="700" alt="Reference Figure 5">
+<img src="reference_figures/tutorial03_fig05_flood_day_differences.png" width="100%" alt="Reference Figure 5">
 
 *Figure 5. Deep Channel minus Original Channel on the flood day. The scale of each map is symmetric about zero. The scale stops at the 98th percentile of the absolute differences (the value in the colour-bar label). Larger differences show in the end colour. Blank cells are not simulated.*
 
@@ -40,9 +40,9 @@ Shown in [Section 8](../tutorial03_manual.md).
 
 Shown in [Section 9](../tutorial03_manual.md).
 
-<img src="reference_figures/tutorial03_fig06_flooded_area.png" width="700" alt="Reference Figure 6">
+<img src="reference_figures/tutorial03_fig06_flooded_area.png" width="100%" alt="Reference Figure 6">
 
-*Figure 6. Flooding on the flood day and through 2000. Top row: the flooded fraction (0 to 1). Middle row: the flooded area of each cell, up to the 99th percentile of the two maps. The two maps in each row share the colour bar on the right. The dashed box is the delta study area. Bottom: the flooded area of the delta study area through 2000; blue line: the Original Channel, orange line: the Deep Channel. Blank cells are not simulated.*
+*Figure 6. Flooding on the flood day and through 2000. Top, left pair: the flooded fraction (0 to 1). Top, right pair: the flooded area of each cell, up to the 99th percentile of the two maps. Each pair of maps shares the colour bar below it. The dashed box is the delta study area. Bottom: the flooded area of the delta study area through 2000; blue line: the Original Channel, orange line: the Deep Channel. Blank cells are not simulated.*
 
 ## Figure 7
 

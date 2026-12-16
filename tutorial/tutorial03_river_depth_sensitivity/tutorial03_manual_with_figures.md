@@ -653,7 +653,7 @@ This run cannot separate the two causes. A run with a different water level at t
 
 Figure 4 shows only the Original Channel on the flood day.
 
-<img src="appendices/reference_figures/tutorial03_fig04_control_flood_day.png" width="700" alt="Figure 4: Original Channel discharge, water depth, water surface elevation, and flooded fraction on 21 September 2000">
+<img src="appendices/reference_figures/tutorial03_fig04_control_flood_day.png" width="100%" alt="Figure 4: Original Channel discharge, water depth, water surface elevation, and flooded fraction on 21 September 2000">
 
 *Figure 4. The Original Channel on the flood day. Each map has its own colour scale, from its 1st to its 99th percentile (flooded fraction: 0 to 1). Blank cells are not simulated.*
 
@@ -666,7 +666,7 @@ On the flood day in the Original Channel:
 
 Figure 5 shows the difference between the Deep Channel and the Original Channel on the same day.
 
-<img src="appendices/reference_figures/tutorial03_fig05_flood_day_differences.png" width="700" alt="Figure 5: Deep Channel minus Original Channel on 21 September 2000 for discharge, water depth, water surface elevation, and flooded fraction">
+<img src="appendices/reference_figures/tutorial03_fig05_flood_day_differences.png" width="100%" alt="Figure 5: Deep Channel minus Original Channel on 21 September 2000 for discharge, water depth, water surface elevation, and flooded fraction">
 
 *Figure 5. Deep Channel minus Original Channel on the flood day. The scale of each map is symmetric about zero. The scale stops at the 98th percentile of the absolute differences (the value in the colour-bar label). Larger differences show in the end colour. Blank cells are not simulated.*
 
@@ -767,9 +767,9 @@ Catchments have different sizes, so the same fraction can give very different ar
 
 The delta study area is the box from 104°E to 108°E and from 8°N to 13°N. A cell is in the box when its centre is in the box. The box has 210 cells. This figure shows the flooded fraction and the flooded area on the flood day, and the flooded area of the delta study area through 2000.
 
-<img src="appendices/reference_figures/tutorial03_fig06_flooded_area.png" width="700" alt="Figure 6: flooded fraction and flooded area on 21 September 2000, and the flooded area of the delta study area through 2000">
+<img src="appendices/reference_figures/tutorial03_fig06_flooded_area.png" width="100%" alt="Figure 6: flooded fraction and flooded area on 21 September 2000, and the flooded area of the delta study area through 2000">
 
-*Figure 6. Flooding on the flood day and through 2000. Top row: the flooded fraction (0 to 1). Middle row: the flooded area of each cell, up to the 99th percentile of the two maps. The two maps in each row share the colour bar on the right. The dashed box is the delta study area. Bottom: the flooded area of the delta study area through 2000; blue line: the Original Channel, orange line: the Deep Channel. Blank cells are not simulated.*
+*Figure 6. Flooding on the flood day and through 2000. Top, left pair: the flooded fraction (0 to 1). Top, right pair: the flooded area of each cell, up to the 99th percentile of the two maps. Each pair of maps shares the colour bar below it. The dashed box is the delta study area. Bottom: the flooded area of the delta study area through 2000; blue line: the Original Channel, orange line: the Deep Channel. Blank cells are not simulated.*
 
 Inside the dashed box, the flooded area on the flood day is 34,383 km² in the Deep Channel and 38,149 km² in the Original Channel. This is 3,766 km² less, because the deeper channels hold more water before the water goes onto the floodplain.
 
