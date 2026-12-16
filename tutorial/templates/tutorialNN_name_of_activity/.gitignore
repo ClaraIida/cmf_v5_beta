@@ -3,8 +3,8 @@
 out/**
 !out/README.md
 
-# Answers: files the learner creates, and their solutions in design/reference/.
+# Answers: files the learner creates, and their solutions in design/solutions/.
 # List each by its path, starting with /. They are never in Git.
 # /input/<type>/<file_the_learner_creates>
 # /<script_the_learner_creates>.sh
-# /design/reference/<solution_file>
+# /design/solutions/<solution_file>

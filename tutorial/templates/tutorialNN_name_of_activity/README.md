@@ -20,4 +20,4 @@
 ## Rules for this folder
 
 - Learner scripts sit at the top of this folder with `s01_`, `a01_`, or `v01_` prefixes, in run order. Helper files have no prefix and are marked "helper, not run directly".
-- Solutions and the reset script go in `design/reference/`, never here.
+- Solutions and the reset script go in `design/solutions/`, never here.

@@ -57,7 +57,7 @@ The Chat AI cannot see your repository unless you give it files: give it this gu
 | 0 | Gets a checkout and branch; builds the model; sets `cmf_root`; writes the tutorial's row in `tutorial_requirements.csv`; sends the starting prompt | Receives this guide | Reads the rules in Section 4 and the repository rules; reports the branch; reads the tutorial's row | a working checkout | The model builds, the sample runs, and the agent has read the rules |
 | 1 | Writes the idea brief; decides scientific choices | Asks questions; drafts the design | Creates the tutorial folder; checks the draft against the repository | `design/tutorialNN_tutorial_design.md` | Every learner task produces something missing at the start, and every open decision is listed |
 | 2 | Writes how learners think; decides audience and depth | Proposes teaching order and checks | Checks the plan against the scripts | `design/tutorialNN_manual_design.md` | Every learner task is taught, with its starting file, edit, and completion check |
-| 3 | Approves figures; writes findings | Turns the design into one implementation prompt | Implements; runs the workflow from a clean start; reports the run | scripts, `design/reference/`, report and evidence records, reference figures, findings | The workflow runs from a clean start, and every figure has approved findings backed by evidence |
+| 3 | Approves figures; writes findings | Turns the design into one implementation prompt | Implements; runs the workflow from a clean start; reports the run | scripts, `design/solutions/`, report and evidence records, reference figures, findings | The workflow runs from a clean start, and every figure has approved findings backed by evidence |
 | 4 | Approves each diagram; follows the manual from a clean start; approves it | Reviews it as a learner | Drafts diagrams for your approval; then writes it from the designs, findings, and evidence | manual, `appendices/`, folder READMEs | Every command and output in the manual was run |
 | 5 | Lists problems; approves each change | Finds each problem's source; drafts one focused prompt | Makes one change at a time; reruns what changed | revised files, decision records for content changes | Each content change has a decision record with before and after |
 | 6 | Completes the registry row; follows the manual in a learner copy; approves sharing | — | Checks the registry row; gives commands for the learner copy | `tutorial_requirements.csv` row, package check record | The learner copy omits solutions and keeps what learners need |
@@ -97,13 +97,13 @@ tutorial/tutorialNN_<name_of_activity>/
     ├── tutorialNN_tutorial_design.md      # experiment contract (Phase 1, Template A)
     ├── tutorialNN_manual_design.md        # teaching plan (Phase 2, Template B)
     ├── records/                           # step-by-step development records (Template D)
-    │   ├── README.md                      # index: one line per record
+    │   ├── README.md                      # index: Read first list; Part 1 first draft; Part 2 edits by topic
     │   ├── tutorialNN_<number>_chat_idea_brief.md
     │   ├── …
     │   └── tutorialNN_<number>_evidence_<YYYYMMDD>/   # raw outputs saved from a recorded run
     ├── provided/                          # unchanged copies of scripts and figures the tutorial adapts
     │   └── README.md                      # where each one came from
-    └── reference/                         # complete solutions to the learner's tasks
+    └── solutions/                         # complete solutions to the learner's tasks
         ├── README.md
         ├── <solution files>
         └── tutorialNN_reset.sh            # returns the folder to the learner starting state
@@ -115,7 +115,7 @@ tutorial/tutorialNN_<name_of_activity>/
 - **A script that runs several others** uses `00`, for example `v00_make_all_figures.sh`.
 - **Scripts learners create**, such as a copy of a run script for a new experiment, also go at the top, next to the original. List each one in `.gitignore`, as the [learner's files](#the-learners-files) say: it is the learner's answer.
 - **Helper files learners do not run directly**, such as shared plot settings or a small Python module, go at the top without a step prefix. The tutorial README marks them "helper, not run directly".
-- **Developer-only scripts** — complete solutions and `tutorialNN_reset.sh` — go in `design/reference/`, never at the top.
+- **Developer-only scripts** — complete solutions and `tutorialNN_reset.sh` — go in `design/solutions/`, never at the top.
 - **Originals the tutorial adapts**, such as a script from another tutorial, are kept unchanged in `design/provided/`. See [Reuse, adapt, or create](#reuse-adapt-or-create).
 
 Every learner-facing script:
@@ -147,15 +147,15 @@ Section 5 of the tutorial design names every file written outside `out/`. Nothin
 
 ### The learner's files
 
-A file the learner creates, or that a script makes from the learner's edit, is the learner's answer: it is not in Git or in the learner package. Its complete solution in `design/reference/` is an answer too, and is not in Git either: it stays on the developer's computer. List each in `.gitignore` by its path from the tutorial folder, starting with `/`:
+A file the learner creates, or that a script makes from the learner's edit, is the learner's answer: it is not in Git or in the learner package. Its complete solution in `design/solutions/` is an answer too, and is not in Git either: it stays on the developer's computer. List each in `.gitignore` by its path from the tutorial folder, starting with `/`:
 
 ```text
 /input/map/<file_the_learner_creates>
 /<script_the_learner_creates>.sh
-/design/reference/<solution_file>
+/design/solutions/<solution_file>
 ```
 
-The reset script and the README in `design/reference/` stay in Git. Keep a backup of the solution files outside the repository, because Git does not hold them.
+The reset script and the README in `design/solutions/` stay in Git. Keep a backup of the solution files outside the repository, because Git does not hold them.
 
 ### What goes in `out/`
 
@@ -191,7 +191,7 @@ A tutorial has one manual, `tutorialNN_manual.md`, and one row in [`tutorial_req
 - Every Markdown document except `README.md` starts with `tutorialNN_`, so it is recognisable when opened or shared on its own.
 - Figures in `appendices/reference_figures/` are `tutorialNN_fig<number>_<topic>` for results learners compare against, and `tutorialNN_diagram<number>_<topic>` for diagrams. In the manual, diagrams are figures too: all figures are numbered in one sequence in the order the manual shows them, and a result file's `<number>` is its figure number in the manual.
 - Scripts start with a step prefix instead: `s01_` (set-up or simulation), `a01_` (analysis), `v01_` (visualization), numbered in the order they run.
-- Records are `tutorialNN_<number>_<kind>_<topic>.md`. `<number>` is the next free two-digit number in `design/records/README.md`, in the order records are saved, so the first record is `01`. This guide names records by kind and topic, never by number. `<kind>` is `chat`, `prompt`, `report`, `decision`, or `evidence`. A record is a snapshot: never rewrite one; add a new one. A run log is a `report` record, and a change to the teaching plan is a `decision` record.
+- Records are `tutorialNN_<number>_<kind>_<topic>.md`. `<number>` is the next free two-digit number in `design/records/README.md`, in the order records are saved, so the first record is `01`. This guide names records by kind and topic, never by number. `<kind>` is `chat`, `prompt`, `report`, `decision`, or `evidence`. A record is a snapshot: never rewrite one; add a new one. The index is the one place that changes: when a new record changes or reverses an earlier one, write the new number in the earlier line's "Replaced by" column, and keep a short "Read first" list at the top of the index of the records that explain the tutorial as it is now. A decision made in conversation is saved as a record when it is applied, not later. The index has two parts: Part 1, the first draft (every record up to the one that approves the manual), and Part 2, the edits after it, grouped by topic (for example content and accuracy, writing style, figures and names, process and folders). Record numbers stay in the order records are saved; only the index groups them. A run log is a `report` record, and a change to the teaching plan is a `decision` record.
 
 ## 4. Working with the agent
 
@@ -246,9 +246,11 @@ terms in `glossary.md`. It never edits `tutorial_requirements.csv`,
 workflow, the tutorial's scripts write only where Section 5 of the tutorial
 design names. It does not commit, push, or create branches.
 
-**Records.** The agent saves each record the guide names and adds it to
-`design/records/README.md`. A prompt record holds the exact prompt text, not a
-summary.
+**Records.** The agent saves each record the guide names and adds one line for
+it to `design/records/README.md`: in Part 1 until the manual is approved (4.4),
+then in Part 2 under its topic. When the record changes or reverses an earlier
+one, it writes the new number in that line's "Replaced by" cell and updates the
+"Read first" list. A prompt record holds the exact prompt text, not a summary.
 
 **When the guide is unclear.** If a step is unclear, contradicts another part
 of the guide, or does not cover the situation, the agent stops and asks. It
@@ -320,7 +322,7 @@ One short paragraph, no table:
 - **Running.** Shell scripts with `bash <script>`, Python scripts with `python <script>`, from their folder.
 - **Command blocks** can be copied as they are: no `$` prompt. A command and the output it prints are in separate blocks.
 - **Building the model:** `cd "${cmf_root}"`, `cd src_main`, `make all`, then check that `MAIN_cmf` exists or was updated. Learners never start `MAIN_cmf` themselves; the run script starts it with its settings and working folder.
-- **Learner tasks:** teach the task; never replace it with a finished file. Show the starting file, the setting or code to change, how the result is used later, and how to check it is done. The complete solution stays in `design/reference/`.
+- **Learner tasks:** teach the task; never replace it with a finished file. Show the starting file, the setting or code to change, how the result is used later, and how to check it is done. The complete solution stays in `design/solutions/`.
 - **Data before settings:** show the real data first and say what it is for, then the setting that selects it. Use short real excerpts, not long metadata listings. Explain file names, settings, units, and time conventions where the learner meets them, without copying whole specifications.
 - **Simple commands** that teach the task: `cat` shows that a script is plain text. No regular expressions just to read a setting.
 - **Experiment names:** say once how `PROJ` decides the output folder, and that separate names keep experiments apart.
@@ -339,21 +341,24 @@ One short paragraph, no table:
 - **Every figure and diagram has a caption,** right below it, including an example figure borrowed from another tutorial and an explanation diagram. Diagrams are called figures: "Figure N" in the text, and a caption starting "*Figure N.*", numbered in one sequence with the other figures.
 - **Captions** (italic, starting "*Figure N.*") open with a short phrase naming the figure, then say only what the figure itself does not show: how the colour scale is set (shared, own, capped, percentiles), what blank or grey cells are, and what an order of rows or panels means (for example, upstream to downstream). Do not repeat what the figure's titles, labels, units, and legend already show. No map extents in numbers. Check every caption against the image.
 - **Discussion after every figure.** Right after the caption, discuss the figure as a research paper discusses its figures: what it shows, with the run's numbers, and the hydrological reason in plain words. Build it only from that figure's findings in the manual design. Do not describe the figure again (the caption does). Remove any exercise or Learning Check the discussion answers.
-- **Legible at the size shown, in every figure.** Every figure and diagram must be readable where the manual shows it: all text (titles, axis labels, tick numbers, colour-bar labels, legends, place names) at least about 12 px tall on screen. A Markdown preview is about 1,000 px wide.
-  - **Figures:** draw them with at least 12 pt text (set once for the whole plotting script) and a 16 pt main title. Choose the width the manual shows from the text, not from how much data the figure holds: a figure drawn W inches wide shows its 12 pt text at about 12 px when it is W × 72 px wide. Show it at `width="<W × 72, rounded>"`, or at `width="100%"` when that is 1,000 px or more. At that width the whole figure must fit on one screen (about 900 px tall); if it does not, draw it smaller instead of shrinking the text. Example: a figure drawn 10 inches wide is shown at `width="700"`; one drawn 15 inches wide at `width="100%"`.
+- **Legible at the size shown, in every figure.** Every figure and diagram must be readable where the manual shows it: all text (titles, axis labels, tick numbers, colour-bar labels, legends, place names) at least about 12 px tall on screen. GitHub shows a manual about 850–900 px wide, narrower than a VS Code preview; judge every figure at the GitHub width.
+  - **Figures:** draw them with at least 12 pt text (set once for the whole plotting script) and a 16 pt main title. Choose the width the manual shows from the text, not from how much data the figure holds: a figure drawn W inches wide shows its 12 pt text at about 12 px when it is W × 72 px wide. Show it at `width="<W × 72, rounded>"`, or at `width="100%"` when that is 850 px or more. At that width the whole figure must fit on one screen (about 900 px tall) and be wider than it is tall where the content allows; if it does not, change the layout (for example, maps in one row) instead of shrinking the text. Example: a figure drawn 10 inches wide is shown at `width="700"`; one drawn 13 inches wide at `width="100%"`.
   - **Diagrams** are shown at the width of their SVG `viewBox`, with text of at least 13 px in the SVG.
-  - **Check** every figure by viewing it scaled to 1,000 px wide before it is approved: no text too small, no tick labels running into each other, no legend covering data.
-- **Maps in their true shape.** CaMa-Flood maps are in geographic coordinates (WGS84 longitude and latitude). Draw each map with the aspect 1 / cos(middle latitude of the map), so a kilometre east–west is as long as a kilometre north–south; never let the layout stretch a map. Maps of the same area in one figure use the same extent and size. Give a figure of tall maps a narrower canvas rather than leaving space beside them.
-- **Legends that explain themselves.** Put one legend per figure where it covers no data and is clearly tied to what it explains: for lines shared by several graphs, one legend below the graphs with a title that says what it explains ("Lines in the graphs"), long thick sample lines, and a frame. Panel titles must not run into each other; wrap them or move what they share (the date, "Deep Channel − Control") into the main title.
-- **Show where each point is.** A figure of values at named points (for example time series at river points) includes its own map of those points, so learners see where each one is. Label each point on the map with the same name as its row or panel of graphs, in a semi-transparent white box so it stays readable over the map. Put the map beside the graphs, away from their y-axis labels. Do not draw lines from the map to the graphs: lines cross when points are close together. Do not borrow a location map from another tutorial; it may not show every point.
+  - **Check** every figure by viewing it scaled to 870 px wide (as on GitHub) before it is approved: no text too small, no tick labels running into each other, no legend covering data.
+- **Maps in their true shape.** CaMa-Flood maps are in geographic coordinates (WGS84 longitude and latitude). Draw each map with the aspect 1 / cos(middle latitude of the map), so a kilometre east–west is as long as a kilometre north–south; never let the layout stretch a map. Maps of the same area in one figure use the same extent and size. Keep the whole figure wide, as it reads at the width of a GitHub page: put tall maps side by side in one row (colour bars below them), not in a grid that makes the figure tall or leaves white space between the maps.
+- **Legends that explain themselves.** Put one legend per figure where it covers no data and is clearly tied to what it explains: for lines shared by several graphs, one legend below the graphs with a title that says what it explains ("Lines in the graphs"), long thick sample lines, and a frame. Panel titles must not run into each other; wrap them or move what they share (the date, the name of a difference) into the main title.
+- **Colours that mean something.** Use a colour map that shows the thing itself, not plain grey: for example, upstream drainage area on a log scale in a blue–green map, so the rivers stand out. Draw the same quantity in the same colours as earlier tutorials, so learners recognise it. Fixed colours for fixed meanings: one colour per experiment in every graph, and a diverging map centred on zero for every difference.
+- **Nothing that adds nothing.** Leave out marks the figure does not need: no numbers on points that already have names, no lines from a map to graphs, no second colour bar when two maps share one scale (give the pair one colour bar).
+- **Space where it helps, none where it does not.** Give the figure a white border, a main title clearly larger than the panel titles, and visible space between separate parts (map and graphs, rows of graphs, colour bars and the graph below them). Leave no empty space inside a part: a colour bar sits right under or beside its maps, and maps sit next to each other without gaps. Fit the layout to the content (for example, the map row only as tall as the maps), and look for gaps in the drawn image before approval.
+- **Show where each point is.** A figure of values at named points (for example time series at river points) includes its own map of those points, so learners see where each one is. Label each point on the map with the same name as its row or panel of graphs, in a semi-transparent white box so it stays readable over the map. Put the map beside the graphs, on the side away from their y-axis labels, aligned with the top of the graphs. Do not draw lines from the map to the graphs: lines cross when points are close together. Do not borrow a location map from another tutorial; it may not show every point.
 - **Point to the figure in the discussion.** Tie each number to what learners see: the colour, line, map, or column that shows it, for example "The water-surface-elevation map is blue almost everywhere: the water surface elevation is lower in 3,394 of the 3,453 cells." Name the colours the script fixes (difference scales, experiment lines). For a colour map that can change between computers, use its place on the colour bar ("the top colour of the colour bar", "the bottom colour"). Say where on the map to look ("around the Tonle Sap lake", "inside the dashed box"). No sentence that only announces what the next sentences show ("X and Y change in the two directions.").
 - **Explain the hydrology, from what supports it.** State what the figure shows with the run's numbers, then why the water behaves that way in plain words ("discharge grows downstream because each cell carries the water from everything upstream"). Give a "because" only when the model's own relations (for example, water surface elevation = bed elevation + water depth), other outputs of the same run, or basic hydrology the learners know support it; a cause none of these supports becomes an open question. No rough rules of thumb and no sentence that contradicts itself. Check every number and every "because" against the run before writing it.
 - **Let a model relation carry the reason.** When a result follows from a model relation (for example, water surface elevation = bed elevation + water depth), state the relation once and show a small table where the numbers add up. Do not explain the same arithmetic again in words.
 - **Numbers that carry meaning.** Where it helps the hydrological reading, turn a change into a ratio or a share ("a 1 m channel made 4 m deep holds four times the water; a 10.85 m channel only about 28 % more").
 - **Panel-by-panel reading** only where the figure itself is hard to read (for example, a map of a model parameter, not of a result): one lead sentence, then one bullet per panel in figure order with a bold label ("**Left map (<experiment>).**"), then one line that applies to all. Explain what confuses someone who expects rivers drawn as lines: every land cell has a river channel, colours stop at the end of the scale, what blank cells are.
 - **Explanation diagrams.** A simple, plain SVG — straight lines, flat colours, a plain sans-serif font, and no sketch effects or decoration — `appendices/reference_figures/tutorialNN_diagram<number>_<topic>.svg`, shows one idea in the same symbols as the figure it explains, with a sentence before it. It shows no model results.
-- **Recalling an earlier figure** is better than drawing a new one when learners already know it (for example, a location map from an earlier tutorial).
-- **Show where the places are.** When the manual uses named points or analysis areas, show where they are, by recalling an earlier tutorial's location map where one exists, and give each point's model cell and its distance from the named place in a small table.
+- **Recalling an earlier figure** is better than drawing a new one when learners already know it and it shows everything the section needs. A location map is the exception: draw the tutorial's own (see "Show where each point is").
+- **Show where the places are.** When the manual uses named points or analysis areas, show where they are on the tutorial's own figures (points on the map of the point figure; an analysis area as a dashed box on the maps that use it), and give each point's model cell and its distance from the named place in a small table.
 - Learners analyse figures; they are not taught to change them.
 
 ### Titles and layout
@@ -653,7 +658,7 @@ replace NN and <name_of_activity> everywhere, and leave the other placeholders
 for later phases. Do not create any other file. Show me the folder tree when done.
 ```
 
-The records README is the index: each record takes the next free number in it, and you add one line to it each time you save a record.
+The records README is the index: each record takes the next free number in it, and you add one line to it each time you save a record. Until the manual is approved (4.4), every line goes in Part 1, the first draft.
 
 **Step 2 — fill in the brief**
 
@@ -1205,7 +1210,7 @@ In this phase the agent writes the scripts, runs them from a clean start, and sa
 
 By the end of Phase 3 you will have:
 
-- Learner scripts, reference solutions, and a reset script, in the places Section 2 sets.
+- Learner scripts, solutions in `design/solutions/`, and a reset script, in the places Section 2 sets.
 - A run from a clean learner start, with its commands, logs, and printed results saved as records.
 - Approved reference figures in `appendices/reference_figures/`.
 - Two to four findings for each figure, written by you, each backed by a number or a feature you can point to.
@@ -1213,7 +1218,7 @@ By the end of Phase 3 you will have:
 | Step | Who leads | Produces |
 | --- | --- | --- |
 | [3.1 Plan the tasks](#31-plan-the-tasks) | Chat AI | `design/records/tutorialNN_<number>_prompt_implementation.md` |
-| [3.2 Implement the scripts](#32-implement-the-scripts) | Agent AI | scripts, `design/reference/`, `tutorialNN_<number>_report_implementation.md` |
+| [3.2 Implement the scripts](#32-implement-the-scripts) | Agent AI | scripts, `design/solutions/`, `tutorialNN_<number>_report_implementation.md` |
 | [3.3 Run from a clean start](#33-run-from-a-clean-start) | Agent AI runs; researcher checks | `tutorialNN_<number>_evidence_<YYYYMMDD>/`, `tutorialNN_<number>_report_run_<YYYYMMDD>.md` |
 | [3.4 Approve figures and write findings](#34-approve-figures-and-write-findings) | Researcher | `appendices/reference_figures/`, Findings in `tutorialNN_manual_design.md`, `tutorialNN_<number>_decision_figures_and_findings.md` |
 | [3.5 Check the registry row](#35-check-the-registry-row) | Agent AI checks; researcher decides | a list of differences; your updated row |
@@ -1240,7 +1245,7 @@ coding agent. The prompt must:
 - give the approved look of each figure from Section 4.3 of the tutorial design;
 - for each learner activity, say what the provided starting state is, how the
   script stops with a clear message until the learner's edit is made, and where
-  the complete solution goes (design/reference/);
+  the complete solution goes (design/solutions/);
 - ask for tutorialNN_reset.sh, the .gitignore entries for learner-created files,
   and updated folder READMEs;
 - ask for the exact commands, in order, from a clean start; the agent runs
@@ -1294,12 +1299,12 @@ git diff -- tutorial/tutorialNN_<name_of_activity>/
 **Check the result — the scripts**
 
 - Does any learner script write outside `out/`, other than a file Section 5 of the tutorial design names under [Where scripts write](#where-scripts-write)?
-- Is any complete solution at the top of the tutorial folder instead of in `design/reference/`?
+- Is any complete solution at the top of the tutorial folder instead of in `design/solutions/`?
 
 <details>
 <summary>Check your answer</summary>
 
-A script that writes outside its listed places can change shared data or another tutorial's files: ask the agent to fix it before anything is run. A solution at the top level would ship in the learner package and give learners the answer; it belongs in `design/reference/`, and the learner's own copy is listed in `.gitignore`.
+A script that writes outside its listed places can change shared data or another tutorial's files: ask the agent to fix it before anything is run. A solution at the top level would ship in the learner package and give learners the answer; it belongs in `design/solutions/`, and the learner's own copy is listed in `.gitignore`.
 
 </details>
 
@@ -1314,7 +1319,7 @@ The agent runs the commands and keeps their output; you check its report.
 ```text
 Run the workflow of tutorial/tutorialNN_<name_of_activity>/ from a clean start,
 with the commands in the implementation report, in order:
-1. run design/reference/tutorialNN_reset.sh, then make the evidence folder
+1. run design/solutions/tutorialNN_reset.sh, then make the evidence folder
    design/records/tutorialNN_<number>_evidence_<YYYYMMDD>/ with a short README
    saying which run produced its files;
 2. run each command from its folder and save its terminal output in the
@@ -1399,9 +1404,9 @@ Ask the agent to check the row as in [1.5](#15-check-the-registry-row), now agai
 
 ### Phase 3 checklist
 
-- [ ] Learner scripts are at the top level with step prefixes; solutions and `tutorialNN_reset.sh` are in `design/reference/`.
+- [ ] Learner scripts are at the top level with step prefixes; solutions and `tutorialNN_reset.sh` are in `design/solutions/`.
 - [ ] Each edit-required script stops with a clear message until the edit is made.
-- [ ] Every learner-created file and every solution file in `design/reference/` is listed in `.gitignore` by its path, starting with `/`; only the reset script and the README of `design/reference/` are tracked.
+- [ ] Every learner-created file and every solution file in `design/solutions/` is listed in `.gitignore` by its path, starting with `/`; only the reset script and the README of `design/solutions/` are tracked.
 - [ ] The agent ran the whole workflow from a clean start, and its logs are in an evidence folder with a README.
 - [ ] Every output in Section 5 of the tutorial design exists, and every figure's data is saved in `out/analysis/`.
 - [ ] Nothing was written outside the places Section 5 lists.
@@ -1564,7 +1569,7 @@ Decide which points to accept, and ask the agent to make those changes only, upd
 
 ```bash
 cd "${cmf_root}/tutorial/tutorialNN_<name_of_activity>"
-bash design/reference/tutorialNN_reset.sh
+bash design/solutions/tutorialNN_reset.sh
 mkdir -p design/records/tutorialNN_<number>_evidence_<YYYYMMDD>
 ```
 
@@ -1594,7 +1599,7 @@ A different output means the manual or the scripts changed since Phase 3: find o
 
 **Step 1 — record and approve**
 
-Record the problems you met, what was changed, any finding you added, and the date you approved the manual, in `design/records/tutorialNN_<number>_decision_manual_review.md`.
+Record the problems you met, what was changed, any finding you added, and the date you approved the manual, in `design/records/tutorialNN_<number>_decision_manual_review.md`. This record is the last line of Part 1 of the records index; every later record goes in Part 2. Ask the agent to fill in the "Read first" list at the top of the index with the records that explain the approved tutorial.
 
 **Step 2 — update the READMEs and check the registry row**
 
@@ -1613,7 +1618,7 @@ Update the row yourself from the agent's list.
 - [ ] Every figure and diagram, including example figures and explanation diagrams, has a caption right below it.
 - [ ] Every figure discussion points to the colours, lines, or panels that show its numbers.
 - [ ] Every figure of values at named points has its own map of the points, named to match its rows or panels.
-- [ ] Every figure and diagram was checked at 1,000 px wide: all text at least about 12 px, no labels running into each other, no legend covering data.
+- [ ] Every figure and diagram was checked at 870 px wide (as on GitHub): all text at least about 12 px, no labels running into each other, no legend covering data, no white gaps inside a part, no marks that add nothing.
 - [ ] Every figure discussion uses only that figure's findings, and every caption says only what its figure does not show itself.
 - [ ] The core concept appears word for word as in Section 2 of the manual design.
 - [ ] Every number has a unit, and every time is a date.
@@ -1726,7 +1731,7 @@ each, the text before and after. Do not commit or push.
 
 **Step 2 — record a content change**
 
-For a content change, save the agent's before-and-after, your reason, and the date as `design/records/tutorialNN_<number>_decision_<topic>.md`. For a wording change, commit it with a message that says what changed.
+For a content change, save the agent's before-and-after, your reason, and the date as `design/records/tutorialNN_<number>_decision_<topic>.md`, on the day you make the change. In the records index, add its line to Part 2 under the topic it is mostly about; if it changes or reverses an earlier record, write its number in that record's "Replaced by" cell, and update the "Read first" list. For a wording change, commit it with a message that says what changed.
 
 **Check the result — the change**
 
@@ -1757,6 +1762,7 @@ If the same problem would appear in any tutorial built with this guide, the fix 
 - [ ] Every problem on the list is fixed, or recorded as open in `remaining_issues` with the reason.
 - [ ] Every fix was made at its source, and the files that depend on it agree with it.
 - [ ] Every content change has a decision record with its before, after, and reason.
+- [ ] The records index is up to date: new records in Part 2 under their topic, "Replaced by" filled in for every record they change, and the "Read first" list matches the tutorial as it is now.
 - [ ] Every changed command, output, or figure has new evidence, and changed figures and findings are approved again.
 - [ ] The registry row reflects the current evidence.
 - [ ] Every lesson that applies to all tutorials is proposed as a change to a shared guide.
@@ -1853,7 +1859,7 @@ Record that the tutorial is ready to share, the date, the package check result, 
 | Problem | What to do |
 | --- | --- |
 | A learner-created file is tracked in Git | Add it to `.gitignore` by its path, starting with `/`, and remove it from Git, keeping your local copy |
-| A solution file in `design/reference/` is tracked in Git | List it in `.gitignore` by its path, starting with `/`, and remove it from Git with `git rm --cached`, keeping your local copy |
+| A solution file in `design/solutions/` is tracked in Git | List it in `.gitignore` by its path, starting with `/`, and remove it from Git with `git rm --cached`, keeping your local copy |
 | The manual uses a file that only exists in `design/` | Provide a starting version outside `design/`, or change the manual |
 | The copy works only because of something on your computer | Add it to Section 0 of the tutorial design and the manual's set-up section |
 | A package check is marked `PASS` | Set it to `PARTIAL` until a tutorial package assembler exists |

@@ -49,7 +49,7 @@ By the end, learners should be able to:
 | Transferable skill | Change a map parameter in a tutorial-owned copy, leaving shared data unchanged | Make an isolated experiment that differs from another in one setting |
 | Completion check | `[SUCCESS] Wrote …/rivhgt_deep.nc` and `[CHECK] +3.0 m on valid cells; missing mask, grid, and dtype preserved.` (Verified: provided script lines 120–126); the script also checks that the shared file's checksum did not change | `diff` shows two changed lines; the run prints `[SUCCESS] deep_channel completed` (Verified: provided `run-experiment.sh`) |
 
-Complete reference solutions are kept in `design/reference/` and excluded from the learner package.
+Complete solutions are kept in `design/solutions/` and excluded from the learner package.
 
 ### 1.2 Questions the tutorial examines
 
@@ -135,6 +135,23 @@ The six provided figures set the plan (record 05). Each is remade from this tuto
 
 All six are drawn by `v01_plot_results.py` (Verified: provided script has one function per figure). Phase 3 checks the methods against `visualization/` (guide, Section 6). The provided script uses the `shade_rainbow` colour map from `cmf_colormap` and falls back silently to `viridis`; `cmf_colormap` does not import in this checkout's `.venv` (Verified). The researcher approves the figures at the end of Phase 3.
 
+### 4.4 Where the scripts and figures come from
+
+Added 2026-12-16 from records 05, 20, 32, 38, 60, and 65 (the template gained this section after this design was approved). Originals are in `design/provided/`, copied unchanged on 2026-12-07 from `tutorial/archive/guide01_workflow_example/` (record 05).
+
+| Script or figure | Reused, adapted, or new | Source (path, or what was searched) | What changes | Approved (researcher, date) |
+| --- | --- | --- | --- | --- |
+| `s01_prepare_map.py` | adapted | `design/provided/scripts/s01-prepare_map.py` | writes `input/map/`; prints the shared map's values first; stops until `RIVHGT_INCREMENT_M` is set (record 20) | Clara, 2026-12-08 (record 32) |
+| `s02_run_control.sh` | adapted | `design/provided/scripts/s02-run_control.sh` and `run-experiment.sh`, merged | one script with a "User settings" block (`PROJ`, `RIVHGT`); namelist values unchanged (record 20) | Clara, 2026-12-08 (record 32) |
+| `s03_run_deep_channel.sh` | new (learner-created) | copy of `s02_run_control.sh`; solution in `design/solutions/` | `PROJ` and `RIVHGT` | Clara, 2026-12-08 (record 32) |
+| `a01_analyze_outputs.py` | adapted | `design/provided/scripts/a01-analyze_outputs.py` | writes NetCDF to `out/analysis/`; flood day as a date; "Original Channel" in printed output (records 20, 65) | Clara, 2026-12-08 (record 32); names 2026-12-16 (record 65) |
+| `a02_prepare_downscale_input.py` | adapted | `design/provided/scripts/a02-prepare_downscale_input.py` | reads the flood day from `out/analysis/`; `--output` required (record 20) | Clara, 2026-12-08 (record 32) |
+| `s04_downscale_event.sh` | adapted | `design/provided/scripts/s04-downscale_event.sh` | "User settings" block; writes `out/bin/`, `out/downscaling/` (record 20) | Clara, 2026-12-08 (record 32) |
+| `v01_plot_results.py` | adapted | `design/provided/scripts/v01-plot_results.py` | correct water-depth label, shared scales, `[WARNING]` for `viridis` (record 20); point map, legibility, true map shape, layouts (records 60–63, 65) | Clara, 2026-12-08 (record 32); figures again 2026-12-15/16 (records 61–63, 65) |
+| Figure 1 — channel cross-section diagram | new | drawn for this tutorial in Phase 4 (records 35–38); no search for an existing diagram is on record | — | Clara, 2026-12-08 (record 38) |
+| Figures 2, 4–7 | adapted | `design/provided/figures/f01`, `f02`, `f05`, `f04`, `f06` (table 4.3) | remade from this tutorial's run; layouts in records 61–63, 65 | Clara, 2026-12-08 (record 32); 2026-12-16 (records 61–63) |
+| Figure 3 — the river through 2000 | adapted | `design/provided/figures/f03-river_timeseries.png` | its own map of the three points on the upstream drainage area added (records 60, 65) | Clara, 2026-12-15 (record 65) |
+
 ## 5. Workflow, files, and deliverables
 
 | Step | Script | Reads | Writes | Learner edits? |
@@ -163,7 +180,7 @@ Names fixed for this tutorial (Proposed; the provided names with `-` become `_`,
 - Cold start: early 2000 includes the model filling from empty.
 - One change only: 3 m added to every river cell. Other amounts, or deepening only some rivers, are not tested.
 - Three named points show three places on the main stem, not the whole river network; one flood day shows one moment of the flood season.
-- Two analysis areas (record 08): 104–108°E, 8–13°N, where the flooded area is summed (Figure 5), and 102–108°E, 9–15°N, where flood depth is redrawn at high resolution (Figure 7). Cells are chosen by their centre. Each area gets one name in the manual design.
+- Two analysis areas (record 08): 104–108°E, 8–13°N, where the flooded area is summed (Figure 6), and 102–108°E, 9–15°N, where flood depth is redrawn at high resolution (Figure 7). Cells are chosen by their centre. Each area gets one name in the manual design.
 - Only the 3,453 routed cells are simulated (`nextxy_noedge.nc`); river systems cut by the map edge are blank in result maps, although Figure 2 shows them deepened.
 - No sea-level input: the water level beyond the river mouth is held at the bank-top elevation of the river-mouth cell (0.0 m) in both experiments, with no tides or sea-level change.
 - The high-resolution flood map redraws each experiment's flood depth above the bank onto 1-minute terrain; it adds no new physics.
@@ -192,9 +209,9 @@ Names fixed for this tutorial (Proposed; the provided names with `-` become `_`,
 
 | # | Decision | Options and trade-offs | Blocks implementation? | Evidence that will settle it | Decided (date, choice) |
 | --- | --- | --- | --- | --- | --- |
-| 1 | The three named points | Proposed by the AI (delegated, record 03): keep the provided Vientiane, Phnom Penh, and Can Tho. Their nearest river cells are 102.625°E 17.875°N (about 1,685 km above the mouth), 104.875°E 11.625°N (about 325 km), and 105.875°E 10.125°N (about 91 km), all on one main-stem path, so they run upstream → middle → near the mouth. Alternative: add a point further upstream, at the cost of a fourth row in Figure 4 | Yes | Researcher approval in Step 1.4 | 2026-12-07, approved: Vientiane, Phnom Penh, Can Tho (record 08) |
+| 1 | The three named points | Proposed by the AI (delegated, record 03): keep the provided Vientiane, Phnom Penh, and Can Tho. Their nearest river cells are 102.625°E 17.875°N (about 1,685 km above the mouth), 104.875°E 11.625°N (about 325 km), and 105.875°E 10.125°N (about 91 km), all on one main-stem path, so they run upstream → middle → near the mouth. Alternative: add a point further upstream, at the cost of a fourth row in Figure 3 | Yes | Researcher approval in Step 1.4 | 2026-12-07, approved: Vientiane, Phnom Penh, Can Tho (record 08) |
 | 2 | The flood day | (a) the provided rule: the day of the highest Original Channel water surface elevation at Phnom Penh, picked by `a01` — follows the run, but the date is known only after it; (b) a fixed date the researcher chooses — stable text, but may miss the peak | Yes | Researcher decision in Step 1.4 | 2026-12-07: Original Channel water-surface peak at Phnom Penh (record 08) |
-| 3 | The delta study area | The provided scripts use two boxes: 104–108°E, 8–13°N (flooded-area sum, Figure 5) and 102–108°E, 9–15°N (high-resolution map, Figure 7). The guide wants one name per area. Options: (a) one box for both; (b) two boxes with two names | Yes | Researcher decision in Step 1.4 | 2026-12-07: two boxes, as in Guide 01; 104–108°E, 8–13°N for Figure 5, 102–108°E, 9–15°N for Figure 7; names fixed in Phase 2 (record 08) |
+| 3 | The delta study area | The provided scripts use two boxes: 104–108°E, 8–13°N (flooded-area sum, Figure 6) and 102–108°E, 9–15°N (high-resolution map, Figure 7). The guide wants one name per area. Options: (a) one box for both; (b) two boxes with two names | Yes | Researcher decision in Step 1.4 | 2026-12-07: two boxes, as in Guide 01; 104–108°E, 8–13°N for Figure 6, 102–108°E, 9–15°N for Figure 7; names fixed in Phase 2 (record 08) |
 | 4 | River network | (a) `nextxy_noedge.nc` (provided; also used by maintained `mek01`): leaves out river networks cut by the map edge, so only 3,453 of the 6,566 deepened cells are simulated; (b) `nextxy.nc` (maintained `mek02`): all 6,566 cells, matching the NetCDF sample the guide asks a tutorial copy to match | Yes | Researcher decision in Step 1.4 | 2026-12-07: `nextxy_noedge.nc`, as in Guide 01 and Tutorial 02 (record 08) |
 | 5 | Time step `DT` | (a) 600 s (provided); (b) 3600 s (maintained `mek02`). Both use adaptive stepping, which may shorten the step. (b) matches the maintained sample; any effect on results or run time is unknown until a run | Yes | Researcher decision in Step 1.4; Phase 3 run time | 2026-12-07: 600 s, as in Guide 01 and Tutorial 02 (record 08) |
 | 6 | How briefly to show where the starting depth comes from | Proposed: one sentence with the rule, max(1.0 m, 0.1 × Q^0.5), and Figure 2; learners do not run the map tool | No | Researcher approval in Step 1.4 | 2026-12-07: one sentence with the rule and Figure 2 (record 09) |

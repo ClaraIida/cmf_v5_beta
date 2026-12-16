@@ -1,4 +1,4 @@
-# `design/reference/`
+# `design/solutions/`
 
 **Purpose:** Complete solutions to the learner tasks, and the reset script.
 **Tutorial:** `tutorial03_river_depth_sensitivity`

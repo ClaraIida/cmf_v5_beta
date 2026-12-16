@@ -28,7 +28,7 @@ tutorial is in. Do not break these rules:
 - Every folder has a `README.md`, updated in the same change as the files in
   that folder.
 - Learner scripts sit at the top of the tutorial folder with `s01_`, `a01_`, or
-  `v01_` prefixes. Solutions and the reset script go in `design/reference/`.
+  `v01_` prefixes. Solutions and the reset script go in `design/solutions/`.
 - Every script and figure is reused, adapted, or new, with its source in
   Section 4.4 of the tutorial design. Originals of adapted files are kept
   unchanged in `design/provided/`. See "Reuse, adapt, or create" in Section 6 of
@@ -39,7 +39,7 @@ tutorial is in. Do not break these rules:
   the reason. See "Where scripts write" in Section 2 of the guide. Agents
   never edit `map/`, `inp/`, or `src_main/` themselves.
 - Files and scripts the learner creates, and their solutions in
-  `design/reference/`, are listed in the tutorial's `.gitignore` by their path,
+  `design/solutions/`, are listed in the tutorial's `.gitignore` by their path,
   starting with `/`: answers are never in Git. The reset script stays in Git.
 - A tutorial has one manual, `tutorialNN_manual.md`. A tutorial too long for
   one manual becomes two tutorials, each with its own row in

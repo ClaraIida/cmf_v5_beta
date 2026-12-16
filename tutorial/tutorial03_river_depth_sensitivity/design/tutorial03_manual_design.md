@@ -161,14 +161,14 @@ Synced with the approved manual on 2026-12-08 (record 53): one block per manual 
 - **Question:** none (do section; the title says what learners do)
 - **Learners do:** Step 1 — compare the two experiments; Step 2 — redraw the flood depth at finer resolution; Step 3 — draw the figures
 - **Ideas explained:** the three river points; the flood day: the day the Original Channel water surface elevation at Phnom Penh is highest, used for both experiments (explained here, record 47); the figures appear in `out/figures/` only after this step.
-- **Places shown:** the three points, in a table of model cells and distances (evidence `07_a01`). Their map is the left part of Figure 3, in Section 7 (record 60). Tutorial02's location map is not used: Phnom Penh is not on it.
+- **Places shown:** the three points, in a table of model cells and distances (evidence `07_a01`). Their map is the right part of Figure 3, in Section 7 (records 60, 65). Tutorial02's location map is not used: Phnom Penh is not on it.
 - **Exercises:** none
 - **Learning Checks:** none
 
 ### Section 6: Compare channel depth
 
 - **Kind:** read a figure
-- **Question:** Where were channels shallow or deep at the start, and what did the edit change?
+- **Question:** Where were the channels shallow or deep at the start, and what did the edit change?
 - **Learners do:** read and answer the exercises
 - **Ideas explained:** every river cell has a channel, so the maps are coloured almost everywhere on land; the depth rule explains where channels are deep.
 - **Figure:** 2 — channel depth (tutorial design 4.3).

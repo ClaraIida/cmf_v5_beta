@@ -12,7 +12,7 @@
 | `tutorial03_tutorial_design.md` | experiment contract (Phase 1, Template A) | Chat AI / agent | no |
 | `tutorial03_manual_design.md` | teaching plan (Phase 2, Template B) | Chat AI / agent | no |
 | `records/` | development records | researcher / agent | no |
-| `reference/` | complete solutions and the reset script | agent | no |
+| `solutions/` | complete solutions and the reset script | agent | no |
 | `provided/` | scripts and six figures provided by the researcher, copied unchanged (starting material for Phase 3) | researcher / agent | no |
 
 ## Progress

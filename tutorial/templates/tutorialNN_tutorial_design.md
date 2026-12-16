@@ -40,7 +40,7 @@ By the end, learners should be able to:
 | Transferable skill | <what they can reuse in their own work> | |
 | Completion check | <what they observe that shows it worked> | |
 
-Complete reference solutions are kept in `design/reference/` and excluded from the learner package.
+Complete solutions are kept in `design/solutions/` and excluded from the learner package.
 
 ### 1.2 Questions the tutorial examines
 

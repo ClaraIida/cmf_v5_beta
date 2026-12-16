@@ -1,4 +1,4 @@
-# `design/reference/`
+# `design/solutions/`
 
 **Purpose:** Complete solutions to the learner tasks, and the reset script.
 **Tutorial:** `tutorialNN_<name_of_activity>`

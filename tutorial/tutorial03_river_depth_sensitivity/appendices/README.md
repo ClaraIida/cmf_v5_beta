@@ -11,7 +11,7 @@
 | --- | --- | --- | --- |
 | `reference_figures/` | approved answer figures (mentioned once at the start of the manual, never shown in it) and the diagrams the manual shows | agent | no |
 | `tutorial03_scripts.md` | what each script does, reads, and writes | agent | no |
-| `tutorial03_reference_figures.md` | the six approved figures, for a learner whose own figure is missing or looks different | agent | no |
+| `tutorial03_reference_figures.md` | the approved Figures 2–7, for a learner whose own figure is missing or looks different | agent | no |
 | `tutorial03_troubleshooting.md` | problems met in the test runs, with symptom, cause, and fix | agent | no |
 
 ## Rules for this folder
